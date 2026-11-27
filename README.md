@@ -37,6 +37,12 @@ cargo test -p cs61b-hw01 --offline -- --ignored
 
 To prepare the IDE workspace without launching the dashboard, run `python3 study.py --init` (Windows: `py -3 study.py --init`). To check all starter packages, run `cargo test --workspace --all-targets --offline`.
 
+## Grade an exercise
+
+Run `python3 grade.py hw01` from the repository root, or `py -3 grade.py hw01` on Windows. The command tests your editable Rust crate and prints a result for each case. Start with `grade.py list` to see all unit IDs. For a written unit, run `python3 grade.py --prepare hw05`, fill in the local response sheet, then run `python3 grade.py hw05`. Written checkpoints cover objective questions; proofs, design and demonstrations have separate review prompts.
+
+Open **My progress → Local grades** to see the latest results. Reports and responses live under the Git-ignored `.study/` directory. See the [grading guide](grader/README.md) for batch commands, coverage and feedback.
+
 ## Where your work goes
 
 | Location | Purpose |
@@ -54,7 +60,7 @@ Edit the files under **`coursework/`**. Relaunching the dashboard reuses your ex
 - **40 lecture companions and 14 discussions** with Rust prompts and direct links to the original Berkeley materials.
 - **10 homework packets, 7 algorithm labs, 22 weekly quizzes, and 3 timed exams.** Worked answers are kept local. The public starter includes question prompts, example inputs and outputs, and runnable checks. HW05, HW07, and HW10 are original practice packets for topics whose official assignments require Gradescope access.
 - **6 projects:** particle simulation, array deque, linked deque, percolation, NGordnet, and Build Your Own World. Follow the dashboard order, including P2 before P1. Launch the local viewers with `cargo run -p cs61b-p0`, `cargo run -p cs61b-p4`, or `cargo run -p cs61b-p5` and open the address printed by the program.
-- **A searchable dashboard** with weekly budgets, checklists, links to local files, and progress export/import. All coding takes place in your IDE. Automated submission and grading are reserved for a later release.
+- **A searchable dashboard** with weekly budgets, checklists, links to local files, progress export/import and local grading results. All coding takes place in your IDE.
 
 ## If something does not open
 

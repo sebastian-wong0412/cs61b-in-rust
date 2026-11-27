@@ -451,7 +451,9 @@ function library(isAssignments) {
         "Discussions",
         "Rust references",
         "Course resources",
-        ...(Object.values(resources).some((r) => r.group === "Answer keys") ? ["Answer keys"] : []),
+        ...(Object.values(resources).some((r) => r.group === "Answer keys")
+          ? ["Answer keys"]
+          : []),
       ];
   const items = Object.values(resources).filter(
     (r) => groups.includes(r.group) && (filter === "All" || r.group === filter),
@@ -483,7 +485,9 @@ function weekPage(w) {
     esc(w.question) +
     "</p>" +
     (inventory.has("coursework/quizzes/keys/w" + numbered(w.week) + ".md")
-      ? '<a href="' + materialRoute("coursework/quizzes/keys/w" + numbered(w.week) + ".md") + '">Read your local reasoning notes</a>'
+      ? '<a href="' +
+        materialRoute("coursework/quizzes/keys/w" + numbered(w.week) + ".md") +
+        '">Read your local reasoning notes</a>'
       : "") +
     '</section><div class="section-head"><h2>Resources for this week</h2></div><h3 class="resource-group">Berkeley lectures &amp; Rust companions</h3>' +
     records(w.lectures.map((n) => "l" + n)) +
@@ -506,7 +510,74 @@ function weekPage(w) {
     "</div>"
   );
 }
-function progress() {
+function judgeId(item) {
+  if (
+    !item ||
+    ![
+      "Homeworks",
+      "Labs",
+      "Projects",
+      "Quizzes",
+      "Exams",
+      "Discussions",
+    ].includes(item.group)
+  )
+    return null;
+  return item.id.replace(
+    /^(hw|quiz|d)(\d+)$/,
+    (_, prefix, n) => prefix + numbered(n),
+  );
+}
+function gradeLabel(report) {
+  if (report.status === "error") return "Could not run checks";
+  const label =
+    {
+      passed: "Passed",
+      unanswered: "Awaiting answers",
+      needs_work: "Needs work",
+    }[report.status] || "Checked";
+  return label + " · " + report.passed + "/" + report.total + " checks";
+}
+function gradePanel(item, grades) {
+  const id = judgeId(item);
+  if (!id) return "";
+  const written =
+    ["Discussions", "Quizzes", "Exams"].includes(item.group) ||
+    ["hw05", "hw07", "hw10", "p4b", "p5a"].includes(id);
+  const python = workspace.includes("\\") ? "py -3" : "python3";
+  const command = python + " grade.py " + id;
+  const explanation = written
+    ? "Prepare the numeric checkpoint sheet, fill in its response fields in your IDE, then run the second command. Review the written work separately."
+    : "Run the contract checks from the repository root after editing the exercise in your IDE.";
+  return (
+    '<section class="reader"><h2>Local grading</h2><p>' +
+    explanation +
+    "</p><pre>" +
+    (written ? python + " grade.py --prepare " + id + "\n" : "") +
+    command +
+    "</pre>" +
+    (grades[id]
+      ? "<p>Latest result: " + esc(gradeLabel(grades[id])) + "</p>"
+      : "") +
+    "</section>"
+  );
+}
+function progress(grades) {
+  const recent = Object.entries(grades).sort((a, b) =>
+    String(b[1].checked_at).localeCompare(String(a[1].checked_at)),
+  );
+  const reports = recent
+    .map(([id, report]) => {
+      const item = Object.values(resources).find((r) => judgeId(r) === id);
+      return (
+        '<div class="record"><div>' +
+        (item ? localLink(item, item.title) : esc(id)) +
+        "</div><span>" +
+        esc(gradeLabel(report)) +
+        "</span></div>"
+      );
+    })
+    .join("");
   return (
     title(
       "Personal study record",
@@ -520,6 +591,10 @@ function progress() {
       ? "Browser storage is unavailable in this session. Export before closing."
       : "Progress is saved in this browser for this local address. Export it before clearing browser data or switching browsers.") +
     '</p><div class="controls" style="margin-top:16px"><button class="secondary" data-action="export">Export progress</button><button class="secondary" data-action="import">Restore backup</button><input hidden type="file" id="restore" accept="application/json,.json"></div></section></div>' +
+    '<div class="section-head"><h2>Local grades</h2><button class="secondary" data-action="refresh-grades">Refresh results</button></div>' +
+    (reports ||
+      '<p class="muted">Run a grading command from an assignment page to record your first result.</p>') +
+    '<div class="section-head"><h2>Weekly study record</h2></div>' +
     table(weeks)
   );
 }
@@ -537,7 +612,7 @@ function workspacePage() {
     '">Copy workspace path</button><h2>Study locally</h2><ol><li>Open the current week and read its Rust companion.</li><li>Follow an assignment link to its brief and examples.</li><li>Edit the assigned Rust module in your IDE. From the root, run <code>cargo check --workspace</code> or the package command in the brief.</li><li>Mark the study block complete once you can explain your result.</li></ol><h2>Your files</h2><p>Write code and answers under <code>coursework/</code>. Git ignores this entire local workspace. The original templates live under <code>starter/</code>. Browser progress and exported backups stay on your device.</p></section>'
   );
 }
-async function reader(path, token) {
+async function reader(path, token, grades) {
   if (!inventory.has(path)) throw Error("This course file is unavailable.");
   const response = await fetch(
     "/" + path.split("/").map(encodeURIComponent).join("/"),
@@ -589,7 +664,8 @@ async function reader(path, token) {
       .join("") +
     '</div></details></div><article class="reader">' +
     body +
-    "</article>"
+    "</article>" +
+    gradePanel(item, grades)
   );
 }
 async function render(scroll = false) {
@@ -619,13 +695,16 @@ async function render(scroll = false) {
   sidebar(group);
   try {
     let html;
+    const grades = ["read", "progress"].includes(page)
+      ? await json("/api/grades").catch(() => ({}))
+      : {};
     if (page === "read")
-      html = await reader(decodeURIComponent(hash.slice(5)), token);
+      html = await reader(decodeURIComponent(hash.slice(5)), token, grades);
     else if (page === "week" && w) html = weekPage(w);
     else if (page === "schedule") html = schedule();
     else if (page === "resources" || page === "assignments")
       html = library(page === "assignments");
-    else if (page === "progress") html = progress();
+    else if (page === "progress") html = progress(grades);
     else if (page === "workspace") html = workspacePage();
     else if (page === "home") html = home();
     else throw Error("This course page does not exist.");
@@ -720,6 +799,9 @@ document.addEventListener("click", async (e) => {
     return;
   }
   switch (b.dataset.action) {
+    case "refresh-grades":
+      render();
+      break;
     case "menu":
       document.body.classList.toggle("menu-open");
       break;

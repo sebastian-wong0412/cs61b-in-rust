@@ -72,6 +72,18 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_GET(self):
         route = unquote(urlsplit(self.path).path)
+        if route == "/api/grades":
+            grades = {}
+            for path in sorted((ROOT / ".study" / "grades").glob("*.json")):
+                try:
+                    report = json.loads(path.read_text(encoding="utf8"))
+                    if not isinstance(report, dict) or report.get("unit") != path.stem:
+                        continue
+                    grades[path.stem] = {k: report[k] for k in ("status", "passed", "total", "checked_at")}
+                except (OSError, ValueError, KeyError):
+                    continue
+            self.send_body(json.dumps(grades).encode(), "application/json")
+            return
         if route == "/api/workspace":
             data = {"path": str(ROOT)}
             self.send_body(json.dumps(data).encode(), "application/json")

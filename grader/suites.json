@@ -1,0 +1,117 @@
+{
+  "hw01": {
+    "crate": "hw01",
+    "title": "Distance & debugging",
+    "review": "Show the original failing test and explain the arithmetic at both i32 limits."
+  },
+  "hw02": {
+    "crate": "hw02",
+    "title": "Rust warm-up",
+    "review": "Explain why Unicode scalar positions can differ from byte indices."
+  },
+  "hw03": {
+    "crate": "hw03",
+    "title": "Recursive lists",
+    "review": "Demonstrate a conditional breakpoint and justify the ownership of the new chain."
+  },
+  "hw04": {
+    "crate": "hw04",
+    "title": "Timed coding rehearsal",
+    "review": "Review your own boundary cases after the timed attempt."
+  },
+  "hw06": {
+    "crate": "hw06",
+    "title": "BST map",
+    "review": "Record insertion-order experiments and explain the height bound."
+  },
+  "hw08": {
+    "crate": "hw08",
+    "title": "Chained hash map",
+    "review": "Compare bucket designs and discuss collision and resize costs."
+  },
+  "hw09": {
+    "crate": "hw09",
+    "title": "Left-leaning red-black trees",
+    "review": "Relate a rotation and a colour flip to the corresponding 2–3 tree."
+  },
+  "p0": {
+    "crate": "p0",
+    "title": "Particle simulator",
+    "review": "Inspect the colours, water and vegetation in the interactive viewer."
+  },
+  "p1": {
+    "crate": "p1",
+    "title": "Linked deque",
+    "review": "Inspect bidirectional links and slot reuse; explain operation costs."
+  },
+  "p2": {
+    "crate": "p2",
+    "title": "Array deque",
+    "review": "Inspect the backing representation and justify amortised end operations."
+  },
+  "p3": {
+    "crate": "p3",
+    "title": "Percolation",
+    "review": "Explain the connection between grid coordinates, fullness and backwash."
+  },
+  "p4a": {
+    "crate": "p4",
+    "title": "Frequency histories",
+    "review": "Inspect both the chart and text interfaces on a second dataset."
+  },
+  "p4c": {
+    "crate": "p4",
+    "title": "Hyponym queries",
+    "review": "Explain where the query joins senses, vertices and word sets."
+  },
+  "p4d": {
+    "crate": "p4",
+    "title": "Ranked WordNet",
+    "review": "Compare full sorting with a bounded heap and analyse output ordering."
+  },
+  "p5b": {
+    "crate": "p5",
+    "title": "World generation",
+    "review": "Review room variation, corridor shape and screenshots from multiple seeds."
+  },
+  "p5c": {
+    "crate": "p5",
+    "title": "World interaction",
+    "review": "Demonstrate the HUD, animation and both creative features across a save boundary."
+  },
+  "heap": {
+    "crate": "labs",
+    "title": "Heap lab",
+    "review": "Explain the invariant and cost bounds in the lab brief."
+  },
+  "graph": {
+    "crate": "labs",
+    "title": "Graph lab",
+    "review": "Explain the invariant and cost bounds in the lab brief."
+  },
+  "weighted": {
+    "crate": "labs",
+    "title": "Weighted lab",
+    "review": "Explain the invariant and cost bounds in the lab brief."
+  },
+  "trie": {
+    "crate": "labs",
+    "title": "Trie lab",
+    "review": "Explain the invariant and cost bounds in the lab brief."
+  },
+  "sort": {
+    "crate": "labs",
+    "title": "Sort lab",
+    "review": "Explain the invariant and cost bounds in the lab brief."
+  },
+  "radix": {
+    "crate": "labs",
+    "title": "Radix lab",
+    "review": "Explain the invariant and cost bounds in the lab brief."
+  },
+  "compression": {
+    "crate": "labs",
+    "title": "Compression lab",
+    "review": "Explain the invariant and cost bounds in the lab brief."
+  }
+}
