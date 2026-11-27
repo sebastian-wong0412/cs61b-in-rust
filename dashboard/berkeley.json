@@ -1,0 +1,967 @@
+{
+  "lectures": {
+    "1": {
+      "title": "Welcome to 61B, Intro to Java",
+      "links": [
+        [
+          "Ch. 1",
+          "https://cs61b-2.gitbook.io/cs61b-textbook-spring-2026/1.-introduction"
+        ],
+        [
+          "Slides",
+          "https://docs.google.com/presentation/d/11XrWQGpF_FBSKtLACcFlTeJouJ8WEeusK6Jve546KOU/edit?slide=id.g19143fda576_0_135"
+        ],
+        [
+          "Video",
+          "https://youtu.be/x5ZT_oSxXUw"
+        ]
+      ]
+    },
+    "2": {
+      "title": "Defining and Using Classes, Lists",
+      "links": [
+        [
+          "Ch. 2",
+          "https://cs61b-2.gitbook.io/cs61b-textbook-spring-2026/2.-defining-and-using-classes"
+        ],
+        [
+          "Slides",
+          "https://docs.google.com/presentation/d/1n2lWQTc6gjdNEGGv3t9kG85nEplOeN6E3O4nm7LkM2E"
+        ],
+        [
+          "Video",
+          "https://youtu.be/3XGB1dsg62E"
+        ]
+      ]
+    },
+    "3": {
+      "title": "Lists, Arrays, Maps, References",
+      "links": [
+        [
+          "Ch. 3",
+          "https://cs61b-2.gitbook.io/cs61b-textbook-spring-2026/3.-references-recursion-and-lists"
+        ],
+        [
+          "Slides",
+          "https://docs.google.com/presentation/d/1bCFjzXsni-lBfJltkYlVKL1LLMiyTE1hoWzX4BCaFoI/"
+        ],
+        [
+          "Video",
+          "https://youtu.be/ZumKK42NHbc"
+        ]
+      ]
+    },
+    "4": {
+      "title": "Testing",
+      "links": [
+        [
+          "Ch. 4",
+          "https://cs61b-2.gitbook.io/cs61b-textbook-spring-2026/4.-testing"
+        ],
+        [
+          "Slides",
+          "https://docs.google.com/presentation/d/1cnDbUBWAYn2dtJmc6gXlphZHaFVF_Y8UUyyozzn0vQg/"
+        ],
+        [
+          "Video",
+          "https://youtu.be/ZXDTUagGPRY"
+        ],
+        [
+          "Bonus Video",
+          "https://youtu.be/1MzbwZwos6Q"
+        ]
+      ]
+    },
+    "5": {
+      "title": "Packages, Recursion, IntLists",
+      "links": [
+        [
+          "Ch. 3",
+          "https://cs61b-2.gitbook.io/cs61b-textbook-spring-2026/3.-references-recursion-and-lists"
+        ],
+        [
+          "Slides",
+          "https://docs.google.com/presentation/d/1kCCJZc4HWUumdGZmbDvd1cicucQ-eaaJ-XPUIhVt5QY/"
+        ],
+        [
+          "Video",
+          "https://www.youtube.com/watch?v=4Buta_Cw9fY"
+        ]
+      ]
+    },
+    "6": {
+      "title": "SLLists, Nested Classes, Sentinel Nodes",
+      "links": [
+        [
+          "Ch. 5",
+          "https://cs61b-2.gitbook.io/cs61b-textbook-spring-2026/5.-sllists"
+        ],
+        [
+          "Slides",
+          "https://docs.google.com/presentation/d/1JtX9RSr5Pn8-E_aYoJq4ib_383H1Kbq8ai-b-_kUhYc/"
+        ],
+        [
+          "Video",
+          "https://www.youtube.com/playlist?list=PLnp31xXvnfRqyuN_xxm4o1Woa44dXW_N8"
+        ]
+      ]
+    },
+    "7": {
+      "title": "DLLists, Basic ALists",
+      "links": [
+        [
+          "Ch. 6",
+          "https://cs61b-2.gitbook.io/cs61b-textbook-spring-2026/6.-dllists-and-arrays"
+        ],
+        [
+          "Slides",
+          "https://docs.google.com/presentation/d/1O6Ok9HwmBxppT9CNFRZ2Sf2uvjtNlsKzO0z0LjMznmQ"
+        ],
+        [
+          "Video",
+          "https://youtu.be/lSgta6_emBc"
+        ]
+      ]
+    },
+    "8": {
+      "title": "Resizing and Circular Arrays",
+      "links": [
+        [
+          "Ch. 7",
+          "https://cs61b-2.gitbook.io/cs61b-textbook-spring-2026/7.-resizing-arraylist"
+        ],
+        [
+          "Slides",
+          "https://docs.google.com/presentation/d/1askFQ_VAqE-sTmfeZhsL3CtMWylUQizgIloYVOHul6A"
+        ],
+        [
+          "Video",
+          "https://youtu.be/OghHfO5snmQ"
+        ]
+      ]
+    },
+    "9": {
+      "title": "Interface and Implementation Inheritance",
+      "links": [
+        [
+          "Ch. 8",
+          "https://cs61b-2.gitbook.io/cs61b-textbook-spring-2026/8.-inheritance-i-interface-and-implementation-inheritance"
+        ],
+        [
+          "Slides",
+          "https://docs.google.com/presentation/d/1vcJ6Va1Pl2kDxKvz9VBPYBNE3i-99BTXsrYk0nSmbw4"
+        ],
+        [
+          "Video",
+          "https://youtu.be/KNxSuvW_OCA"
+        ]
+      ]
+    },
+    "10": {
+      "title": "Iterators, Iterables, and Equals",
+      "links": [
+        [
+          "Ch. 10",
+          "https://cs61b-2.gitbook.io/cs61b-textbook-spring-2026/10.-inheritance-iv-iterators-object-methods"
+        ],
+        [
+          "Slides",
+          "https://docs.google.com/presentation/d/1vP9jUF8ZbZCu1L6vApkSehaR-R3noa81UhXKe7O86p4"
+        ],
+        [
+          "Video",
+          "https://youtu.be/pQe6kHPRL0U"
+        ]
+      ]
+    },
+    "11": {
+      "title": "Subtype Polymorphism, Comparables, Comparators",
+      "links": [
+        [
+          "Ch. 9",
+          "https://cs61b-2.gitbook.io/cs61b-textbook-spring-2026/9.-inheritance-ii-extends-casting-higher-order-functions"
+        ],
+        [
+          "Slides",
+          "https://docs.google.com/presentation/d/1NjVdEuLsk3dH5nd2w9hFNxn49ub80zfVz3Zuv89f3WQ/edit?usp=sharing"
+        ],
+        [
+          "Video",
+          "https://youtu.be/GBHnvXfNfU0"
+        ]
+      ]
+    },
+    "12": {
+      "title": "Review, Midterm Practice",
+      "links": [
+        [
+          "Slides",
+          "https://docs.google.com/presentation/d/10b7_CjJclQD-hdyA9dd1OYnBP_2jLP6u0xT0DljoMJA/edit?usp=sharing"
+        ],
+        [
+          "Video",
+          "https://youtu.be/kgisvVDHZwo"
+        ]
+      ]
+    },
+    "13": {
+      "title": "Asymptotics I",
+      "links": [
+        [
+          "Ch. 11",
+          "https://cs61b-2.gitbook.io/cs61b-textbook-spring-2026/11.-asymptotics-i"
+        ],
+        [
+          "Slides",
+          "https://docs.google.com/presentation/d/1BN_ggZUv0QcNMkgeu0OuaSUvLbi-NuW9SCq83YzgEcA/edit?usp=sharing"
+        ],
+        [
+          "Video",
+          "https://www.youtube.com/watch?v=81w_vPohulg"
+        ]
+      ]
+    },
+    "14": {
+      "title": "Disjoint Sets",
+      "links": [
+        [
+          "Ch. 14",
+          "https://cs61b-2.gitbook.io/cs61b-textbook-spring-2026/14.-disjoint-sets"
+        ],
+        [
+          "Slides",
+          "https://docs.google.com/presentation/d/1-_-YgqNu4uW4ZsUNL-LD7Jdvie3uYTbLz-SD9h7aETY/edit?usp=sharing"
+        ],
+        [
+          "Video",
+          "https://youtu.be/PFAdowX3K6s"
+        ]
+      ]
+    },
+    "15": {
+      "title": "Asymptotics II",
+      "links": [
+        [
+          "Ch. 12",
+          "https://cs61b-2.gitbook.io/cs61b-textbook-spring-2026/12.-asymptotics-ii"
+        ],
+        [
+          "Slides",
+          "https://docs.google.com/presentation/d/1Sk_gSs4Vj4XH_DDTnLutrLNz5uB6YHThsY0imK8cVlw/edit?usp=sharing"
+        ],
+        [
+          "Video",
+          "https://youtu.be/o5dQz4ylVP4"
+        ]
+      ]
+    },
+    "16": {
+      "title": "Asymptotics III",
+      "links": [
+        [
+          "Ch. 13",
+          "https://cs61b-2.gitbook.io/cs61b-textbook-spring-2026/13.-asymptotics-iii"
+        ],
+        [
+          "Slides",
+          "https://docs.google.com/presentation/d/1BjI-I3_iJZujwZD7lMqjaAXJISsMABPR3kt8wSYWGkE/edit?usp=sharing"
+        ],
+        [
+          "Video",
+          "https://youtu.be/VSPMkSMQUqQ"
+        ]
+      ]
+    },
+    "17": {
+      "title": "Sets, Extends, and BSTs",
+      "links": [
+        [
+          "Ch. 15",
+          "https://cs61b-2.gitbook.io/cs61b-textbook-spring-2026/15.-bsts"
+        ],
+        [
+          "Slides",
+          "https://docs.google.com/presentation/d/1RKRhM4ALXfvmjpA-6iG97wCNSwTAu7yCTzrcb6oG_oo/edit?usp=sharing"
+        ],
+        [
+          "Video",
+          "https://youtu.be/a-a1Jer5oJw"
+        ]
+      ]
+    },
+    "18": {
+      "title": "B-Trees",
+      "links": [
+        [
+          "Ch. 16",
+          "https://cs61b-2.gitbook.io/cs61b-textbook-spring-2026/16.-b-trees"
+        ],
+        [
+          "Slides",
+          "https://docs.google.com/presentation/d/1U637ksATIWgiGF1ZwTxEXLV6I8ryiNE6hSJlo_WqcXM/edit?usp=sharing"
+        ],
+        [
+          "Video",
+          "https://youtu.be/z1q1imA6coI"
+        ]
+      ]
+    },
+    "19": {
+      "title": "Red-Black Trees",
+      "links": [
+        [
+          "Ch. 17",
+          "https://cs61b-2.gitbook.io/cs61b-textbook-spring-2026/17.-red-black-trees"
+        ],
+        [
+          "Slides",
+          "https://docs.google.com/presentation/d/1xq_D__4tWIAHULDMXPBmrmvk2gy5qgtmoG1JCwhXcPo/edit?usp=sharing"
+        ],
+        [
+          "Video",
+          "https://youtu.be/KdhsP3ReBLI"
+        ]
+      ]
+    },
+    "20": {
+      "title": "Heaps, Priority Queues, and Tree Representations",
+      "links": [
+        [
+          "Ch. 18",
+          "https://cs61b-2.gitbook.io/cs61b-textbook-spring-2026/18.-heaps-and-priority-queues"
+        ],
+        [
+          "Slides",
+          "https://docs.google.com/presentation/d/1eJIeXKIXdUJaBw-c93IxED6UTbSnLioW54-eeVve_0o/edit?usp=sharing"
+        ],
+        [
+          "Video",
+          "https://youtu.be/O88fDtgdWSs"
+        ]
+      ]
+    },
+    "21": {
+      "title": "Tree and Graph Traversals",
+      "links": [
+        [
+          "Ch. 19",
+          "https://cs61b-2.gitbook.io/cs61b-textbook-spring-2026/19.-tree-traversals-and-graphs"
+        ],
+        [
+          "Slides",
+          "https://docs.google.com/presentation/d/1G9pNZ84qwm8bpjYwjm-66GrInFZkPa4XaNGYX0HyF3I/edit?usp=sharing"
+        ],
+        [
+          "Video",
+          "https://youtu.be/tSKAavhugls"
+        ]
+      ]
+    },
+    "22": {
+      "title": "Graph Traversals and Implementations",
+      "links": [
+        [
+          "Ch. 20",
+          "https://cs61b-2.gitbook.io/cs61b-textbook-spring-2026/20.-graph-traversals-and-implementations"
+        ],
+        [
+          "Slides",
+          "https://docs.google.com/presentation/d/1uTQ_u0UZ0Ivi-dojgl8dCWuyBysVvIZzxt2rHipqcv8/edit?usp=sharing"
+        ],
+        [
+          "Video",
+          "https://youtu.be/w3VRoZ6fmBg"
+        ]
+      ]
+    },
+    "23": {
+      "title": "Shortest Paths",
+      "links": [
+        [
+          "Ch. 21",
+          "https://cs61b-2.gitbook.io/cs61b-textbook-spring-2026/21.-shortest-paths"
+        ],
+        [
+          "Slides",
+          "https://docs.google.com/presentation/d/10zAArANG4EcEhnKqDYT6wOrqhBWK4peQPzdYxkjspW4/edit?usp=sharing"
+        ],
+        [
+          "Video",
+          "https://youtu.be/A6VcwvmBENM"
+        ]
+      ]
+    },
+    "24": {
+      "title": "Minimum Spanning Trees",
+      "links": [
+        [
+          "Ch. 22",
+          "https://cs61b-2.gitbook.io/cs61b-textbook-spring-2026/22.-minimum-spanning-trees"
+        ],
+        [
+          "Slides",
+          "https://docs.google.com/presentation/d/1VtZdOAC7Sug05D-hYiCXTkKOT_NZwhz3_Ub2BMAzN_o/edit?usp=sharing"
+        ],
+        [
+          "Video",
+          "https://youtu.be/1IG_ny5CORQ"
+        ]
+      ]
+    },
+    "25": {
+      "title": "Directed Acyclic Graphs",
+      "links": [
+        [
+          "Ch. 23",
+          "https://cs61b-2.gitbook.io/cs61b-textbook-spring-2026/23.-reductions-and-decomposition"
+        ],
+        [
+          "Slides",
+          "https://docs.google.com/presentation/d/1eM_Z07xhoyttv3RLcLfssAwayHh9QyLuoW702aQLZjU/edit?usp=sharing"
+        ],
+        [
+          "Video",
+          "https://youtu.be/Hwbg6-R37ac"
+        ]
+      ]
+    },
+    "26": {
+      "title": "Hashing I",
+      "links": [
+        [
+          "Ch. 24",
+          "https://cs61b-2.gitbook.io/cs61b-textbook-spring-2026/24.-hashing-i"
+        ],
+        [
+          "Slides",
+          "https://docs.google.com/presentation/d/1S3sYTeG8Hb0y3Qctr9AzUe0mRyRTFY98krI0SWvcWtI/edit?usp=sharing"
+        ],
+        [
+          "Video",
+          "https://youtu.be/CbzDbGwrQRQ"
+        ]
+      ]
+    },
+    "27": {
+      "title": "Hashing II",
+      "links": [
+        [
+          "Ch. 25",
+          "https://cs61b-2.gitbook.io/cs61b-textbook-spring-2026/25.-hashing-ii"
+        ],
+        [
+          "Slides",
+          "https://docs.google.com/presentation/d/1sXkrt87KtDu-zolIDOmYu8isTrn2McA3oajMMTcck9Y/edit?usp=sharing"
+        ],
+        [
+          "Video",
+          "https://youtu.be/KjbQH6myVmw"
+        ]
+      ]
+    },
+    "28": {
+      "title": "Tries",
+      "links": [
+        [
+          "Ch. 26",
+          "https://cs61b-2.gitbook.io/cs61b-textbook-spring-2026/26.-prefix-operations-and-tries"
+        ],
+        [
+          "Slides",
+          "https://docs.google.com/presentation/d/1tkikVivoqfUPI2RRVJkoGHRdAiRlYqE0LWM2FpW5Eyg/edit?usp=sharing"
+        ],
+        [
+          "Video",
+          "https://youtu.be/peqlzvOSf_Q"
+        ]
+      ]
+    },
+    "29": {
+      "title": "Software Engineering I",
+      "links": [
+        [
+          "Ch. 27",
+          "https://cs61b-2.gitbook.io/cs61b-textbook-spring-2026/27.-software-engineering-i"
+        ],
+        [
+          "Slides",
+          "https://sp26.datastructur.es/assets/lectures/cs61b-sp26-lec29.pdf"
+        ],
+        [
+          "Video",
+          "https://youtu.be/76M2z87CxXY"
+        ]
+      ]
+    },
+    "30": {
+      "title": "Midterm 2 Review",
+      "links": [
+        [
+          "Video",
+          "https://youtu.be/QrR5lr92T0s"
+        ]
+      ]
+    },
+    "31": {
+      "title": "Software Engineering II - BYOW Warmup",
+      "links": [
+        [
+          "Slides",
+          "https://docs.google.com/presentation/d/1UihRVbxTSzIWkd7RDIjnukkgMyqSfuR7cnA3I13ntzg/edit?slide=id.g34929aa6301_0_135#slide=id.g34929aa6301_0_135"
+        ],
+        [
+          "Video",
+          "https://youtu.be/BRsuHSQ800U"
+        ]
+      ]
+    },
+    "32": {
+      "title": "Basic Sorts",
+      "links": [
+        [
+          "Ch. 29",
+          "https://cs61b-2.gitbook.io/cs61b-textbook-spring-2026/29.-basic-sorts"
+        ],
+        [
+          "Slides",
+          "https://docs.google.com/presentation/d/1QmABKPuDyLhCPTgMGJGrXYKX9hCz7OXeE6iICoczzQw/edit?usp=sharing"
+        ],
+        [
+          "Video",
+          "https://youtu.be/lzag844x4mc"
+        ]
+      ]
+    },
+    "33": {
+      "title": "Insertion Sort and Intro to Quicksort",
+      "links": [
+        [
+          "Ch. 29",
+          "https://cs61b-2.gitbook.io/cs61b-textbook-spring-2026/29.-basic-sorts"
+        ],
+        [
+          "Slides",
+          "https://docs.google.com/presentation/d/12NM1edirB9RJwnDfV9rZqu8-2hANyYPaOVq1wZFjkso/edit?usp=sharing"
+        ],
+        [
+          "Video",
+          "https://youtu.be/ON1mvnN8V5Y"
+        ]
+      ]
+    },
+    "34": {
+      "title": "Quicksort",
+      "links": [
+        [
+          "Ch. 30",
+          "https://cs61b-2.gitbook.io/cs61b-textbook-spring-2026/30.-quicksort"
+        ],
+        [
+          "Slides",
+          "https://docs.google.com/presentation/d/10K4DrlGIT_ouv_v65XeJ2-tZAHitlSLUP9dq_AV60xw/edit?usp=sharing"
+        ],
+        [
+          "Video",
+          "https://youtu.be/8EydCt2HCHg"
+        ]
+      ]
+    },
+    "35": {
+      "title": "Sorting and Algorithmic Bounds",
+      "links": [
+        [
+          "Ch. 32",
+          "https://cs61b-2.gitbook.io/cs61b-textbook-spring-2026/32.-sorting-and-algorithmic-bounds"
+        ],
+        [
+          "Slides",
+          "https://docs.google.com/presentation/d/12P85DeC9M35Sd4RpzullQWjI29UgP6bCEWoKztdONEw"
+        ],
+        [
+          "Video",
+          "https://youtu.be/h4Gq078qXRM"
+        ]
+      ]
+    },
+    "36": {
+      "title": "Radix Sorts",
+      "links": [
+        [
+          "Ch. 33",
+          "https://cs61b-2.gitbook.io/cs61b-textbook-spring-2026/33.-radix-sorts"
+        ],
+        [
+          "Slides",
+          "https://docs.google.com/presentation/d/1PxXBH88P_-EpII9BPRqH7TU2ziPe2F7G6r337QvG3Ts"
+        ],
+        [
+          "Video",
+          "https://youtu.be/ytNQpHoE_8s"
+        ]
+      ]
+    },
+    "37": {
+      "title": "The Social Implications of Computing",
+      "links": [
+        [
+          "Slides",
+          "https://docs.google.com/presentation/d/1Hye7_dhBIjf9BcGCRk3xQ1d4AeBJ1nJ_KOYfpP4J3Uo"
+        ],
+        [
+          "Video",
+          "https://youtu.be/xZ1s02wVFGA"
+        ]
+      ]
+    },
+    "38": {
+      "title": "Software Engineering III - AI in Software Engineering",
+      "links": [
+        [
+          "Ch. 35",
+          "https://cs61b-2.gitbook.io/cs61b-textbook-spring-2026/35.-software-engineering-iii"
+        ],
+        [
+          "Slides",
+          "https://docs.google.com/presentation/d/1KzEsD8C6npkGkTIzBaOVqvYFCsayGXzlxIlIkExKBKo"
+        ],
+        [
+          "Video",
+          "https://youtu.be/FMgG5u3-wlo"
+        ]
+      ]
+    },
+    "39": {
+      "title": "Compression",
+      "links": [
+        [
+          "Ch. 37",
+          "https://cs61b-2.gitbook.io/cs61b-textbook-spring-2026/37.-compression-and-complexity"
+        ],
+        [
+          "Slides",
+          "https://docs.google.com/presentation/d/1N09o_DQmofBEk8W-7P_0eQeFVhzACnHFdtrzNeTkWWQ"
+        ],
+        [
+          "Video",
+          "https://youtu.be/y1yWwn1HNpM"
+        ]
+      ]
+    },
+    "40": {
+      "title": "Summary, Fun",
+      "links": [
+        [
+          "Slides",
+          "https://docs.google.com/presentation/d/1gt4DxO5yNDnrG7AbwWlGp8Xh1jgyFI3mC6bcv2jJ3vQ/edit?usp=sharing"
+        ],
+        [
+          "Video",
+          "https://youtu.be/VUL93byf1FI"
+        ]
+      ]
+    }
+  },
+  "discussions": {
+    "1": {
+      "title": "Python Review, Welcome to Java",
+      "links": [
+        [
+          "Worksheet",
+          "https://sp26.datastructur.es/assets/discussions/cs61b-sp26-disc01.pdf"
+        ],
+        [
+          "Solutions",
+          "https://sp26.datastructur.es/assets/discussions/cs61b-sp26-disc01-sols.pdf"
+        ]
+      ]
+    },
+    "2": {
+      "title": "Classes, Lists, Maps, Arrays, References",
+      "links": [
+        [
+          "Worksheet",
+          "https://sp26.datastructur.es/assets/discussions/cs61b-sp26-disc02.pdf"
+        ],
+        [
+          "Solutions",
+          "https://sp26.datastructur.es/assets/discussions/cs61b-sp26-disc02-sols.pdf"
+        ],
+        [
+          "Exam-level worksheet",
+          "https://sp26.datastructur.es/assets/discussions/cs61b-sp26-examprep02.pdf"
+        ],
+        [
+          "Exam-level solutions",
+          "https://sp26.datastructur.es/assets/discussions/cs61b-sp26-examprep02-sols.pdf"
+        ]
+      ]
+    },
+    "3": {
+      "title": "IntLists, SLLists",
+      "links": [
+        [
+          "Worksheet",
+          "https://sp26.datastructur.es/assets/discussions/cs61b-sp26-disc03.pdf"
+        ],
+        [
+          "Solutions",
+          "https://sp26.datastructur.es/assets/discussions/cs61b-sp26-disc03-sols.pdf"
+        ],
+        [
+          "Exam-level worksheet",
+          "https://sp26.datastructur.es/assets/discussions/cs61b-sp26-examprep03.pdf"
+        ],
+        [
+          "Exam-level solutions",
+          "https://sp26.datastructur.es/assets/discussions/cs61b-sp26-examprep03-sols.pdf"
+        ]
+      ]
+    },
+    "4": {
+      "title": "DLLists, Default Methods, ALists",
+      "links": [
+        [
+          "Worksheet",
+          "https://sp26.datastructur.es/assets/discussions/cs61b-sp26-disc04.pdf"
+        ],
+        [
+          "Solutions",
+          "https://sp26.datastructur.es/assets/discussions/cs61b-sp26-disc04-sols.pdf"
+        ],
+        [
+          "Exam-level worksheet",
+          "https://sp26.datastructur.es/assets/discussions/cs61b-sp26-examprep04.pdf"
+        ],
+        [
+          "Exam-level solutions",
+          "https://sp26.datastructur.es/assets/discussions/cs61b-sp26-examprep04-sols.pdf"
+        ]
+      ]
+    },
+    "5": {
+      "title": "Comparables/Comparators, Iterators, and Iterables",
+      "links": [
+        [
+          "Solutions",
+          "https://sp26.datastructur.es/assets/discussions/cs61b-sp26-disc05-sols.pdf"
+        ],
+        [
+          "Video",
+          "https://berkeley.zoom.us/rec/share/2d3xB3uSL_-dFeqfnmY-25BnxWGD-Qt7277zvN_ZBf_NE7uXZKm-mRyR050B45et.2O42HA65KG-R20DL"
+        ]
+      ]
+    },
+    "6": {
+      "title": "Asymptotics and Disjoint Sets",
+      "links": [
+        [
+          "Worksheet",
+          "https://sp26.datastructur.es/assets/discussions/cs61b-sp26-disc06.pdf"
+        ],
+        [
+          "Solutions",
+          "https://sp26.datastructur.es/assets/discussions/cs61b-sp26-disc06-sols.pdf"
+        ],
+        [
+          "Exam-level worksheet",
+          "https://sp26.datastructur.es/assets/discussions/cs61b-sp26-examprep06.pdf"
+        ],
+        [
+          "Exam-level solutions",
+          "https://sp26.datastructur.es/assets/discussions/cs61b-sp26-examprep06-sols.pdf"
+        ]
+      ]
+    },
+    "7": {
+      "title": "Asymptotics II",
+      "links": [
+        [
+          "Worksheet",
+          "https://sp26.datastructur.es/assets/discussions/cs61b-sp26-disc07.pdf"
+        ],
+        [
+          "Solutions",
+          "https://sp26.datastructur.es/assets/discussions/cs61b-sp26-disc07-sols.pdf"
+        ],
+        [
+          "Exam-level worksheet",
+          "https://sp26.datastructur.es/assets/discussions/cs61b-sp26-examprep07.pdf"
+        ],
+        [
+          "Exam-level solutions",
+          "https://sp26.datastructur.es/assets/discussions/cs61b-sp26-examprep07-sols.pdf"
+        ]
+      ]
+    },
+    "8": {
+      "title": "BSTs, B-Trees, and LLRBs",
+      "links": [
+        [
+          "Worksheet",
+          "https://sp26.datastructur.es/assets/discussions/cs61b-sp26-disc08.pdf"
+        ],
+        [
+          "Solutions",
+          "https://sp26.datastructur.es/assets/discussions/cs61b-sp26-disc08-sols.pdf"
+        ],
+        [
+          "Exam-level worksheet",
+          "https://sp26.datastructur.es/assets/discussions/cs61b-sp26-examprep08.pdf"
+        ],
+        [
+          "Exam-level solutions",
+          "https://sp26.datastructur.es/assets/discussions/cs61b-sp26-examprep08-sols.pdf"
+        ]
+      ]
+    },
+    "9": {
+      "title": "Tree Traversals, Graphs",
+      "links": [
+        [
+          "Worksheet",
+          "https://sp26.datastructur.es/assets/discussions/cs61b-sp26-disc09.pdf"
+        ],
+        [
+          "Solutions",
+          "https://sp26.datastructur.es/assets/discussions/cs61b-sp26-disc09-sols.pdf"
+        ],
+        [
+          "Exam-level worksheet",
+          "https://sp26.datastructur.es/assets/discussions/cs61b-sp26-examprep09.pdf"
+        ],
+        [
+          "Exam-level solutions",
+          "https://sp26.datastructur.es/assets/discussions/cs61b-sp26-examprep09-sols.pdf"
+        ]
+      ]
+    },
+    "10": {
+      "title": "Shortest Paths, MSTs",
+      "links": [
+        [
+          "Worksheet",
+          "https://sp26.datastructur.es/assets/discussions/cs61b-sp26-disc10.pdf"
+        ],
+        [
+          "Solutions",
+          "https://sp26.datastructur.es/assets/discussions/cs61b-sp26-disc10-sols.pdf"
+        ],
+        [
+          "Exam-level worksheet",
+          "https://sp26.datastructur.es/assets/discussions/cs61b-sp26-examprep10.pdf"
+        ],
+        [
+          "Exam-level solutions",
+          "https://sp26.datastructur.es/assets/discussions/cs61b-sp26-examprep10-sols.pdf"
+        ]
+      ]
+    },
+    "11": {
+      "title": "Hashing, Tries",
+      "links": [
+        [
+          "Worksheet",
+          "https://sp26.datastructur.es/assets/discussions/cs61b-sp26-disc11.pdf"
+        ],
+        [
+          "Solutions",
+          "https://sp26.datastructur.es/assets/discussions/cs61b-sp26-disc11-sols.pdf"
+        ],
+        [
+          "Exam-level worksheet",
+          "https://sp26.datastructur.es/assets/discussions/cs61b-sp26-examprep11.pdf"
+        ],
+        [
+          "Exam-level solutions",
+          "https://sp26.datastructur.es/assets/discussions/cs61b-sp26-examprep11-sols.pdf"
+        ]
+      ]
+    },
+    "12": {
+      "title": "Re: Hashing, Re: Tries",
+      "links": [
+        [
+          "Worksheet",
+          "https://sp26.datastructur.es/assets/discussions/cs61b-sp26-disc12.pdf"
+        ],
+        [
+          "Solutions",
+          "https://sp26.datastructur.es/assets/discussions/cs61b-sp26-disc12-sols.pdf"
+        ],
+        [
+          "Exam-level worksheet",
+          "https://sp26.datastructur.es/assets/discussions/cs61b-sp26-examprep12.pdf"
+        ],
+        [
+          "Exam-level solutions",
+          "https://sp26.datastructur.es/assets/discussions/cs61b-sp26-examprep12-sols.pdf"
+        ]
+      ]
+    },
+    "13": {
+      "title": "Sorting",
+      "links": [
+        [
+          "Worksheet",
+          "https://sp26.datastructur.es/assets/discussions/cs61b-sp26-disc13.pdf"
+        ],
+        [
+          "Solutions",
+          "https://sp26.datastructur.es/assets/discussions/cs61b-sp26-disc13-sols.pdf"
+        ],
+        [
+          "Exam-level worksheet",
+          "https://sp26.datastructur.es/assets/discussions/cs61b-sp26-examprep13.pdf"
+        ],
+        [
+          "Exam-level solutions",
+          "https://sp26.datastructur.es/assets/discussions/cs61b-sp26-examprep13-sols.pdf"
+        ]
+      ]
+    },
+    "14": {
+      "title": "Sorting II",
+      "links": [
+        [
+          "Worksheet",
+          "https://sp26.datastructur.es/assets/discussions/cs61b-sp26-disc14.pdf"
+        ],
+        [
+          "Solutions",
+          "https://sp26.datastructur.es/assets/discussions/cs61b-sp26-disc14-sols.pdf"
+        ],
+        [
+          "Exam-level worksheet",
+          "https://sp26.datastructur.es/assets/discussions/cs61b-sp26-examprep14.pdf"
+        ],
+        [
+          "Exam-level solutions",
+          "https://sp26.datastructur.es/assets/discussions/cs61b-sp26-examprep14-sols.pdf"
+        ]
+      ]
+    }
+  },
+  "assignments": {
+    "hw1": "https://sp26.datastructur.es/homeworks/hw01",
+    "hw2": "https://sp26.datastructur.es/homeworks/hw02",
+    "p0": "https://sp26.datastructur.es/projects/proj0",
+    "hw3": "https://sp26.datastructur.es/homeworks/hw03",
+    "p1": "https://sp26.datastructur.es/projects/proj1",
+    "p2": "https://sp26.datastructur.es/projects/proj2",
+    "hw4": "https://sp26.datastructur.es/homeworks/hw04",
+    "p3": "https://sp26.datastructur.es/projects/proj3",
+    "p4a": "https://sp26.datastructur.es/proj4/proj4a",
+    "hw5": "https://www.gradescope.com/courses/1211464/assignments/7760663",
+    "p4b": "https://sp26.datastructur.es/proj4/proj4b",
+    "hw6": "https://sp26.datastructur.es/homeworks/hw06",
+    "p4c": "https://sp26.datastructur.es/proj4/proj4c",
+    "p4d": "https://sp26.datastructur.es/proj4/proj4d",
+    "hw7": "https://www.gradescope.com/courses/1211464/assignments/7876648",
+    "p5a": "https://sp26.datastructur.es/proj5/proj5a",
+    "p5b": "https://sp26.datastructur.es/proj5/proj5b",
+    "p5c": "https://sp26.datastructur.es/proj5/proj5c",
+    "hw8": "https://sp26.datastructur.es/homeworks/hw08",
+    "hw9": "https://sp26.datastructur.es/homeworks/hw09",
+    "hw10": "https://www.gradescope.com/courses/1211464/assignments/8013303"
+  }
+}

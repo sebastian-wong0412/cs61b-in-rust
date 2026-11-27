@@ -1,0 +1,133 @@
+// Course files are local and may contain literal Rust, including <T> and &str.
+export const escapeHTML = (value) =>
+  String(value).replace(
+    /[&<>"']/g,
+    (c) =>
+      ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[
+        c
+      ],
+  );
+export const materialRoute = (path) =>
+  "#read/" + path.split("/").map(encodeURIComponent).join("/");
+function inline(text, path) {
+  const pattern = /(`[^`\n]+`|\*\*[^*]+\*\*|\[[^\]]+\]\([^\s)]+\))/g;
+  return text
+    .split(pattern)
+    .map((s) => {
+      if (s.startsWith("`") && s.endsWith("`"))
+        return "<code>" + escapeHTML(s.slice(1, -1)) + "</code>";
+      if (s.startsWith("**") && s.endsWith("**"))
+        return "<strong>" + escapeHTML(s.slice(2, -2)) + "</strong>";
+      const m = s.match(/^\[([^\]]+)\]\(([^\s)]+)\)$/);
+      if (!m) return escapeHTML(s);
+      try {
+        const u = new URL(m[2], location.origin + "/" + path);
+        if (!["http:", "https:"].includes(u.protocol)) return escapeHTML(m[1]);
+        if (u.origin === location.origin) {
+          if (!u.pathname.startsWith("/coursework/")) return escapeHTML(m[1]);
+          return (
+            '<a href="' +
+            escapeHTML(materialRoute(decodeURIComponent(u.pathname.slice(1)))) +
+            '">' +
+            escapeHTML(m[1]) +
+            "</a>"
+          );
+        }
+        return (
+          '<a target="_blank" rel="noopener noreferrer" href="' +
+          escapeHTML(u.href) +
+          '">' +
+          escapeHTML(m[1]) +
+          "</a>"
+        );
+      } catch {
+        return escapeHTML(s);
+      }
+    })
+    .join("");
+}
+export function markdown(source, path) {
+  const lines = source.replace(/\r/g, "").split("\n"),
+    out = [];
+  let i = 0;
+  const format = (s) => inline(s, path);
+  const tableCells = (s) =>
+    s
+      .trim()
+      .replace(/^\||\|$/g, "")
+      .split("|")
+      .map((t) => t.trim());
+  const block = (s) =>
+    !s.trim() || /^(#{1,6} |\s*[-*] |\s*\d+[.)] |\s*```|> |\|)/.test(s);
+  while (i < lines.length) {
+    let line = lines[i++];
+    if (!line.trim()) continue;
+    if (line.trimStart().startsWith("```")) {
+      const code = [];
+      while (i < lines.length && !lines[i].trimStart().startsWith("```"))
+        code.push(lines[i++]);
+      if (i < lines.length) i++;
+      out.push("<pre><code>" + escapeHTML(code.join("\n")) + "</code></pre>");
+      continue;
+    }
+    const heading = line.match(/^(#{1,6})\s+(.+)/);
+    if (heading) {
+      const h = "h" + Math.min(4, heading[1].length);
+      out.push("<" + h + ">" + format(heading[2]) + "</" + h + ">");
+      continue;
+    }
+    if (/^\s*([-*_])\1{2,}\s*$/.test(line)) {
+      out.push("<hr>");
+      continue;
+    }
+    if (
+      line.includes("|") &&
+      i < lines.length &&
+      /^\s*\|?\s*:?-{2,}/.test(lines[i])
+    ) {
+      i++;
+      let t =
+        "<table><thead><tr>" +
+        tableCells(line)
+          .map((x) => "<th>" + format(x) + "</th>")
+          .join("") +
+        "</tr></thead><tbody>";
+      while (i < lines.length && lines[i].includes("|") && lines[i].trim()) {
+        t +=
+          "<tr>" +
+          tableCells(lines[i++])
+            .map((x) => "<td>" + format(x) + "</td>")
+            .join("") +
+          "</tr>";
+      }
+      out.push(t + "</tbody></table>");
+      continue;
+    }
+    const li = line.match(/^\s*(?:([-*])|(\d+)[.)])\s+(.+)/);
+    if (li) {
+      const tag = li[1] ? "ul" : "ol",
+        p = li[1] ? /^\s*[-*]\s+(.+)/ : /^\s*\d+[.)]\s+(.+)/;
+      const entries = [li[3]];
+      while (i < lines.length && p.test(lines[i]))
+        entries.push(lines[i++].match(p)[1]);
+      out.push(
+        "<" +
+          tag +
+          ">" +
+          entries.map((x) => "<li>" + format(x) + "</li>").join("") +
+          "</" +
+          tag +
+          ">",
+      );
+      continue;
+    }
+    if (line.startsWith("> ")) {
+      out.push("<blockquote>" + format(line.slice(2)) + "</blockquote>");
+      continue;
+    }
+    while (i < lines.length && !block(lines[i]))
+      line += " " + lines[i++].trim();
+    out.push("<p>" + format(line) + "</p>");
+  }
+  return out.join("\n");
+}

@@ -1,0 +1,5 @@
+[package]
+name = "cs61b-p0"
+version = "0.1.0"
+edition = "2021"
+publish = false

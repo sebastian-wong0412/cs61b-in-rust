@@ -1,0 +1,18 @@
+[workspace]
+resolver = "2"
+members = [
+    "coursework/assignments/hw01",
+    "coursework/assignments/hw02",
+    "coursework/assignments/hw03",
+    "coursework/assignments/hw04",
+    "coursework/assignments/hw06",
+    "coursework/assignments/hw08",
+    "coursework/assignments/hw09",
+    "coursework/assignments/p0",
+    "coursework/assignments/p1",
+    "coursework/assignments/p2",
+    "coursework/assignments/p3",
+    "coursework/assignments/p4",
+    "coursework/assignments/p5",
+    "coursework/labs",
+]

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>P0 · Particle Simulator</title>
+<style>
+body{max-width:840px;margin:2rem auto;padding:0 1rem;background:#f7f8fa;color:#182a36;font:17px/1.5 system-ui}
+canvas{background:#15252e;width:100%;height:auto;touch-action:none;cursor:crosshair;display:block;margin-top:1rem}
+button,select{font:inherit;padding:.3rem .65rem;margin:.25rem .1rem}
+</style>
+<h1>Particle Simulator</h1>
+<p>Paint a cell or drag across the board. Advance one tick to inspect your Rust rules.</p>
+<label>Brush <select id="brush"><option>Sand</option><option>Water</option><option>Wall</option><option>Plant</option><option>Flower</option><option>Fire</option><option>Air</option></select></label>
+<button id="step">Step</button> <button id="run">Run</button> <button id="reset">Reset scene</button>
+<canvas width="640" height="400" aria-label="32 by 20 particle grid"></canvas>
+<p id="status" role="status"></p>
+<script>
+const board = document.querySelector('canvas'), ctx = board.getContext('2d');
+const brush = document.querySelector('#brush'), statusLine = document.querySelector('#status');
+let chain = Promise.resolve(), running = false;
+async function refresh(){
+  const response = await fetch('/frame');
+  if (!response.ok) throw Error('Could not read the simulation.');
+  const colors = (await response.text()).split(' ');
+  colors.forEach((color,i)=>{ctx.fillStyle=color;ctx.fillRect((i%32)*20,Math.floor(i/32)*20,20,20)});
+}
+function enqueue(action){
+  chain = chain.then(async()=>{
+    if(action){const result = await fetch('/'+action,{method:'POST'});if(!result.ok)throw Error('Action failed.');}
+    await refresh();
+  }).catch(error=>{running=false;document.querySelector('#run').textContent='Run';statusLine.textContent=error.message});
+  return chain;
+}
+function paint(event){
+  const r=board.getBoundingClientRect(), x=Math.floor((event.clientX-r.left)*32/r.width), y=Math.floor((event.clientY-r.top)*20/r.height);
+  if(x>=0&&y>=0&&x<32&&y<20)enqueue('paint/'+x+'/'+y+'/'+brush.value);
+}
+board.onpointerdown=event=>{board.setPointerCapture(event.pointerId);paint(event)};
+board.onpointermove=event=>{if(event.buttons===1)paint(event)};
+document.querySelector('#step').onclick=()=>enqueue('step');
+document.querySelector('#reset').onclick=()=>enqueue('reset');
+document.querySelector('#run').onclick=event=>{running=!running;event.target.textContent=running?'Pause':'Run'};
+async function pulse(){if(running)await enqueue('step');setTimeout(pulse,150);}
+enqueue();pulse();
+</script></html>

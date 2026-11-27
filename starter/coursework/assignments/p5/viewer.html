@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Build Your Own World</title>
+<style>
+body{background:#19252b;color:#edeede;max-width:52rem;margin:2.5rem auto;padding:0 1rem;font:16px/1.55 system-ui}h1{font-family:Georgia,serif;font-weight:500;color:#ffda8e}canvas{width:100%;max-height:65vh;object-fit:contain;object-position:left top;display:block;image-rendering:pixelated;max-height:none}button,input{background:#31444b;border:1px solid #849da2;color:white;padding:.4rem .7rem;font:inherit;border-radius:4px}button{cursor:pointer}form{display:flex;flex-wrap:wrap;gap:.65rem;align-items:center}input{width:8rem}#hud{color:#ffe3a9}
+</style>
+<h1>Build Your Own World</h1>
+<form id="menu"><label>World seed <input id="seed" value="61" inputmode="numeric" pattern="[0-9]+" required></label>
+<button>New world</button><button type="button" id="save">Save</button><button type="button" id="load">Load</button></form>
+<p id="hud">Move with WASD. Hover to inspect a tile.</p><canvas id="world" aria-label="World map. WASD moves the avatar."></canvas>
+<p id="message" aria-live="polite"></p>
+<script>
+const map = document.getElementById('world'), context = map.getContext('2d');
+const message = document.getElementById('message'), hud = document.getElementById('hud');
+const seed = document.getElementById('seed');
+const palette = {' ':'#19252b','#':'#718187','.':'#c4ac7b','@':'#fdcf61','*':'#71cccc'};
+const names = {' ':'empty space','#':'wall','.':'floor','@':'avatar','*':'planned path'};
+const unit = 18;
+let rows = [], chain = Promise.resolve(), busy = 0;
+function send(action) {
+  busy++;
+  chain = chain.then(async () => {
+    const response = await fetch('/game/' + action, {method:'POST',headers:{'X-Game-View':'1'}});
+    if (!response.ok) throw Error('Game viewer disconnected.');
+    const lines = (await response.text()).split('\n'), height = Number(lines[0]);
+    rows = lines.slice(2, height+2);
+    if (action === 'load') seed.value = lines[1];
+    message.textContent = lines.slice(height+2).join(' ');
+    map.width = rows[0].length * unit;
+    map.height = height * unit;
+    rows.forEach((row,y) => [...row].forEach((glyph,x) => {
+      context.fillStyle = palette[glyph] || '#b568ad';
+      context.fillRect(x*unit,y*unit,unit-1,unit-1);
+    }));
+  }).catch(e => { message.textContent = e.message; }).finally(() => { busy--; });
+}
+function cell(event) {
+  const box = map.getBoundingClientRect();
+  const x = Math.floor((event.clientX-box.left)/box.width*rows[0].length);
+  const row = Math.floor((event.clientY-box.top)/box.height*rows.length);
+  return [x, rows.length-1-row, rows[row]?.[x]];
+}
+map.addEventListener('mousemove', event => {
+  if (!rows.length) return;
+  const [x,y,glyph] = cell(event);
+  hud.textContent = (names[glyph] || 'tile') + ' (' + x + ', ' + y + ')';
+});
+map.addEventListener('click', event => {
+  if (!rows.length) return;
+  const [x,y] = cell(event);
+  send('click/'+x+'/'+y);
+});
+document.getElementById('menu').onsubmit = event => {
+  event.preventDefault(); send('new/'+encodeURIComponent(seed.value)); seed.blur();
+};
+for (const id of ['save','load']) document.getElementById(id).onclick = () => send(id);
+document.addEventListener('keydown', event => {
+  if (event.target.tagName === 'INPUT' || event.altKey || event.ctrlKey || event.metaKey) return;
+  if (/^[wasd]$/i.test(event.key)) { event.preventDefault(); send('move/'+event.key.toLowerCase()); }
+});
+setInterval(() => { if (!document.hidden && !busy && rows.length) send('tick'); }, 180);
+send('state');
+</script>
+</html>

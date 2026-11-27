@@ -1,0 +1,823 @@
+import { catalog } from "./catalog.js";
+import { escapeHTML as esc, markdown, materialRoute } from "./reader.js";
+
+const main = document.querySelector("#main"),
+  side = document.querySelector("#side-content");
+const dialog = document.querySelector("#search-dialog"),
+  search = document.querySelector("#search-input");
+const KEY = "cs61b.rust.progress.v1";
+let weeks,
+  resources,
+  inventory,
+  workspace,
+  done = new Set(),
+  renderId = 0,
+  filter = "All",
+  lastView = "",
+  saveFailed = false;
+const icons = {
+  home: "M3 10 12 3l9 7v10H15v-6H9v6H3z",
+  schedule: "M3 6h18v15H3z M7 3v5m10-5v5M3 11h18",
+  assignments: "M5 4h14v17H5z M8 9h8m-8 4h8m-8 4h5",
+  resources: "M3 5q5-2 9 1 4-3 9-1v14q-5-2-9 1-5-3-9-1z M12 6v14",
+  progress: "M4 20h17M6 16v-3m5 3V9m5 7V5",
+  local: "M3 5h7l2 3h9v12H3z",
+  ext: "M6 17 18 5m-9 0h9v9",
+  search: "M16 16l5 5M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0",
+};
+const icon = (id) =>
+  '<svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="' +
+  icons[id] +
+  '"/></svg>';
+const navNames = {
+  home: "Course home",
+  schedule: "Schedule",
+  assignments: "Assignments",
+  resources: "Resource library",
+  progress: "My progress",
+  workspace: "Local workspace",
+};
+const ext = (label, url) =>
+  '<a target="_blank" rel="noopener noreferrer" href="' +
+  esc(url) +
+  '">' +
+  esc(label) +
+  "</a>";
+const route = () => location.hash.slice(1) || "home";
+const view = (id) => "#" + id;
+const idOf = (w, i) => "w" + w.week + "-" + (i + 1);
+const checked = (w, i) => done.has(idOf(w, i));
+const complete = (w) => w.tasks.every((_, i) => checked(w, i));
+const current = () =>
+  weeks.find((w) => !complete(w)) || weeks[weeks.length - 1];
+const minutes = (w) =>
+  w.tasks.reduce((sum, t, i) => sum + (checked(w, i) ? t.minutes : 0), 0);
+const dur = (m) =>
+  m < 60
+    ? m + "m"
+    : Math.floor(m / 60) + "h" + (m % 60 ? " " + (m % 60) + "m" : "");
+const wr = (n) => "#week/" + n;
+const percent = (a, b) => Math.round((a * 100) / b);
+const numbered = (n) => String(n).padStart(2, "0");
+function notify(message) {
+  const node = document.querySelector("#toast");
+  node.textContent = message;
+  clearTimeout(notify.timer);
+  notify.timer = setTimeout(() => (node.textContent = ""), 2800);
+}
+function safeProgress(input) {
+  if (input?.version !== 1 || !Array.isArray(input.completed))
+    throw Error("Unrecognised progress format.");
+  const allowed = new Set(
+    weeks.flatMap((w) => w.tasks.map((_, i) => idOf(w, i))),
+  );
+  if (input.completed.some((k) => !allowed.has(k)))
+    throw Error("The file contains unknown course tasks.");
+  return new Set(input.completed);
+}
+function save() {
+  try {
+    localStorage.setItem(
+      KEY,
+      JSON.stringify({ version: 1, completed: [...done] }),
+    );
+    saveFailed = false;
+  } catch {
+    saveFailed = true;
+    notify("Browser storage is unavailable. Export a backup in My progress.");
+  }
+}
+function localLink(item, label) {
+  return (
+    '<a href="' +
+    esc(materialRoute(item.path)) +
+    '">' +
+    esc(label || item.title) +
+    "</a>"
+  );
+}
+function refLink(id) {
+  const r = resources[id];
+  if (!r) return "";
+  if (r.group === "Lectures") {
+    const video = r.links.find(([k]) => k === "Video");
+    if (video) return ext(r.short + " video", video[1]);
+  }
+  return r.path
+    ? localLink(
+        r,
+        r.short +
+          (["Lab", "Exam", "Key"].includes(r.short) ? " · " + r.title : ""),
+      )
+    : ext(r.title, r.links[0][1]);
+}
+function tag(id) {
+  const r = resources[id];
+  if (!r) return "";
+  return (
+    '<a class="tag ' +
+    (r.group === "Projects" ? "project" : r.group === "Exams" ? "exam" : "") +
+    '" href="' +
+    materialRoute(r.path) +
+    '" title="' +
+    esc(r.title) +
+    '">' +
+    esc(r.short === "Exam" ? r.title : r.short) +
+    "</a>"
+  );
+}
+function sidebar(active) {
+  const links = Object.keys(navNames)
+    .filter((k) => k !== "workspace")
+    .map(
+      (k) =>
+        '<a class="side-link" ' +
+        (k === active ? 'aria-current="page"' : "") +
+        ' href="#' +
+        k +
+        '">' +
+        icon(k) +
+        " " +
+        navNames[k] +
+        "</a>",
+    )
+    .join("");
+  const quick = [
+    ["p0", "Particle simulator"],
+    ["p2", "Array deque"],
+    ["p1", "Linked deque"],
+    ["p3", "Percolation"],
+    ["p4a", "NGordnet"],
+    ["p5a", "Build your own world"],
+  ];
+  side.innerHTML =
+    '<div class="nav-title">Course navigation</div><nav aria-label="Course navigation">' +
+    links +
+    '</nav><div class="nav-title">Project shortcuts</div><nav aria-label="Projects">' +
+    quick
+      .map(
+        ([id, name]) =>
+          '<a class="side-link" href="' +
+          materialRoute(resources[id].path) +
+          '"><span class="mini">' +
+          id.slice(0, 2).toUpperCase() +
+          "</span>" +
+          name +
+          "</a>",
+      )
+      .join("") +
+    '</nav><div class="side-bottom"><a class="side-link" ' +
+    (active === "workspace" ? 'aria-current="page"' : "") +
+    ' href="#workspace">' +
+    icon("local") +
+    " Local workspace</a></div>";
+}
+function taskList(w, withRefs = true) {
+  return w.tasks
+    .map(
+      (t, i) =>
+        '<div class="task ' +
+        (checked(w, i) ? "completed" : "") +
+        '"><input id="check-' +
+        idOf(w, i) +
+        '" type="checkbox" data-task="' +
+        idOf(w, i) +
+        '" ' +
+        (checked(w, i) ? "checked" : "") +
+        '><div><label for="check-' +
+        idOf(w, i) +
+        '">' +
+        esc(t.title) +
+        "</label>" +
+        (withRefs
+          ? '<div class="tiny-links">' + t.refs.map(refLink).join("") + "</div>"
+          : "") +
+        '</div><span class="duration">' +
+        dur(t.minutes) +
+        "</span></div>",
+    )
+    .join("");
+}
+function ledger() {
+  return (
+    '<div class="ledger" aria-label="Weekly progress">' +
+    weeks
+      .map(
+        (w) =>
+          '<a class="' +
+          (complete(w)
+            ? "done"
+            : minutes(w)
+              ? "started"
+              : w === current()
+                ? "current"
+                : "") +
+          '" href="' +
+          wr(w.week) +
+          '" aria-label="Week ' +
+          w.week +
+          ", " +
+          dur(minutes(w)) +
+          ' completed" title="Week ' +
+          w.week +
+          " · " +
+          dur(minutes(w)) +
+          ' of 8h"></a>',
+      )
+      .join("") +
+    "</div>"
+  );
+}
+function progressCard() {
+  const m = weeks.reduce((s, w) => s + minutes(w), 0),
+    cnt = weeks.filter(complete).length,
+    p = percent(m, 10560);
+  return (
+    '<section class="panel"><div class="overline">Study record</div><h2>Course progress</h2><div class="progress-stat">' +
+    p +
+    '%</div><div class="meter" role="progressbar" aria-label="Course progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' +
+    p +
+    '"><span style="width:' +
+    p +
+    '%"></span></div><p class="panel-note">' +
+    cnt +
+    " of 22 weeks complete · " +
+    dur(m) +
+    " of 176h</p>" +
+    ledger() +
+    '<p style="margin-top:16px"><a class="text-link" href="#progress">View progress</a></p></section>'
+  );
+}
+function treeArt() {
+  const nodes = [
+    [150, 34, "48"],
+    [85, 93, "20"],
+    [214, 93, "72"],
+    [43, 154, "09"],
+    [113, 154, "27"],
+    [186, 154, "61"],
+    [258, 154, "88"],
+  ];
+  const branches = [
+    [0, 1],
+    [0, 2],
+    [1, 3],
+    [1, 4],
+    [2, 5],
+    [2, 6],
+  ];
+  return (
+    '<div class="hero-art"><svg role="img" aria-label="A search for 27 visits 48, 20, then 27 in a binary search tree" viewBox="0 0 300 215">' +
+    branches
+      .map(
+        ([a, b]) =>
+          '<path d="M' +
+          nodes[a][0] +
+          " " +
+          nodes[a][1] +
+          " L" +
+          nodes[b][0] +
+          " " +
+          nodes[b][1] +
+          '" stroke="' +
+          ((a === 0 && b === 1) || (a === 1 && b === 4)
+            ? "#f6ca70"
+            : "#7790a7") +
+          '" stroke-width="2" fill="none"/>',
+      )
+      .join("") +
+    nodes
+      .map(
+        ([x, y, n], i) =>
+          '<g><circle cx="' +
+          x +
+          '" cy="' +
+          y +
+          '" r="18" stroke="' +
+          ([0, 1, 4].includes(i) ? "#ecca83" : "#8ba4b9") +
+          '" stroke-width="1.5" fill="' +
+          (i === 4 ? "#f2c96f" : "#1b3854") +
+          '"/><text x="' +
+          x +
+          '" y="' +
+          (y + 5) +
+          '" fill="' +
+          (i === 4 ? "#172f48" : "#e7edf1") +
+          '" text-anchor="middle" font-size="14" font-family="monospace">' +
+          n +
+          "</text></g>",
+      )
+      .join("") +
+    '<text x="150" y="198" fill="#c4d2df" text-anchor="middle" font-size="10" letter-spacing="1.4" font-family="monospace">BINARY SEARCH · KEY 27</text></svg></div>'
+  );
+}
+function table(list) {
+  return (
+    '<div class="schedule"><div class="sched-row sched-label"><span>Week</span><span>Topic</span><span>Coursework</span><span>Progress</span></div>' +
+    list
+      .map(
+        (w) =>
+          '<div class="sched-row"><a class="mono" href="' +
+          wr(w.week) +
+          '">' +
+          numbered(w.week) +
+          '</a><a href="' +
+          wr(w.week) +
+          '">' +
+          esc(w.title) +
+          '</a><div class="tags">' +
+          w.assignments
+            .filter((id) => resources[id]?.short !== "Lab")
+            .map(tag)
+            .join("") +
+          '</div><span class="status ' +
+          (complete(w) ? "done" : "") +
+          '">' +
+          (complete(w)
+            ? "Complete"
+            : minutes(w)
+              ? percent(minutes(w), 480) + "%"
+              : "Not started") +
+          "</span></div>",
+      )
+      .join("") +
+    "</div>"
+  );
+}
+function title(top, name, summary) {
+  return (
+    '<div class="page-title"><div class="overline">' +
+    esc(top) +
+    "</div><h1>" +
+    esc(name) +
+    "</h1><p>" +
+    esc(summary) +
+    "</p></div>"
+  );
+}
+function home() {
+  const w = current(),
+    last = complete(w);
+  const start = Math.min(w.week - 1, weeks.length - 4);
+  return (
+    '<section class="hero"><div class="hero-copy"><div class="overline">CS 61B &nbsp; / &nbsp; Spring 2026</div><h1>Data Structures<br>in Rust</h1><p>Berkeley lectures, Rust coursework, and your personal study schedule. 22 weeks at 8 hours per week.</p><div class="hero-actions"><a class="primary" href="' +
+    wr(w.week) +
+    '">' +
+    (last ? "Review week " : minutes(w) ? "Continue week " : "Start week ") +
+    numbered(w.week) +
+    '</a><a class="hero-link" href="https://sp26.datastructur.es/" target="_blank" rel="noopener noreferrer">Original course</a></div></div>' +
+    treeArt() +
+    '</section><div class="dashboard-grid"><section class="panel"><div class="card-head"><span class="overline">Week ' +
+    numbered(w.week) +
+    " · " +
+    esc(w.phase) +
+    '</span><a class="text-link" href="' +
+    wr(w.week) +
+    '">Week guide</a></div><h2>' +
+    esc(w.title) +
+    "</h2>" +
+    taskList(w, false) +
+    "</section>" +
+    progressCard() +
+    '</div><div class="section-head"><h2>Course schedule</h2><a class="text-link" href="#schedule">All 22 weeks</a></div>' +
+    table(weeks.slice(start, start + 4))
+  );
+}
+function resourceRecord(r) {
+  const heading = r.path
+    ? localLink(r, r.short + " · " + r.title)
+    : ext(r.title, r.links[0][1]);
+  return (
+    '<div class="record"><div><h3>' +
+    heading +
+    "</h3><p>" +
+    esc(r.group) +
+    (r.weeks.length ? " · Week " + r.weeks.join(", ") : "") +
+    '</p></div><div class="links">' +
+    (r.path
+      ? '<a href="' + materialRoute(r.path) + '">Rust material</a>'
+      : "") +
+    r.links.map(([label, url]) => ext(label, url)).join("") +
+    "</div></div>"
+  );
+}
+function records(ids) {
+  return (
+    '<div class="list">' +
+    ids
+      .map((id) => resources[id])
+      .filter(Boolean)
+      .map(resourceRecord)
+      .join("") +
+    "</div>"
+  );
+}
+function filterBar(labels) {
+  return (
+    '<div class="filters" aria-label="Filter">' +
+    labels
+      .map(
+        (x) =>
+          '<button data-filter="' +
+          esc(x) +
+          '" aria-pressed="' +
+          (x === filter) +
+          '">' +
+          esc(x) +
+          "</button>",
+      )
+      .join("") +
+    "</div>"
+  );
+}
+function schedule() {
+  const phases = ["All", ...new Set(weeks.map((w) => w.phase))];
+  return (
+    title(
+      "Spring 2026",
+      "Course schedule",
+      "Each week has four study blocks totalling eight hours. Open a week for its lectures, Rust bridge and local coursework.",
+    ) +
+    filterBar(phases) +
+    table(weeks.filter((w) => filter === "All" || w.phase === filter))
+  );
+}
+function library(isAssignments) {
+  const groups = isAssignments
+    ? ["All", "Homeworks", "Projects", "Labs", "Quizzes", "Exams"]
+    : [
+        "All",
+        "Lectures",
+        "Discussions",
+        "Rust references",
+        "Course resources",
+        ...(Object.values(resources).some((r) => r.group === "Answer keys") ? ["Answer keys"] : []),
+      ];
+  const items = Object.values(resources).filter(
+    (r) => groups.includes(r.group) && (filter === "All" || r.group === filter),
+  );
+  return (
+    title(
+      "Course materials",
+      isAssignments ? "Assignments" : "Resource library",
+      isAssignments
+        ? "Open an English brief, then implement and test it in your local IDE. Project letters identify milestones in a shared crate."
+        : "Open original Berkeley resources directly, or use the Rust companions and discussion sheets saved in your repository.",
+    ) +
+    filterBar(groups) +
+    items.map(resourceRecord).join("")
+  );
+}
+function weekPage(w) {
+  const book = { 1: "book11", 4: "book13", 5: "book15", 12: "book12" }[w.week];
+  return (
+    '<a class="back" href="#schedule">Course schedule</a>' +
+    title("Week " + numbered(w.week) + " / " + w.phase, w.title, w.goal) +
+    '<div class="dashboard-grid"><section class="panel"><div class="card-head"><h2>Study blocks</h2><span class="mono">' +
+    dur(minutes(w)) +
+    " / 8h</span></div>" +
+    taskList(w) +
+    '</section><section class="panel"><div class="overline">Lecture companion</div><h2>The Rust connection</h2><p>' +
+    esc(w.bridge) +
+    '</p></section></div><section class="reader"><h2>Check your understanding</h2><p>' +
+    esc(w.question) +
+    "</p>" +
+    (inventory.has("coursework/quizzes/keys/w" + numbered(w.week) + ".md")
+      ? '<a href="' + materialRoute("coursework/quizzes/keys/w" + numbered(w.week) + ".md") + '">Read your local reasoning notes</a>'
+      : "") +
+    '</section><div class="section-head"><h2>Resources for this week</h2></div><h3 class="resource-group">Berkeley lectures &amp; Rust companions</h3>' +
+    records(w.lectures.map((n) => "l" + n)) +
+    (w.discussions.length
+      ? '<h3 class="resource-group">Discussions</h3>' +
+        records(w.discussions.map((n) => "d" + n))
+      : "") +
+    '<h3 class="resource-group">Local coursework</h3>' +
+    records([...w.assignments, "quiz" + w.week]) +
+    (book
+      ? '<h3 class="resource-group">The Rust Book</h3>' + records([book])
+      : "") +
+    '<div class="week-foot">' +
+    (w.week > 1
+      ? '<a href="' + wr(w.week - 1) + '">Previous week</a>'
+      : "<span></span>") +
+    (w.week < 22
+      ? '<a href="' + wr(w.week + 1) + '">Next week</a>'
+      : '<a href="#progress">Review progress</a>') +
+    "</div>"
+  );
+}
+function progress() {
+  return (
+    title(
+      "Personal study record",
+      "My progress",
+      "Check off study blocks as you finish them. Completed time is the planned duration of those blocks.",
+    ) +
+    '<div class="dashboard-grid">' +
+    progressCard() +
+    '<section class="panel"><div class="overline">Backup</div><h2>Your study record</h2><p class="panel-note">' +
+    (saveFailed
+      ? "Browser storage is unavailable in this session. Export before closing."
+      : "Progress is saved in this browser for this local address. Export it before clearing browser data or switching browsers.") +
+    '</p><div class="controls" style="margin-top:16px"><button class="secondary" data-action="export">Export progress</button><button class="secondary" data-action="import">Restore backup</button><input hidden type="file" id="restore" accept="application/json,.json"></div></section></div>' +
+    table(weeks)
+  );
+}
+function workspacePage() {
+  return (
+    title(
+      "IDE workflow",
+      "Local workspace",
+      "Open the root Cargo.toml in IntelliJ IDEA with Rust support. Use the dashboard to read and record your work.",
+    ) +
+    '<section class="reader"><h2>Open the course</h2><p>Choose File → Open in your IDE and select this directory.</p><pre>' +
+    esc(workspace) +
+    '</pre><button class="secondary" data-copy="' +
+    esc(workspace) +
+    '">Copy workspace path</button><h2>Study locally</h2><ol><li>Open the current week and read its Rust companion.</li><li>Follow an assignment link to its brief and examples.</li><li>Edit the assigned Rust module in your IDE. From the root, run <code>cargo check --workspace</code> or the package command in the brief.</li><li>Mark the study block complete once you can explain your result.</li></ol><h2>Your files</h2><p>Write code and answers under <code>coursework/</code>. Git ignores this entire local workspace. The original templates live under <code>starter/</code>. Browser progress and exported backups stay on your device.</p></section>'
+  );
+}
+async function reader(path, token) {
+  if (!inventory.has(path)) throw Error("This course file is unavailable.");
+  const response = await fetch(
+    "/" + path.split("/").map(encodeURIComponent).join("/"),
+  );
+  if (!response.ok) throw Error("Could not read the course file.");
+  const source = await response.text();
+  if (token !== renderId) return;
+  const item = Object.values(resources).find((r) => r.path === path);
+  const parts = path.split("/"),
+    base = parts.slice(0, -1).join("/");
+  let family = base;
+  if (parts[1] === "assignments") family = parts.slice(0, 3).join("/");
+  const related = [...inventory].filter(
+    (p) => p.startsWith(family + "/") && p !== path,
+  );
+  const sep = workspace.includes("\\") ? "\\" : "/",
+    full = workspace + sep + path.replaceAll("/", sep);
+  const back = item?.weeks[0];
+  const body = path.endsWith(".md")
+    ? markdown(source, path)
+    : "<pre><code>" + esc(source) + "</code></pre>";
+  return (
+    '<div class="reader-tools"><div class="controls">' +
+    (back
+      ? '<a class="secondary" href="' +
+        wr(back) +
+        '">Week ' +
+        numbered(back) +
+        "</a>"
+      : "") +
+    '<a class="secondary" href="#' +
+    (parts[1] === "lectures" || parts[1] === "discussions"
+      ? "resources"
+      : "assignments") +
+    '">Browse materials</a><button class="secondary" data-copy="' +
+    esc(full) +
+    '">Copy file path</button></div><details><summary>Local files &amp; IDE path</summary><pre>' +
+    esc(full) +
+    '</pre><div class="file-list">' +
+    related
+      .map(
+        (p) =>
+          '<a href="' +
+          materialRoute(p) +
+          '">' +
+          esc(p.slice(family.length + 1)) +
+          "</a>",
+      )
+      .join("") +
+    '</div></details></div><article class="reader">' +
+    body +
+    "</article>"
+  );
+}
+async function render(scroll = false) {
+  const token = ++renderId,
+    hash = route(),
+    [page, arg] = hash.split("/");
+  if (page !== lastView) {
+    filter = "All";
+    lastView = page;
+  }
+  const group =
+    page === "week"
+      ? "schedule"
+      : page === "read"
+        ? hash.includes("/lectures/") || hash.includes("/discussions/")
+          ? "resources"
+          : "assignments"
+        : page;
+  const w = page === "week" ? weeks.find((w) => w.week === Number(arg)) : null;
+  const name = w
+    ? "Week " + numbered(w.week)
+    : page === "read"
+      ? "Course material"
+      : navNames[page] || "Course home";
+  document.title = name + " · CS 61B in Rust";
+  document.querySelector("#crumb").textContent = "CS 61B  /  " + name;
+  sidebar(group);
+  try {
+    let html;
+    if (page === "read")
+      html = await reader(decodeURIComponent(hash.slice(5)), token);
+    else if (page === "week" && w) html = weekPage(w);
+    else if (page === "schedule") html = schedule();
+    else if (page === "resources" || page === "assignments")
+      html = library(page === "assignments");
+    else if (page === "progress") html = progress();
+    else if (page === "workspace") html = workspacePage();
+    else if (page === "home") html = home();
+    else throw Error("This course page does not exist.");
+    if (token === renderId) {
+      main.innerHTML = html;
+      if (scroll) {
+        window.scrollTo(0, 0);
+        main.focus({ preventScroll: true });
+      }
+    }
+  } catch (e) {
+    if (token === renderId)
+      main.innerHTML =
+        "<h1>Unable to open material</h1><p>" +
+        esc(e.message) +
+        '</p><a href="#home">Course home</a>';
+  }
+}
+function results() {
+  const q = search.value.toLowerCase().trim();
+  const entries = [
+    ...weeks.map((w) => ({
+      title: "Week " + numbered(w.week) + " · " + w.title,
+      group: w.phase,
+      url: wr(w.week),
+    })),
+    ...Object.values(resources).map((r) => ({
+      title: r.short + " · " + r.title,
+      group: r.group,
+      url: r.path ? materialRoute(r.path) : r.links[0][1],
+    })),
+  ];
+  const matches = entries
+    .filter((e) => (e.title + " " + e.group).toLowerCase().includes(q))
+    .slice(0, 32);
+  document.querySelector("#search-results").innerHTML = matches.length
+    ? matches
+        .map(
+          (e) =>
+            '<a href="' +
+            esc(e.url) +
+            '" ' +
+            (e.url.startsWith("http")
+              ? 'target="_blank" rel="noopener noreferrer"'
+              : "") +
+            ">" +
+            esc(e.title) +
+            "<small>" +
+            esc(e.group) +
+            "</small></a>",
+        )
+        .join("")
+    : '<p class="muted">No matching resources.</p>';
+}
+function openSearch() {
+  if (!weeks) return;
+  search.value = "";
+  results();
+  dialog.showModal();
+  search.focus();
+}
+function exportData() {
+  const url = URL.createObjectURL(
+    new Blob(
+      [JSON.stringify({ version: 1, completed: [...done].sort() }, null, 2)],
+      { type: "application/json" },
+    ),
+  );
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "cs61b-study-progress.json";
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+document.addEventListener("click", async (e) => {
+  if (e.target.closest("#search-results a")) dialog.close();
+  if (e.target.closest("aside a")) document.body.classList.remove("menu-open");
+  const b = e.target.closest("button");
+  if (!b) return;
+  if (b.dataset.filter) {
+    filter = b.dataset.filter;
+    render();
+    return;
+  }
+  if (b.dataset.copy) {
+    try {
+      await navigator.clipboard.writeText(b.dataset.copy);
+      notify("Path copied.");
+    } catch {
+      window.prompt("Copy this path", b.dataset.copy);
+    }
+    return;
+  }
+  switch (b.dataset.action) {
+    case "menu":
+      document.body.classList.toggle("menu-open");
+      break;
+    case "search":
+      openSearch();
+      break;
+    case "theme": {
+      const next =
+        document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+      document.documentElement.dataset.theme = next;
+      try {
+        localStorage.setItem("cs61b.theme", next);
+      } catch {}
+      break;
+    }
+    case "export":
+      exportData();
+      break;
+    case "import":
+      document.querySelector("#restore")?.click();
+      break;
+  }
+});
+document.addEventListener("change", async (e) => {
+  if (e.target.dataset.task) {
+    const field = e.target.id,
+      id = e.target.dataset.task;
+    if (e.target.checked) done.add(id);
+    else done.delete(id);
+    save();
+    await render();
+    document.getElementById(field)?.focus({ preventScroll: true });
+  }
+  if (e.target.id === "restore" && e.target.files.length) {
+    try {
+      const restored = safeProgress(JSON.parse(await e.target.files[0].text()));
+      if (
+        confirm(
+          "Replace this browser’s course progress with the selected backup?",
+        )
+      ) {
+        done = restored;
+        save();
+        await render();
+        notify("Progress restored.");
+      }
+    } catch (err) {
+      notify(err.message || "Could not restore this backup.");
+    }
+    e.target.value = "";
+  }
+});
+search.addEventListener("input", results);
+document.addEventListener("keydown", (e) => {
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+    e.preventDefault();
+    if (dialog.open) dialog.close();
+    else openSearch();
+  }
+});
+window.addEventListener("hashchange", () => {
+  document.body.classList.remove("menu-open");
+  if (weeks) render(true);
+});
+window.addEventListener("storage", (e) => {
+  if (e.key === KEY && weeks) {
+    try {
+      done = e.newValue ? safeProgress(JSON.parse(e.newValue)) : new Set();
+      render();
+    } catch {}
+  }
+});
+async function json(url) {
+  const response = await fetch(url);
+  if (!response.ok) throw Error("Could not load " + url);
+  return response.json();
+}
+try {
+  const [w, source, files, root] = await Promise.all([
+    json("/dashboard/weeks.json"),
+    json("/dashboard/berkeley.json"),
+    json("/api/files"),
+    json("/api/workspace"),
+  ]);
+  weeks = w;
+  inventory = new Set(files);
+  resources = catalog(source, weeks, inventory);
+  workspace = root.path;
+  try {
+    const raw = localStorage.getItem(KEY);
+    if (raw) done = safeProgress(JSON.parse(raw));
+  } catch {
+    saveFailed = true;
+  }
+  await render();
+} catch (e) {
+  main.innerHTML =
+    "<h1>Course files unavailable</h1><p>" +
+    esc(e.message) +
+    "</p><p>Open Study.cmd from the repository to start the local dashboard.</p>";
+}

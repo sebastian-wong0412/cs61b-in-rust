@@ -1,0 +1,10 @@
+10,animal creature,a living organism
+20,bird avian,a feathered animal
+25,tern,first shared word
+30,finch,a small bird
+35,rook,a kind of bird
+40,crane,a long-legged bird
+50,machine,an apparatus
+60,crane hoist,a lifting machine
+75,tern gear,second occurrence of a shared word
+80,tool,a device

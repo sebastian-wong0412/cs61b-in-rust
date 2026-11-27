@@ -1,0 +1,22 @@
+# Distribute templates. Learners edit local copies created by study.py.
+/*
+!/.gitignore
+!/README.md
+!/Study.cmd
+!/study.py
+!/dashboard/
+!/starter/
+
+**/keys/
+**/KEY.md
+**/SOLUTIONS.md
+**/HINTS.md
+**/cs61b-study-progress*.json
+/target/
+**/target/
+.idea/
+*.iml
+__pycache__/
+.study/
+**/saves/
+**/*.save
