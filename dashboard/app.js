@@ -1,3 +1,4 @@
+import { mountGrader } from "./grading.js";
 import { catalog } from "./catalog.js";
 import { escapeHTML as esc, markdown, materialRoute } from "./reader.js";
 
@@ -538,30 +539,34 @@ function gradeLabel(report) {
     }[report.status] || "Checked";
   return label + " · " + report.passed + "/" + report.total + " checks";
 }
-function gradePanel(item, grades) {
+function gradePanel(item) {
   const id = judgeId(item);
   if (!id) return "";
-  const written =
-    ["Discussions", "Quizzes", "Exams"].includes(item.group) ||
-    ["hw05", "hw07", "hw10", "p4b", "p5a"].includes(id);
-  const python = workspace.includes("\\") ? "py -3" : "python3";
-  const command = python + " grade.py " + id;
-  const explanation = written
-    ? "Prepare the numeric checkpoint sheet, fill in its response fields in your IDE, then run the second command. Review the written work separately."
-    : "Run the contract checks from the repository root after editing the exercise in your IDE.";
   return (
-    '<section class="reader"><h2>Local grading</h2><p>' +
-    explanation +
-    "</p><pre>" +
-    (written ? python + " grade.py --prepare " + id + "\n" : "") +
-    command +
-    "</pre>" +
-    (grades[id]
-      ? "<p>Latest result: " + esc(gradeLabel(grades[id])) + "</p>"
-      : "") +
-    "</section>"
+    '<section class="reader grade-desk" tabindex="-1" data-grade-unit="' +
+    esc(id) +
+    '"><div class="overline">On this device</div><h2>Local grading</h2><div class="grader-body">Loading checks…</div></section>'
   );
 }
+function gradePicker() {
+  const options = Object.values(resources)
+    .filter(judgeId)
+    .map(
+      (item) =>
+        '<option value="' +
+        esc(materialRoute(item.path)) +
+        '">' +
+        esc(item.short + " · " + item.title) +
+        "</option>",
+    )
+    .join("");
+  return (
+    '<div class="controls grade-picker"><label for="pick-grade">Choose a unit</label><select id="pick-grade">' +
+    options +
+    '</select><button class="secondary" data-action="open-grading">Open grader</button></div>'
+  );
+}
+let focusGrading = false;
 function progress(grades) {
   const recent = Object.entries(grades).sort((a, b) =>
     String(b[1].checked_at).localeCompare(String(a[1].checked_at)),
@@ -592,8 +597,8 @@ function progress(grades) {
       : "Progress is saved in this browser for this local address. Export it before clearing browser data or switching browsers.") +
     '</p><div class="controls" style="margin-top:16px"><button class="secondary" data-action="export">Export progress</button><button class="secondary" data-action="import">Restore backup</button><input hidden type="file" id="restore" accept="application/json,.json"></div></section></div>' +
     '<div class="section-head"><h2>Local grades</h2><button class="secondary" data-action="refresh-grades">Refresh results</button></div>' +
-    (reports ||
-      '<p class="muted">Run a grading command from an assignment page to record your first result.</p>') +
+    gradePicker() +
+    (reports || '<p class="muted">Grade a unit to see its result here.</p>') +
     '<div class="section-head"><h2>Weekly study record</h2></div>' +
     table(weeks)
   );
@@ -612,7 +617,7 @@ function workspacePage() {
     '">Copy workspace path</button><h2>Study locally</h2><ol><li>Open the current week and read its Rust companion.</li><li>Follow an assignment link to its brief and examples.</li><li>Edit the assigned Rust module in your IDE. From the root, run <code>cargo check --workspace</code> or the package command in the brief.</li><li>Mark the study block complete once you can explain your result.</li></ol><h2>Your files</h2><p>Write code and answers under <code>coursework/</code>. Git ignores this entire local workspace. The original templates live under <code>starter/</code>. Browser progress and exported backups stay on your device.</p></section>'
   );
 }
-async function reader(path, token, grades) {
+async function reader(path, token) {
   if (!inventory.has(path)) throw Error("This course file is unavailable.");
   const response = await fetch(
     "/" + path.split("/").map(encodeURIComponent).join("/"),
@@ -649,7 +654,11 @@ async function reader(path, token, grades) {
       : "assignments") +
     '">Browse materials</a><button class="secondary" data-copy="' +
     esc(full) +
-    '">Copy file path</button></div><details><summary>Local files &amp; IDE path</summary><pre>' +
+    '">Copy file path</button>' +
+    (judgeId(item)
+      ? '<button class="primary" data-action="jump-grading">Open grader</button>'
+      : "") +
+    "</div><details><summary>Local files &amp; IDE path</summary><pre>" +
     esc(full) +
     '</pre><div class="file-list">' +
     related
@@ -665,7 +674,7 @@ async function reader(path, token, grades) {
     '</div></details></div><article class="reader">' +
     body +
     "</article>" +
-    gradePanel(item, grades)
+    gradePanel(item)
   );
 }
 async function render(scroll = false) {
@@ -695,11 +704,10 @@ async function render(scroll = false) {
   sidebar(group);
   try {
     let html;
-    const grades = ["read", "progress"].includes(page)
-      ? await json("/api/grades").catch(() => ({}))
-      : {};
+    const grades =
+      page === "progress" ? await json("/api/grades").catch(() => ({})) : {};
     if (page === "read")
-      html = await reader(decodeURIComponent(hash.slice(5)), token, grades);
+      html = await reader(decodeURIComponent(hash.slice(5)), token);
     else if (page === "week" && w) html = weekPage(w);
     else if (page === "schedule") html = schedule();
     else if (page === "resources" || page === "assignments")
@@ -710,9 +718,19 @@ async function render(scroll = false) {
     else throw Error("This course page does not exist.");
     if (token === renderId) {
       main.innerHTML = html;
+      const gradeDesk = main.querySelector("[data-grade-unit]");
+      if (gradeDesk) mountGrader(gradeDesk);
+
       if (scroll) {
         window.scrollTo(0, 0);
         main.focus({ preventScroll: true });
+      }
+      if (focusGrading) {
+        focusGrading = false;
+        if (gradeDesk) {
+          gradeDesk.focus({ preventScroll: true });
+          gradeDesk.scrollIntoView({ block: "start" });
+        }
       }
     }
   } catch (e) {
@@ -799,6 +817,16 @@ document.addEventListener("click", async (e) => {
     return;
   }
   switch (b.dataset.action) {
+    case "open-grading":
+      focusGrading = true;
+      location.hash = document.querySelector("#pick-grade").value;
+      break;
+    case "jump-grading": {
+      const desk = main.querySelector("[data-grade-unit]");
+      desk?.focus({ preventScroll: true });
+      desk?.scrollIntoView({ block: "start" });
+      break;
+    }
     case "refresh-grades":
       render();
       break;

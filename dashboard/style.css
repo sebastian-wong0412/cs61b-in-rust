@@ -953,3 +953,86 @@ main:focus {
     display: none;
   }
 }
+.grade-desk {
+  margin-top: 20px;
+  scroll-margin-top: 72px;
+}
+.grade-desk .grader-body > p {
+  margin: 10px 0 14px;
+}
+.grade-form .controls {
+  margin-top: 14px;
+}
+.grade-field {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 9rem;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+}
+.grade-field input {
+  width: 100%;
+  color: var(--text);
+  background: var(--surface);
+  padding: 7px 9px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+}
+.grade-form button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+.grade-picker {
+  margin: 12px 0 18px;
+}
+.grade-picker select {
+  max-width: 100%;
+}
+.grade-results {
+  margin-top: 16px;
+  border-top: 1px solid var(--line);
+  padding-top: 14px;
+}
+.grade-results small,
+.grade-notice {
+  color: var(--muted);
+}
+.grade-results ul {
+  padding: 0;
+  list-style: none;
+}
+.grade-results li {
+  display: grid;
+  grid-template-columns: 6.5rem minmax(0, 1fr);
+  gap: 8px;
+  align-items: baseline;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--line);
+}
+.grade-results pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  margin: 8px 0;
+}
+.grade-status {
+  color: var(--muted);
+  text-transform: capitalize;
+}
+.grade-status[data-status="passed"] {
+  color: var(--green);
+}
+.grade-status[data-status="failed"],
+.grade-status[data-status="timeout"] {
+  font-weight: 700;
+  color: var(--text);
+}
+@media (max-width: 640px) {
+  .grade-field {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+  .grade-field input {
+    max-width: 12rem;
+  }
+}

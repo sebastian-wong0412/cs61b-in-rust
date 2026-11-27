@@ -23,25 +23,17 @@ You need **Python 3.10+** to open the dashboard and **stable Rust with Cargo** t
 
 ## Your first exercise in IDEA
 
-Open the **root `Cargo.toml`** with IntelliJ IDEA and Rust support, or another Rust IDE. Select `coursework/assignments/hw01/README.md`, then open `coursework/assignments/hw01/src/lib.rs`. From the repository root run:
+1. Open the **root `Cargo.toml`** in IntelliJ IDEA with Rust support, or another Rust IDE.
+2. In the dashboard, open **Week 01 → HW01 → Open grader**. Select **Run checks** to see how the starter behaves.
+3. Edit and save `coursework/assignments/hw01/src/lib.rs` in your IDE. Select **Run checks** again to see the updated results. Each failing case includes its diagnostic output.
 
-```sh
-cargo test -p cs61b-hw01 --offline
-```
+## Grade from the dashboard
 
-The starter smoke test should pass. A separate regression example is marked ignored. Run it explicitly, reproduce the bug, and fix it in your local exercise:
+- **Rust work:** open the homework, project stage or algorithm lab and select **Open grader → Run checks**. Compilation and testing run on your machine. You can navigate away and return to the result.
+- **Written work:** open a discussion, quiz, exam or theory unit. Under **Open grader**, enter the numeric checkpoint responses. **Save draft** keeps them for later. **Grade answers** saves and checks them. Proofs, design and demonstrations have separate review prompts.
+- **Results:** open **My progress → Local grades** to review results or choose another unit. Grades and drafts are saved in the Git-ignored `.study/` directory. Checking a submission does not change your study-block checkboxes.
 
-```sh
-cargo test -p cs61b-hw01 --offline -- --ignored
-```
-
-To prepare the IDE workspace without launching the dashboard, run `python3 study.py --init` (Windows: `py -3 study.py --init`). To check all starter packages, run `cargo test --workspace --all-targets --offline`.
-
-## Grade an exercise
-
-Run `python3 grade.py hw01` from the repository root, or `py -3 grade.py hw01` on Windows. The command tests your editable Rust crate and prints a result for each case. Start with `grade.py list` to see all unit IDs. For a written unit, run `python3 grade.py --prepare hw05`, fill in the local response sheet, then run `python3 grade.py hw05`. Written checkpoints cover objective questions; proofs, design and demonstrations have separate review prompts.
-
-Open **My progress → Local grades** to see the latest results. Reports and responses live under the Git-ignored `.study/` directory. See the [grading guide](grader/README.md) for batch commands, coverage and feedback.
+On Windows, double-clicking `Study.cmd` starts the entire dashboard workflow. The optional CLI also supports batch checks and JSON output. See the [grading guide](grader/README.md).
 
 ## Where your work goes
 

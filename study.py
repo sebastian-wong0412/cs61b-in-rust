@@ -57,12 +57,13 @@ def course_file(name):
 
 
 class Handler(BaseHTTPRequestHandler):
-    def send_body(self, content, kind):
-        self.send_response(200)
+    def send_body(self, content, kind, status=200):
+        self.send_response(status)
         self.send_header("Content-Type", kind)
         self.send_header("Content-Length", str(len(content)))
-        self.send_header("Cache-Control", "no-cache")
+        self.send_header("Cache-Control", "no-store" if self.path.startswith("/api/") else "no-cache")
         self.send_header("X-Content-Type-Options", "nosniff")
+        self.send_header("X-Frame-Options", "DENY")
         self.end_headers()
         if self.command != "HEAD":
             self.wfile.write(content)
@@ -70,8 +71,53 @@ class Handler(BaseHTTPRequestHandler):
     def do_HEAD(self):
         self.do_GET()
 
+    def local_host(self):
+        port = self.server.server_port
+        names = {f"127.0.0.1:{port}", f"localhost:{port}"}
+        if port == 80:
+            names.update({"127.0.0.1", "localhost"})
+        return self.headers.get("Host") in names
+
+    def grading(self, unit, action=None):
+        from grader.web import RequestError, desk, engine
+        try:
+            if unit not in engine.IDS:
+                raise RequestError(404, "Unknown course unit.")
+            if action is None:
+                result = desk.state(unit)
+            else:
+                if self.headers.get("Origin") != "http://" + self.headers["Host"]:
+                    raise RequestError(403, "Open the grading form on the local dashboard.")
+                if self.headers.get_content_type() != "application/json":
+                    raise RequestError(415, "Use the dashboard grading form.")
+                size = int(self.headers.get("Content-Length", "0"))
+                if not 0 < size <= 16384:
+                    raise RequestError(400, "Invalid grading request size.")
+                result = desk.submit(unit, action, json.loads(self.rfile.read(size)))
+            self.send_body(json.dumps(result).encode(), "application/json")
+        except (RequestError, OSError, ValueError) as error:
+            status = error.status if isinstance(error, RequestError) else 400
+            self.send_body(json.dumps({"error": str(error)}).encode(), "application/json", status)
+
+    def do_POST(self):
+        if not self.local_host():
+            self.send_error(403)
+            return
+        match = re.fullmatch(r"/api/grading/([a-z0-9]+)/(save|run)", urlsplit(self.path).path)
+        if match:
+            self.grading(*match.groups())
+        else:
+            self.send_error(404)
+
     def do_GET(self):
+        if not self.local_host():
+            self.send_error(403)
+            return
         route = unquote(urlsplit(self.path).path)
+        grading = re.fullmatch(r"/api/grading/([a-z0-9]+)", route)
+        if grading:
+            self.grading(grading[1])
+            return
         if route == "/api/grades":
             grades = {}
             for path in sorted((ROOT / ".study" / "grades").glob("*.json")):

@@ -1,0 +1,85 @@
+import json
+from pathlib import Path
+import tempfile
+from threading import Event, Thread
+import time
+import unittest
+from urllib.error import HTTPError
+from urllib.request import Request, urlopen
+from unittest.mock import patch
+
+import grade
+from grader import web
+from study import Handler, ThreadingHTTPServer
+
+
+class GradingWebTests(unittest.TestCase):
+    def setUp(self):
+        tmp = self.enter_temp()
+        private = patch.object(grade, "PRIVATE", Path(tmp))
+        private.start()
+        self.addCleanup(private.stop)
+        desk = patch.object(web, "desk", web.GradingDesk())
+        desk.start()
+        self.addCleanup(desk.stop)
+        server = ThreadingHTTPServer(("127.0.0.1", 0), Handler)
+        Thread(target=server.serve_forever, daemon=True).start()
+        self.addCleanup(server.server_close)
+        self.addCleanup(server.shutdown)
+        self.origin = f"http://127.0.0.1:{server.server_port}"
+
+    def enter_temp(self):
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        return temp.name
+
+    def call(self, path, body=None, origin=None):
+        headers = {"Content-Type": "application/json", "Origin": origin or self.origin}
+        req = Request(self.origin + "/api/grading/" + path,
+                      None if body is None else json.dumps(body).encode(), headers)
+        with urlopen(req, timeout=5) as response:
+            return json.load(response)
+
+    def test_save_grade_and_reopen_written_work(self):
+        state = self.call("quiz01")
+        self.assertIsNone(state["report"])
+        answers = {key: str(expected) for key, _, expected in grade.questions("quiz01")}
+        body = {"revision": state["revision"], "answers": answers}
+        saved = self.call("quiz01/save", body)
+        self.assertNotEqual(saved["revision"], body["revision"])
+        with self.assertRaises(HTTPError) as stale:
+            self.call("quiz01/save", body)
+        self.assertEqual(stale.exception.code, 409)
+        body["revision"] = saved["revision"]
+        self.call("quiz01/run", body)
+        for _ in range(100):
+            result = self.call("quiz01")
+            if not result["running"]:
+                break
+            time.sleep(.01)
+        self.assertEqual(result["report"]["status"], "passed")
+        self.assertEqual({q["id"]: q["response"] for q in result["questions"]}, answers)
+
+    def test_unit_allowlist_and_same_origin(self):
+        for path, body, origin, code in [
+            ("unknown/run", {}, None, 404),
+            ("hw01/run", {}, "http://example.invalid", 403),
+            ("hw01/run", {"args": "ignored"}, None, 400),
+            ("hw01/save", {}, None, 400),
+        ]:
+            with self.subTest(path=path, origin=origin), self.assertRaises(HTTPError) as bad:
+                self.call(path, body, origin)
+            self.assertEqual(bad.exception.code, code)
+
+    def test_pending_run_survives_navigation_and_cannot_run_twice(self):
+        release = Event()
+        with patch.object(grade, "grade", side_effect=lambda _: release.wait(5)) as runner:
+            try:
+                self.assertTrue(self.call("hw01/run", {})["running"])
+                self.assertTrue(self.call("hw01")["running"])
+                with self.assertRaises(HTTPError) as busy:
+                    self.call("hw02/run", {})
+                self.assertEqual(busy.exception.code, 409)
+            finally:
+                release.set()
+            self.assertEqual(runner.call_count, 1)
