@@ -1,80 +1,100 @@
-# CS 61B in Rust
+<h1 align="center">CS 61B in Rust</h1>
 
-Study Berkeley's Spring 2026 data structures course in Rust, with an English dashboard, local IDE exercises, and a **22-week schedule at eight hours per week**. The course starts after chapter 10 of *The Rust Programming Language* and the corresponding Rustlings exercises. This is an independent adaptation of [Berkeley CS 61B](https://sp26.datastructur.es/).
+<p align="center">An independent Rust study track for Berkeley’s Spring 2026 data structures course.</p>
 
-## Prerequisites
+<p align="center">
+  <img alt="Language: Rust" src="https://img.shields.io/badge/Rust-stable-9C472C?style=flat-square">
+  <img alt="Dashboard: Python 3.10 or newer" src="https://img.shields.io/badge/Python-3.10%2B-24577A?style=flat-square">
+  <img alt="Pace: 22 weeks at 8 hours per week" src="https://img.shields.io/badge/22_weeks-8_h_per_week-957029?style=flat-square">
+</p>
 
-- **For the dashboard** — Python 3.10 or newer and a web browser. The dashboard uses only the Python standard library. [Download Python](https://www.python.org/downloads/)
-- **For Rust exercises and grading** — install the current stable Rust toolchain, which includes Cargo. The labs use Rust 2024. [Install Rust with rustup](https://rustup.rs/)
+<p align="center">
+  <a href="https://github.com/sebastian-wong0412/cs61b-in-rust/archive/refs/heads/main.zip"><strong>Download ZIP</strong></a> ·
+  <a href="#download-and-start">Quick start</a> ·
+  <a href="#inside-the-course">Course tour</a> ·
+  <a href="https://sp26.datastructur.es/">Berkeley course site</a>
+</p>
 
-Rust also needs a system linker. If yours is missing, use the setup for your platform. [Rust installation guide](https://doc.rust-lang.org/book/ch01-01-installation.html)
+[![The course dashboard showing the first week’s checklist, a binary search diagram and a fresh study record.](docs/screenshots/course-home.png)](docs/screenshots/course-home.png)
 
-- **Windows** — accept rustup’s Visual Studio C++ Build Tools prompt.
-- **macOS** — run `xcode-select --install` to install the Command Line Tools.
-- **Linux** — install your distribution’s C build tools. On Ubuntu or Debian, run `sudo apt install build-essential`.
+Follow Berkeley’s lectures, then open a Rust starter in your IDE and test the same idea on your machine. You’ll build a deque with a circular array before tackling linked nodes and ownership. Later, you’ll use graph traversal to explore word meanings and find paths through a world you generate.
 
-To check your setup, launch the dashboard below and select **Week 01 → HW01 → Open grader → Run checks**. The untouched starter should pass **1 of 3** checks. That score confirms Python, Cargo and the linker work together.
+The course assumes you’ve finished the first ten chapters of *The Rust Programming Language* and the corresponding Rustlings exercises.
 
 ## Download and start
 
-The course runs locally. Online lectures and slides require an internet connection.
+1. Install **Python 3.10+** for the dashboard and **stable Rust with Cargo** for the exercises. [Prerequisites](#prerequisites)
+2. [Download and extract the ZIP](https://github.com/sebastian-wong0412/cs61b-in-rust/archive/refs/heads/main.zip), or clone with `git clone https://github.com/sebastian-wong0412/cs61b-in-rust.git`.
+3. Open the launcher in the course folder.
 
-1. [Download the ZIP](https://github.com/sebastian-wong0412/cs61b-in-rust/archive/refs/heads/main.zip) and extract it, or run:
+   | Windows | macOS | Linux |
+   | --- | --- | --- |
+   | Double-click `Study.cmd`. | Double-click `Study.command` in Finder. | Right-click `Study.sh` and choose **Run as a Program**, or run `sh ./Study.sh`. |
 
-   ```sh
-   git clone https://github.com/sebastian-wong0412/cs61b-in-rust.git
-   cd cs61b-in-rust
-   ```
+4. In the dashboard, choose **Start week 01**. In IntelliJ IDEA with Rust support, or your preferred Rust IDE, open the **root `Cargo.toml`** created by the launcher.
 
-2. Open the launcher for your desktop from the course folder.
+The dashboard runs in the background. You can close the launcher window or browser tab and come back later. **Exit course** stops the server for all course tabs. If a check is running, wait for the result and click it again. [Open the running dashboard](http://127.0.0.1:6161/)
 
-   - **Windows** — double-click `Study.cmd`.
-   - **macOS** — double-click `Study.command` in Finder. You can close the Terminal window once the dashboard opens.
-   - **Linux** — right-click `Study.sh` in your file manager and choose **Run as a Program** if available. If the file opens in an editor, run `sh ./Study.sh` from the course folder.
+### Your first green check
 
-   On macOS and Linux, the terminal fallback `sh ./Study.sh` also works when a ZIP extractor drops executable permissions.
+Open **Week 01 → HW01 → Open grader → Run checks**. The untouched starter passes **1 of 3** checks. Read one failure, edit `coursework/assignments/hw01/src/lib.rs` in your IDE, save it, then run the checks again.
 
-3. The first launch creates an editable `coursework/` directory and a root `Cargo.toml`. The browser opens the [local dashboard](http://127.0.0.1:6161/). Select **Start week 01**. The launcher can close immediately. The dashboard keeps running in the background, including after you close a browser tab.
+## Inside the course
 
-4. Select **Exit course** in the top-right corner to stop the local server for all course tabs. If a check is running, wait for its result and select **Exit course** again. Your saved progress, drafts and grades are available the next time you launch. Use the same launcher to start again or reopen a running dashboard.
+**22 weeks · 176 study hours · 6 projects.** Start with particle simulation, build array and linked deques, model percolation, query word histories in NGordnet, then design a replayable world in Build Your Own World.
 
-## Your first exercise in IDEA
+- **Read and watch.** The dashboard pairs Berkeley’s lectures, slides and worksheets with 40 Rust lecture companions and 14 discussions. Online resources open at their source.
+- **Build and test.** Work through 10 homework packets and 7 algorithm labs. HW05, HW07 and HW10 provide local practice for topics whose official homework requires Gradescope access. Three projects include local viewers for inspecting your simulations and queries.
+- **Check your understanding.** Use 22 weekly quizzes and 3 timed exams to revisit the material. Save a draft or grade the numeric checkpoints in the browser. Proofs and design decisions have separate review prompts. **My progress → Local grades** brings you back to your latest results. [Grading guide and optional CLI](grader/README.md)
 
-1. Open the **root `Cargo.toml`** in IntelliJ IDEA with Rust support, or another Rust IDE.
-2. In the dashboard, open **Week 01 → HW01 → Open grader**. Select **Run checks** to see how the starter behaves.
-3. Edit and save `coursework/assignments/hw01/src/lib.rs` in your IDE. Select **Run checks** again to see the updated results. Each failing case includes its diagnostic output.
+<details>
+<summary><strong>See a week in dark mode</strong> · Circular arrays</summary>
 
-## Grade from the dashboard
+Week 03 pairs Berkeley’s array diagrams with a Rust indexing question, a fixed-capacity ring lab and the first milestone of the deque project.
 
-- **Rust work:** open the homework, project stage or algorithm lab and select **Open grader → Run checks**. Compilation and testing run on your machine. You can navigate away and return to the result.
-- **Written work:** open a discussion, quiz, exam or theory unit. Under **Open grader**, enter the numeric checkpoint responses. **Save draft** keeps them for later. **Grade answers** saves and checks them. Proofs, design and demonstrations have separate review prompts.
-- **Results:** open **My progress → Local grades** to review results or choose another unit. Grades and drafts are saved in the Git-ignored `.study/` directory. Checking a submission does not change your study-block checkboxes.
+![The Week 03 page in dark mode with four timed study blocks and a Rust companion on circular indexing.](docs/screenshots/week-plan.png)
 
-The optional CLI also supports batch checks and JSON output. See the [grading guide](grader/README.md).
+</details>
+
+<details>
+<summary><strong>See the local grader</strong> · A real HW01 starter run</summary>
+
+The first check passes. The next two expose the starter’s distance bug on extreme and reversed inputs. Each failure includes the Rust test output you can trace back to your code.
+
+![HW01 grading report showing one passed check, two failures and Rust assertion diagnostics.](docs/screenshots/local-grader.png)
+
+</details>
+
+## Prerequisites
+
+- **Dashboard** — Python 3.10 or newer and a web browser. The dashboard uses Python’s standard library. [Download Python](https://www.python.org/downloads/)
+- **Rust exercises** — current stable Rust and Cargo. The labs use Rust 2024. [Install Rust with rustup](https://rustup.rs/)
+- **System linker** — on Windows, accept rustup’s Visual Studio C++ Build Tools prompt. On macOS, use `xcode-select --install`. On Ubuntu or Debian, use `sudo apt install build-essential` if the build tools are missing. [Rust installation guide](https://doc.rust-lang.org/book/ch01-01-installation.html)
 
 ## Where your work goes
 
-| Location | Purpose |
+| Location | What it holds |
 | --- | --- |
-| `starter/` | Versioned distribution templates. Every learner downloads the same starting point. |
-| `coursework/` | Your editable exercises, notes, written answers, local tests, and project saves. Git ignores the entire directory. |
-| Root `Cargo.toml` and `Cargo.lock` | Your generated Cargo workspace, also ignored by Git. |
-| Browser storage | Completed study blocks. Use **My progress → Export progress** to back up or transfer your record. |
-| `.study/` | An optional ignored folder for personal backups. The standard `cs61b-study-progress*.json` export filename is also ignored anywhere in the repository. |
+| `starter/` | Versioned course templates. Everyone starts with the same files. |
+| `coursework/` | Your editable Rust code, notes, tests and project saves. Git ignores this directory. |
+| Root `Cargo.toml` and `Cargo.lock` | Your local IDE workspace, generated on first launch and ignored by Git. |
+| `.study/` | Local grading reports, written drafts and grader build files. Git ignores this directory. |
+| Browser storage | Your completed study blocks for this browser and local address. |
 
-Edit the files under **`coursework/`**. Relaunching the dashboard reuses your existing work. You can verify the separation after an edit with `git status --short` and `git check-ignore coursework/assignments/hw01/src/lib.rs`. Keep a separate backup of `coursework/` and any exported progress you want to retain. To start over while keeping your current work, extract the ZIP or clone the repository into a **new folder**. Use another port if you also want a fresh browser progress record.
+To move computers, back up `coursework/` and `.study/`, and select **My progress → Export progress** for the browser checklist. Use **Restore backup** in the new browser. To start fresh, extract the course into a new folder and use another port for a separate browser record.
 
-## What you get
+<details>
+<summary><strong>Troubleshooting</strong></summary>
 
-- **40 lecture companions and 14 discussions** with Rust prompts and direct links to the original Berkeley materials.
-- **10 homework packets, 7 algorithm labs, 22 weekly quizzes, and 3 timed exams.** Worked answers are kept local. The public starter includes question prompts, example inputs and outputs, and runnable checks. HW05, HW07, and HW10 are original practice packets for topics whose official assignments require Gradescope access.
-- **6 projects:** particle simulation, array deque, linked deque, percolation, NGordnet, and Build Your Own World. Follow the dashboard order, including P2 before P1. Launch the local viewers with `cargo run -p cs61b-p0`, `cargo run -p cs61b-p4`, or `cargo run -p cs61b-p5` and open the address printed by the program.
-- **A searchable dashboard** with weekly budgets, checklists, links to local files, progress export/import and local grading results. All coding takes place in your IDE.
+- **Browser did not open.** Start the launcher and visit the [local dashboard](http://127.0.0.1:6161/).
+- **The launcher opens as text or lost its executable permission.** On macOS or Linux, run `sh ./Study.sh` from the course folder.
+- **Port 6161 is in use.** Use `sh ./Study.sh --port 6162` on macOS or Linux, or `py -3 study.py --background --open --port 6162` on Windows. Return to the same port to resume your browser record.
+- **IDE cannot find the workspace.** Run the launcher once or use `study.py --init` with Python, then open the generated manifest beside `study.py`.
+- **Cargo cannot find a linker.** Complete your [platform setup](#prerequisites), exit the dashboard and relaunch it.
+- **Some tests are ignored.** The exercise brief explains when to enable each milestone’s tests. Several starters deliberately contain unfinished methods or a debugging exercise.
 
-## If something does not open
+</details>
 
-- **No browser window:** open the [local dashboard](http://127.0.0.1:6161/) after starting the launcher.
-- **Port 6161 is in use:** run `sh ./Study.sh --port 6162` on macOS or Linux, or `py -3 study.py --background --open --port 6162` on Windows. Use the same browser and port on later visits to retain that progress record.
-- **IDE cannot find the workspace:** run the launcher once or use `--init`, then open the generated manifest beside `study.py`.
-- **Cargo cannot find a linker:** follow the [platform setup](#prerequisites), exit the dashboard and relaunch it.
-- **Some tests are ignored:** the exercise brief explains when to enable each milestone. Several starters intentionally contain incomplete methods or a small debugging exercise.
+## Course credits
+
+UC Berkeley’s CS 61B staff created the Spring 2026 course, lectures, slides and original assignments. This independent study edition adds the Rust sequence, local workspace, dashboard and grader. Linked course materials remain subject to their authors’ terms. [Berkeley course site](https://sp26.datastructur.es/) · [Course policies](https://sp26.datastructur.es/policies/)

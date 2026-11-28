@@ -3,6 +3,13 @@
 !/.gitignore
 !/.gitattributes
 !/README.md
+!/docs/
+/docs/*
+!/docs/screenshots/
+/docs/screenshots/*
+!/docs/screenshots/course-home.png
+!/docs/screenshots/week-plan.png
+!/docs/screenshots/local-grader.png
 !/Study.cmd
 !/Study.command
 !/Study.sh
