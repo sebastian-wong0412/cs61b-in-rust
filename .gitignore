@@ -1,8 +1,11 @@
 # Distribute templates. Learners edit local copies created by study.py.
 /*
 !/.gitignore
+!/.gitattributes
 !/README.md
 !/Study.cmd
+!/Study.command
+!/Study.sh
 !/study.py
 !/dashboard/
 !/starter/

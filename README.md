@@ -13,15 +13,17 @@ You need **Python 3.10+** to open the dashboard and **stable Rust with Cargo** t
    cd cs61b-in-rust
    ```
 
-2. **Windows:** double-click `Study.cmd` in the extracted or cloned folder. **macOS or Linux:** open a terminal in that folder and run:
+2. Open the launcher for your desktop from the course folder.
 
-   ```sh
-   python3 study.py --background --open
-   ```
+   - **Windows** — double-click `Study.cmd`.
+   - **macOS** — double-click `Study.command` in Finder. You can close the Terminal window once the dashboard opens.
+   - **Linux** — right-click `Study.sh` in your file manager and choose **Run as a Program** if available. If the file opens in an editor, run `sh ./Study.sh` from the course folder.
+
+   On macOS and Linux, the terminal fallback `sh ./Study.sh` also works when a ZIP extractor drops executable permissions.
 
 3. The first launch creates an editable `coursework/` directory and a root `Cargo.toml`. The browser opens the [local dashboard](http://127.0.0.1:6161/). Select **Start week 01**. The launcher can close immediately. The dashboard keeps running in the background, including after you close a browser tab.
 
-4. Select **Exit course** in the top-right corner to stop the local server for all course tabs. If a check is running, wait for its result and select **Exit course** again. Your saved progress, drafts and grades are available the next time you launch. On Windows, double-click `Study.cmd` to start again or reopen a running dashboard.
+4. Select **Exit course** in the top-right corner to stop the local server for all course tabs. If a check is running, wait for its result and select **Exit course** again. Your saved progress, drafts and grades are available the next time you launch. Use the same launcher to start again or reopen a running dashboard.
 
 ## Your first exercise in IDEA
 
@@ -35,7 +37,7 @@ You need **Python 3.10+** to open the dashboard and **stable Rust with Cargo** t
 - **Written work:** open a discussion, quiz, exam or theory unit. Under **Open grader**, enter the numeric checkpoint responses. **Save draft** keeps them for later. **Grade answers** saves and checks them. Proofs, design and demonstrations have separate review prompts.
 - **Results:** open **My progress → Local grades** to review results or choose another unit. Grades and drafts are saved in the Git-ignored `.study/` directory. Checking a submission does not change your study-block checkboxes.
 
-On Windows, double-clicking `Study.cmd` starts the entire dashboard workflow. The optional CLI also supports batch checks and JSON output. See the [grading guide](grader/README.md).
+The optional CLI also supports batch checks and JSON output. See the [grading guide](grader/README.md).
 
 ## Where your work goes
 
@@ -59,7 +61,7 @@ Edit the files under **`coursework/`**. Relaunching the dashboard reuses your ex
 ## If something does not open
 
 - **No browser window:** open the [local dashboard](http://127.0.0.1:6161/) after starting the launcher.
-- **Port 6161 is in use:** run `python3 study.py --port 6162 --open` (Windows: `py -3 study.py --port 6162 --open`). Use the same browser and port on later visits to retain that progress record.
+- **Port 6161 is in use:** run `sh ./Study.sh --port 6162` on macOS or Linux, or `py -3 study.py --background --open --port 6162` on Windows. Use the same browser and port on later visits to retain that progress record.
 - **IDE cannot find the workspace:** run the launcher once or use `--init`, then open the generated manifest beside `study.py`.
 - **Cargo cannot find a linker:** complete the platform toolchain setup specified by the [Rust installer](https://www.rust-lang.org/tools/install), then reopen your terminal.
 - **Some tests are ignored:** the exercise brief explains when to enable each milestone. Several starters intentionally contain incomplete methods or a small debugging exercise.

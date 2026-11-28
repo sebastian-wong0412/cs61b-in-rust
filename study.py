@@ -13,7 +13,7 @@ import tempfile
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import unquote, urlsplit
 from urllib.error import URLError
-from urllib.request import urlopen
+from urllib.request import ProxyHandler, build_opener
 import webbrowser
 
 ROOT = Path(__file__).resolve().parent
@@ -60,6 +60,9 @@ def course_file(name):
 
 
 class CourseServer(ThreadingHTTPServer):
+    # Only one checkout may own a port, including on Unix Python builds that enable SO_REUSEPORT.
+    allow_reuse_port = False
+
     def server_bind(self):
         if os.name == "nt":
             # A second double-click must reopen the listener that owns this port.
@@ -161,7 +164,8 @@ class Handler(BaseHTTPRequestHandler):
             self.send_body(json.dumps(grades).encode(), "application/json")
             return
         if route == "/api/workspace":
-            data = {"path": str(ROOT)}
+            launcher = "Study.cmd" if os.name == "nt" else "Study.command" if sys.platform == "darwin" else "Study.sh"
+            data = {"path": str(ROOT), "launcher": launcher}
             self.send_body(json.dumps(data).encode(), "application/json")
             return
         if route == "/api/files":
@@ -227,7 +231,8 @@ def serve(args):
         existing = f"http://127.0.0.1:{args.port}/"
         if args.open or args.notify_launcher:
             try:
-                with urlopen(existing + "api/workspace", timeout=1) as response:
+                local = build_opener(ProxyHandler({}))
+                with local.open(existing + "api/workspace", timeout=1) as response:
                     same_checkout = json.load(response).get("path") == str(ROOT)
                 if same_checkout:
                     if args.notify_launcher:

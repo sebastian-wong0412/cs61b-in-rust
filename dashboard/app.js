@@ -11,6 +11,7 @@ let weeks,
   resources,
   inventory,
   workspace,
+  launcher,
   done = new Set(),
   renderId = 0,
   filter = "All",
@@ -633,7 +634,7 @@ async function reader(path, token) {
   const related = [...inventory].filter(
     (p) => p.startsWith(family + "/") && p !== path,
   );
-  const sep = workspace.includes("\\") ? "\\" : "/",
+  const sep = workspace.startsWith("/") ? "/" : "\\",
     full = workspace + sep + path.replaceAll("/", sep);
   const back = item?.weeks[0];
   const body = path.endsWith(".md")
@@ -817,7 +818,9 @@ async function exitCourse(button) {
     document.querySelector(".shell").remove();
     document.body.insertAdjacentHTML("afterbegin",
       '<main class="session-ended" tabindex="-1"><h1>Course closed</h1>' +
-      '<p>You can close this tab. To return, start the dashboard again. On Windows, double-click <strong>Study.cmd</strong>.</p></main>');
+      "<p>You can close this tab. To return, reopen the course with " +
+      (launcher ? "<strong>" + esc(launcher) + "</strong>" : "the launcher in your course folder") +
+      ".</p></main>");
     document.title = "Course closed · CS 61B in Rust";
     document.querySelector(".session-ended").focus();
   } catch (err) {
@@ -950,6 +953,9 @@ try {
   inventory = new Set(files);
   resources = catalog(source, weeks, inventory);
   workspace = root.path;
+  launcher = root.launcher;
+  if (launcher === "Study.command")
+    document.querySelector(".search-button kbd").textContent = "⌘ K";
   try {
     const raw = localStorage.getItem(KEY);
     if (raw) done = safeProgress(JSON.parse(raw));
@@ -961,5 +967,5 @@ try {
   main.innerHTML =
     "<h1>Course files unavailable</h1><p>" +
     esc(e.message) +
-    "</p><p>Open Study.cmd from the repository to start the local dashboard.</p>";
+    "</p><p>Reopen the course using the launcher in your course folder.</p>";
 }

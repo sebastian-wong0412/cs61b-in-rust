@@ -15,7 +15,7 @@ async function request(unit, action, body) {
   if (!response.ok)
     throw new Error(
       data.error ||
-        "Could not contact the local grader. Reopen Study.cmd and try again.",
+        "Could not contact the local grader. Reopen the course launcher and try again.",
     );
   return data;
 }

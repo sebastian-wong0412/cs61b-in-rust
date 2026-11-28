@@ -4,7 +4,7 @@ Use these checks as a second reader of your implementation. A passing check desc
 
 ## Use the grading panel
 
-Double-click **Study.cmd** on Windows. Open a course unit and select **Open grader**, or use the unit picker under **My progress → Local grades**. For Rust, save your source in your IDE and click **Run checks**. For a written checkpoint, fill in the numbered responses and choose **Save draft** or **Grade answers**. The panel shows each check, compiler or timeout diagnostics, and the remaining manual review prompt. Return to the same unit to see its saved answers and latest report.
+Start the dashboard with the [launcher for your platform](../README.md#download-and-start). Open a course unit and select **Open grader**, or use the unit picker under **My progress → Local grades**. For Rust, save your source in your IDE and click **Run checks**. For a written checkpoint, fill in the numbered responses and choose **Save draft** or **Grade answers**. The panel shows each check, compiler or timeout diagnostics, and the remaining manual review prompt. Return to the same unit to see its saved answers and latest report.
 
 ## Optional CLI for Rust exercises
 
