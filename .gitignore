@@ -3,6 +3,10 @@
 !/.gitignore
 !/.gitattributes
 !/README.md
+!/LICENSE
+!/LICENSES/
+/LICENSES/*
+!/LICENSES/CC-BY-SA-4.0.txt
 !/docs/
 /docs/*
 !/docs/screenshots/

@@ -15,6 +15,8 @@
   <a href="https://sp26.datastructur.es/">Berkeley course site</a>
 </p>
 
+**Why Rust?** Borrow the first item in a `Vec`, push another item, then try to use the reference. The compiler stops you. Draw where the elements might move, and a borrowing error becomes a lesson in how dynamic arrays work.
+
 [![The course dashboard showing the first week’s checklist, a binary search diagram and a fresh study record.](docs/screenshots/course-home.png)](docs/screenshots/course-home.png)
 
 Follow Berkeley’s lectures, then open a Rust starter in your IDE and test the same idea on your machine. You’ll build a deque with a circular array before tackling linked nodes and ownership. Later, you’ll use graph traversal to explore word meanings and find paths through a world you generate.
@@ -98,3 +100,12 @@ To move computers, back up `coursework/` and `.study/`, and select **My progress
 ## Course credits
 
 UC Berkeley’s CS 61B staff created the Spring 2026 course, lectures, slides and original assignments. This independent study edition adds the Rust sequence, local workspace, dashboard and grader. Linked course materials remain subject to their authors’ terms. [Berkeley course site](https://sp26.datastructur.es/) · [Course policies](https://sp26.datastructur.es/policies/)
+
+## License
+
+You may use, adapt and redistribute this project’s original work, including commercially. The following terms apply to contributions made for *CS 61B in Rust*.
+
+- **Software** — the dashboard, launchers, grader, Rust starters, tests and code examples use **GPL-3.0-only**. When distributing a modified program, keep it under GPLv3. When distributing binaries, provide the corresponding source as the license specifies. [Software license](LICENSE)
+- **Course materials** — all other original content, including the course sequence, prose, prompts, sample datasets, illustrations and screenshots, uses **CC BY-SA 4.0**. Credit *CS 61B in Rust* and its contributors, link to the license, indicate changes and share adaptations under the same or a compatible license. [Course materials license](LICENSES/CC-BY-SA-4.0.txt)
+
+Berkeley’s materials and other third-party works keep their respective terms. For materials adapted from another source, the licenses above cover this project’s original contributions only.
