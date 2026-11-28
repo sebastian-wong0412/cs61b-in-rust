@@ -21,7 +21,7 @@
 
 Follow Berkeley’s lectures, then open a Rust starter in your IDE and test the same idea on your machine. You’ll build a deque with a circular array before tackling linked nodes and ownership. Later, you’ll use graph traversal to explore word meanings and find paths through a world you generate.
 
-The course assumes you’ve finished the first ten chapters of *The Rust Programming Language* and the corresponding Rustlings exercises.
+You can start this course with a basic understanding of Rust syntax.
 
 ## Download and start
 
