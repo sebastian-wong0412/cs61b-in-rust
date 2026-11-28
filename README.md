@@ -2,9 +2,22 @@
 
 Study Berkeley's Spring 2026 data structures course in Rust, with an English dashboard, local IDE exercises, and a **22-week schedule at eight hours per week**. The course starts after chapter 10 of *The Rust Programming Language* and the corresponding Rustlings exercises. This is an independent adaptation of [Berkeley CS 61B](https://sp26.datastructur.es/).
 
+## Prerequisites
+
+- **For the dashboard** — Python 3.10 or newer and a web browser. The dashboard uses only the Python standard library. [Download Python](https://www.python.org/downloads/)
+- **For Rust exercises and grading** — install the current stable Rust toolchain, which includes Cargo. The labs use Rust 2024. [Install Rust with rustup](https://rustup.rs/)
+
+Rust also needs a system linker. If yours is missing, use the setup for your platform. [Rust installation guide](https://doc.rust-lang.org/book/ch01-01-installation.html)
+
+- **Windows** — accept rustup’s Visual Studio C++ Build Tools prompt.
+- **macOS** — run `xcode-select --install` to install the Command Line Tools.
+- **Linux** — install your distribution’s C build tools. On Ubuntu or Debian, run `sudo apt install build-essential`.
+
+To check your setup, launch the dashboard below and select **Week 01 → HW01 → Open grader → Run checks**. The untouched starter should pass **1 of 3** checks. That score confirms Python, Cargo and the linker work together.
+
 ## Download and start
 
-You need **Python 3.10+** to open the dashboard and **stable Rust with Cargo** to build the exercises. The dashboard uses the Python standard library and the Rust crates have no external dependencies. Install [Python](https://www.python.org/downloads/) and [Rust](https://rustup.rs/) if needed. The online lectures and slides require an internet connection.
+The course runs locally. Online lectures and slides require an internet connection.
 
 1. [Download the ZIP](https://github.com/sebastian-wong0412/cs61b-in-rust/archive/refs/heads/main.zip) and extract it, or run:
 
@@ -63,5 +76,5 @@ Edit the files under **`coursework/`**. Relaunching the dashboard reuses your ex
 - **No browser window:** open the [local dashboard](http://127.0.0.1:6161/) after starting the launcher.
 - **Port 6161 is in use:** run `sh ./Study.sh --port 6162` on macOS or Linux, or `py -3 study.py --background --open --port 6162` on Windows. Use the same browser and port on later visits to retain that progress record.
 - **IDE cannot find the workspace:** run the launcher once or use `--init`, then open the generated manifest beside `study.py`.
-- **Cargo cannot find a linker:** complete the platform toolchain setup specified by the [Rust installer](https://www.rust-lang.org/tools/install), then reopen your terminal.
+- **Cargo cannot find a linker:** follow the [platform setup](#prerequisites), exit the dashboard and relaunch it.
 - **Some tests are ignored:** the exercise brief explains when to enable each milestone. Several starters intentionally contain incomplete methods or a small debugging exercise.
