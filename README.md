@@ -15,7 +15,7 @@
   <a href="https://sp26.datastructur.es/">Berkeley course site</a>
 </p>
 
-**Why Rust?** Borrow the first item in a `Vec`, push another item, then try to use the reference. The compiler stops you. Draw where the elements might move, and a borrowing error becomes a lesson in how dynamic arrays work.
+**Why Rust for CS 61B?** In Java, two nodes can point to each other while the garbage collector manages their lifetimes. In Rust, you decide who owns them. You’ll build a deque that owns its nodes in a `Vec` and links them by index. Your ring buffer also uses a `Vec`, yet it finds element `i` in O(1) with a little arithmetic. The linked deque can take O(n) to reach that same element, one link at a time.
 
 [![The course dashboard showing the first week’s checklist, a binary search diagram and a fresh study record.](docs/screenshots/course-home.png)](docs/screenshots/course-home.png)
 
