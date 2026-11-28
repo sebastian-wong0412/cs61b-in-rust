@@ -7,6 +7,7 @@ from pathlib import Path
 import subprocess
 import sys
 import tempfile
+from threading import Lock
 
 from grader.drills import UNITS, questions
 from study import ROOT, prepare_workspace
@@ -16,6 +17,13 @@ PRIVATE = ROOT / ".study"
 SUITES = json.loads((GRADER / "suites.json").read_text(encoding="utf8"))
 IDS = sorted(set(SUITES) | set(UNITS))
 CASE_SECONDS = 8
+_report_lock = Lock()
+
+
+def read_report(path):
+    # Windows can deny a read while a grader thread replaces this file.
+    with _report_lock:
+        return json.loads(path.read_text(encoding="utf8"))
 
 
 def write_json(path, value):
@@ -65,7 +73,8 @@ def written(unit):
 
 def invoke(args, cwd, timeout):
     return subprocess.run(args, cwd=cwd, capture_output=True, text=True, errors="replace",
-                          encoding="utf8", timeout=timeout, stdin=subprocess.DEVNULL)
+                          encoding="utf8", timeout=timeout, stdin=subprocess.DEVNULL,
+                          creationflags=subprocess.CREATE_NO_WINDOW if os.name == "nt" else 0)
 
 
 def compiled_tests(unit):
@@ -127,7 +136,8 @@ def grade(unit):
                            "unanswered" if all(c["status"] == "unanswered" for c in cases) else "needs_work")
     except (OSError, ValueError, subprocess.TimeoutExpired) as err:
         entry.update(status="error", error=str(err), passed=0, total=0)
-    write_json(PRIVATE / "grades" / (unit + ".json"), entry)
+    with _report_lock:
+        write_json(PRIVATE / "grades" / (unit + ".json"), entry)
     return entry
 
 

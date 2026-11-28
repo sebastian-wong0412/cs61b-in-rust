@@ -6,6 +6,9 @@ import os
 from pathlib import Path
 import re
 import shutil
+import socket
+import subprocess
+import sys
 import tempfile
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import unquote, urlsplit
@@ -56,6 +59,15 @@ def course_file(name):
     return path if path.is_file() else None
 
 
+class CourseServer(ThreadingHTTPServer):
+    def server_bind(self):
+        if os.name == "nt":
+            # A second double-click must reopen the listener that owns this port.
+            self.allow_reuse_address = False
+            self.socket.setsockopt(socket.SOL_SOCKET, socket.SO_EXCLUSIVEADDRUSE, 1)
+        super().server_bind()
+
+
 class Handler(BaseHTTPRequestHandler):
     def send_body(self, content, kind, status=200):
         self.send_response(status)
@@ -78,22 +90,35 @@ class Handler(BaseHTTPRequestHandler):
             names.update({"127.0.0.1", "localhost"})
         return self.headers.get("Host") in names
 
-    def grading(self, unit, action=None):
+    def read_action(self):
+        from grader.web import RequestError
+        if self.headers.get("Origin") != "http://" + self.headers["Host"]:
+            raise RequestError(403, "Use the local dashboard for this action.")
+        if self.headers.get_content_type() != "application/json":
+            raise RequestError(415, "The dashboard expects a JSON request.")
+        size = int(self.headers.get("Content-Length", "0"))
+        if not 0 < size <= 16384:
+            raise RequestError(400, "Invalid request size.")
+        return json.loads(self.rfile.read(size))
+
+    def course_action(self, unit=None, action=None):
         from grader.web import RequestError, desk, engine
         try:
+            if action == "exit":
+                if self.read_action() != {}:
+                    raise RequestError(400, "Invalid exit request.")
+                desk.begin_exit()
+                try:
+                    self.send_body(b'{"closing":true}', "application/json")
+                finally:
+                    self.server.shutdown()
+                return
             if unit not in engine.IDS:
                 raise RequestError(404, "Unknown course unit.")
             if action is None:
                 result = desk.state(unit)
             else:
-                if self.headers.get("Origin") != "http://" + self.headers["Host"]:
-                    raise RequestError(403, "Open the grading form on the local dashboard.")
-                if self.headers.get_content_type() != "application/json":
-                    raise RequestError(415, "Use the dashboard grading form.")
-                size = int(self.headers.get("Content-Length", "0"))
-                if not 0 < size <= 16384:
-                    raise RequestError(400, "Invalid grading request size.")
-                result = desk.submit(unit, action, json.loads(self.rfile.read(size)))
+                result = desk.submit(unit, action, self.read_action())
             self.send_body(json.dumps(result).encode(), "application/json")
         except (RequestError, OSError, ValueError) as error:
             status = error.status if isinstance(error, RequestError) else 400
@@ -103,9 +128,13 @@ class Handler(BaseHTTPRequestHandler):
         if not self.local_host():
             self.send_error(403)
             return
-        match = re.fullmatch(r"/api/grading/([a-z0-9]+)/(save|run)", urlsplit(self.path).path)
+        route = urlsplit(self.path).path
+        if route == "/api/exit":
+            self.course_action(action="exit")
+            return
+        match = re.fullmatch(r"/api/grading/([a-z0-9]+)/(save|run)", route)
         if match:
-            self.grading(*match.groups())
+            self.course_action(*match.groups())
         else:
             self.send_error(404)
 
@@ -116,13 +145,14 @@ class Handler(BaseHTTPRequestHandler):
         route = unquote(urlsplit(self.path).path)
         grading = re.fullmatch(r"/api/grading/([a-z0-9]+)", route)
         if grading:
-            self.grading(grading[1])
+            self.course_action(grading[1])
             return
         if route == "/api/grades":
+            from grade import read_report
             grades = {}
             for path in sorted((ROOT / ".study" / "grades").glob("*.json")):
                 try:
-                    report = json.loads(path.read_text(encoding="utf8"))
+                    report = read_report(path)
                     if not isinstance(report, dict) or report.get("unit") != path.stem:
                         continue
                     grades[path.stem] = {k: report[k] for k in ("status", "passed", "total", "checked_at")}
@@ -161,41 +191,84 @@ class Handler(BaseHTTPRequestHandler):
         self.send_body(path.read_bytes(), kind + "; charset=utf-8")
 
 
-if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--port", type=int, default=6161)
-    parser.add_argument("--open", action="store_true", help="open the dashboard in your browser")
-    parser.add_argument("--init", action="store_true", help="prepare the local IDE workspace and exit")
-    args = parser.parse_args()
+def launch_background(port):
+    options = ({"creationflags": subprocess.CREATE_NO_WINDOW} if os.name == "nt"
+               else {"start_new_session": True})
+    child = subprocess.Popen(
+        [sys.executable, str(Path(__file__).resolve()), "--port", str(port), "--notify-launcher"],
+        stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, **options,
+    )
+    # The child reports readiness after binding, including when it reuses a running instance.
+    with child.stdout as pipe:
+        line = pipe.readline()
+    if not line:
+        raise OSError("The background dashboard could not start.")
+    result = json.loads(line)
+    if "error" in result:
+        raise OSError(result["error"])
+    return result["url"]
+
+
+def notify_launcher(result):
     try:
-        prepare_workspace()
-    except OSError as err:
-        parser.exit(1, f"Could not prepare the local workspace: {err}\n")
+        print(json.dumps(result), flush=True)
+    except OSError:
+        pass  # The user may already have closed the launcher.
+
+
+def serve(args):
+    prepare_workspace()
     if args.init:
         print(f"Open {ROOT / 'Cargo.toml'} in your IDE.")
-        parser.exit(0)
+        return
     try:
-        server = ThreadingHTTPServer(("127.0.0.1", args.port), Handler)
+        server = CourseServer(("127.0.0.1", args.port), Handler)
     except OSError as err:
-        # A second double-click should reopen this checkout's running dashboard.
         existing = f"http://127.0.0.1:{args.port}/"
-        if args.open:
+        if args.open or args.notify_launcher:
             try:
                 with urlopen(existing + "api/workspace", timeout=1) as response:
                     same_checkout = json.load(response).get("path") == str(ROOT)
                 if same_checkout:
-                    webbrowser.open(existing)
-                    parser.exit(0)
+                    if args.notify_launcher:
+                        notify_launcher({"url": existing})
+                    else:
+                        webbrowser.open(existing)
+                    return
             except (URLError, OSError, ValueError, AttributeError):
                 pass
-        parser.exit(1, f"Could not open port {args.port}: {err}. Choose another with --port.\n")
-    url = f"http://127.0.0.1:{server.server_port}/"
-    print(f"CS 61B in Rust: {url}\nPress Ctrl+C to close.", flush=True)
-    if args.open:
-        webbrowser.open(url)
+        raise OSError(f"Could not open port {args.port}. Choose another with --port. {err}") from err
+    with server:
+        url = f"http://127.0.0.1:{server.server_port}/"
+        if args.notify_launcher:
+            notify_launcher({"url": url})
+        else:
+            print(f"CS 61B in Rust: {url}\nSelect Exit course in the dashboard to stop.", flush=True)
+        if args.open:
+            webbrowser.open(url)
+        server.serve_forever(poll_interval=0.1)
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--port", type=int, default=6161)
+    parser.add_argument("--open", action="store_true", help="open the dashboard in your browser")
+    modes = parser.add_mutually_exclusive_group()
+    modes.add_argument("--background", action="store_true", help="start the dashboard as a background process")
+    modes.add_argument("--init", action="store_true", help="prepare the local IDE workspace and exit")
+    modes.add_argument("--notify-launcher", action="store_true", help=argparse.SUPPRESS)
+    args = parser.parse_args()
     try:
-        server.serve_forever()
+        if args.background:
+            url = launch_background(args.port)
+            print(f"CS 61B in Rust: {url}", flush=True)
+            if args.open:
+                webbrowser.open(url)
+        else:
+            serve(args)
+    except OSError as err:
+        if args.notify_launcher:
+            notify_launcher({"error": str(err)})
+        parser.exit(1, f"{err}\n")
     except KeyboardInterrupt:
         pass
-    finally:
-        server.server_close()

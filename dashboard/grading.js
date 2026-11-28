@@ -124,6 +124,7 @@ export async function mountGrader(panel) {
     controls.forEach((el) => (el.disabled = false));
   }
   form.addEventListener("input", () => {
+    form.dataset.dirty = "true";
     notice.textContent = "Unsaved answers";
   });
   form.addEventListener("submit", async (event) => {
@@ -136,6 +137,7 @@ export async function mountGrader(panel) {
         }
       : {};
     controls.forEach((el) => (el.disabled = true));
+    form.dataset.sending = "true";
     notice.textContent =
       action === "run" ? "Starting checks…" : "Saving draft…";
     try {
@@ -143,8 +145,11 @@ export async function mountGrader(panel) {
         await request(unit, action, body),
         action === "save" ? "Draft saved on this device." : "Grading complete.",
       );
+      delete form.dataset.dirty;
+      delete form.dataset.sending;
       await poll();
     } catch (error) {
+      delete form.dataset.sending;
       failure(error);
     }
   });

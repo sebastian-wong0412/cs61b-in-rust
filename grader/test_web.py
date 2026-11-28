@@ -10,7 +10,7 @@ from unittest.mock import patch
 
 import grade
 from grader import web
-from study import Handler, ThreadingHTTPServer
+from study import CourseServer, Handler
 
 
 class GradingWebTests(unittest.TestCase):
@@ -22,8 +22,9 @@ class GradingWebTests(unittest.TestCase):
         desk = patch.object(web, "desk", web.GradingDesk())
         desk.start()
         self.addCleanup(desk.stop)
-        server = ThreadingHTTPServer(("127.0.0.1", 0), Handler)
-        Thread(target=server.serve_forever, daemon=True).start()
+        server = CourseServer(("127.0.0.1", 0), Handler)
+        self.serving = Thread(target=server.serve_forever, daemon=True)
+        self.serving.start()
         self.addCleanup(server.server_close)
         self.addCleanup(server.shutdown)
         self.origin = f"http://127.0.0.1:{server.server_port}"
@@ -34,11 +35,27 @@ class GradingWebTests(unittest.TestCase):
         return temp.name
 
     def call(self, path, body=None, origin=None):
+        return self.request("/api/grading/" + path, body, origin)
+
+    def request(self, path, body=None, origin=None):
         headers = {"Content-Type": "application/json", "Origin": origin or self.origin}
-        req = Request(self.origin + "/api/grading/" + path,
+        req = Request(self.origin + path,
                       None if body is None else json.dumps(body).encode(), headers)
         with urlopen(req, timeout=5) as response:
             return json.load(response)
+
+    def test_only_explicit_local_exit_stops_serving(self):
+        for body, origin, code in [(None, None, 404), ({}, "http://example.invalid", 403),
+                                   ({"unit": "hw01"}, None, 400)]:
+            with self.subTest(body=body, origin=origin), self.assertRaises(HTTPError) as err:
+                self.request("/api/exit", body, origin)
+            self.assertEqual(err.exception.code, code)
+        self.assertEqual(self.request("/api/exit", {}), {"closing": True})
+        self.serving.join(timeout=2)
+        self.assertFalse(self.serving.is_alive())
+        with self.assertRaises(web.RequestError) as err:
+            web.desk.submit("hw01", "run", {})
+        self.assertEqual(err.exception.status, 409)
 
     def test_save_grade_and_reopen_written_work(self):
         state = self.call("quiz01")
@@ -77,6 +94,9 @@ class GradingWebTests(unittest.TestCase):
             try:
                 self.assertTrue(self.call("hw01/run", {})["running"])
                 self.assertTrue(self.call("hw01")["running"])
+                with self.assertRaises(HTTPError) as exiting:
+                    self.request("/api/exit", {})
+                self.assertEqual(exiting.exception.code, 409)
                 with self.assertRaises(HTTPError) as busy:
                     self.call("hw02/run", {})
                 self.assertEqual(busy.exception.code, 409)

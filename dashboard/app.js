@@ -797,6 +797,34 @@ function exportData() {
   a.click();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
+async function exitCourse(button) {
+  const form = main.querySelector(".grade-form");
+  if (form?.dataset.sending) {
+    notify("Your submission is being saved. Try again in a moment.");
+    return;
+  }
+  if (form?.dataset.dirty && !confirm("Exit with unsaved answers? Choose Cancel to save a draft first.")) return;
+  button.disabled = true;
+  try {
+    const response = await fetch("/api/exit", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: "{}",
+    });
+    const result = await response.json().catch(() => ({}));
+    if (!response.ok || !result.closing)
+      throw Error(result.error || "The dashboard could not exit. Refresh and try again.");
+    document.querySelector(".shell").remove();
+    document.body.insertAdjacentHTML("afterbegin",
+      '<main class="session-ended" tabindex="-1"><h1>Course closed</h1>' +
+      '<p>You can close this tab. To return, start the dashboard again. On Windows, double-click <strong>Study.cmd</strong>.</p></main>');
+    document.title = "Course closed · CS 61B in Rust";
+    document.querySelector(".session-ended").focus();
+  } catch (err) {
+    notify(err.message);
+    button.disabled = false;
+  }
+}
 document.addEventListener("click", async (e) => {
   if (e.target.closest("#search-results a")) dialog.close();
   if (e.target.closest("aside a")) document.body.classList.remove("menu-open");
@@ -817,6 +845,9 @@ document.addEventListener("click", async (e) => {
     return;
   }
   switch (b.dataset.action) {
+    case "exit":
+      await exitCourse(b);
+      break;
     case "open-grading":
       focusGrading = true;
       location.hash = document.querySelector("#pick-grade").value;
@@ -884,6 +915,7 @@ document.addEventListener("change", async (e) => {
 });
 search.addEventListener("input", results);
 document.addEventListener("keydown", (e) => {
+  if (!main.isConnected) return;
   if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
     e.preventDefault();
     if (dialog.open) dialog.close();
@@ -892,10 +924,10 @@ document.addEventListener("keydown", (e) => {
 });
 window.addEventListener("hashchange", () => {
   document.body.classList.remove("menu-open");
-  if (weeks) render(true);
+  if (weeks && main.isConnected) render(true);
 });
 window.addEventListener("storage", (e) => {
-  if (e.key === KEY && weeks) {
+  if (e.key === KEY && weeks && main.isConnected) {
     try {
       done = e.newValue ? safeProgress(JSON.parse(e.newValue)) : new Set();
       render();

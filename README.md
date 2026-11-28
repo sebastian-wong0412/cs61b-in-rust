@@ -16,10 +16,12 @@ You need **Python 3.10+** to open the dashboard and **stable Rust with Cargo** t
 2. **Windows:** double-click `Study.cmd` in the extracted or cloned folder. **macOS or Linux:** open a terminal in that folder and run:
 
    ```sh
-   python3 study.py --open
+   python3 study.py --background --open
    ```
 
-3. The first launch creates an editable `coursework/` directory and a root `Cargo.toml`. The browser opens the [local dashboard](http://127.0.0.1:6161/). Select **Start week 01**. Leave the terminal open during the session. Press **Ctrl+C** to stop the server.
+3. The first launch creates an editable `coursework/` directory and a root `Cargo.toml`. The browser opens the [local dashboard](http://127.0.0.1:6161/). Select **Start week 01**. The launcher can close immediately. The dashboard keeps running in the background, including after you close a browser tab.
+
+4. Select **Exit course** in the top-right corner to stop the local server for all course tabs. If a check is running, wait for its result and select **Exit course** again. Your saved progress, drafts and grades are available the next time you launch. On Windows, double-click `Study.cmd` to start again or reopen a running dashboard.
 
 ## Your first exercise in IDEA
 
@@ -56,7 +58,7 @@ Edit the files under **`coursework/`**. Relaunching the dashboard reuses your ex
 
 ## If something does not open
 
-- **No browser window:** open the local address printed in the terminal.
+- **No browser window:** open the [local dashboard](http://127.0.0.1:6161/) after starting the launcher.
 - **Port 6161 is in use:** run `python3 study.py --port 6162 --open` (Windows: `py -3 study.py --port 6162 --open`). Use the same browser and port on later visits to retain that progress record.
 - **IDE cannot find the workspace:** run the launcher once or use `--init`, then open the generated manifest beside `study.py`.
 - **Cargo cannot find a linker:** complete the platform toolchain setup specified by the [Rust installer](https://www.rust-lang.org/tools/install), then reopen your terminal.

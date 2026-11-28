@@ -18,6 +18,13 @@ class GradingDesk:
         self.lock = Lock()
         self.active = None
         self.errors = {}
+        self.closing = False
+
+    def begin_exit(self):
+        with self.lock:
+            if self.active is not None:
+                raise RequestError(409, f"{self.active.upper()} is still grading. Exit after its result is saved.")
+            self.closing = True
 
     @staticmethod
     def sheet(unit):
@@ -44,7 +51,7 @@ class GradingDesk:
         with self.lock:
             fields, revision = self.sheet(unit) if unit in engine.UNITS else (None, None)
             try:
-                report = json.loads((engine.PRIVATE / "grades" / (unit + ".json")).read_text(encoding="utf8"))
+                report = engine.read_report(engine.PRIVATE / "grades" / (unit + ".json"))
             except FileNotFoundError:
                 report = None
             return {"unit": unit, "running": self.active == unit, "report": report,
@@ -54,6 +61,8 @@ class GradingDesk:
         if not isinstance(payload, dict) or action not in {"save", "run"}:
             raise RequestError(400, "Invalid grading request.")
         with self.lock:
+            if self.closing:
+                raise RequestError(409, "The course is closing. Reopen the dashboard to continue.")
             if self.active == unit or (action == "run" and self.active is not None):
                 raise RequestError(409, f"{self.active.upper()} is running. Wait for it to finish.")
             if unit in engine.UNITS:
