@@ -386,12 +386,10 @@ function home() {
   );
 }
 function resourceRecord(r) {
-  const heading = r.path
-    ? localLink(r, r.short + " · " + r.title)
-    : ext(r.title, r.links[0][1]);
+  const heading = r.path ? r.short + " · " + r.title : r.title;
   return (
     '<div class="record"><div><h3>' +
-    heading +
+    esc(heading) +
     "</h3><p>" +
     esc(r.group) +
     (r.weeks.length ? " · Week " + r.weeks.join(", ") : "") +
