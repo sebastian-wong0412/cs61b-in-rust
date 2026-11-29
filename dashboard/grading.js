@@ -59,7 +59,7 @@ function reportView(report) {
   );
 }
 
-export async function mountGrader(panel) {
+export async function mountGrader(panel, receiveReport) {
   const unit = panel.dataset.gradeUnit;
   const host = panel.querySelector(".grader-body");
   let state;
@@ -70,7 +70,7 @@ export async function mountGrader(panel) {
     const retry = document.createElement("button");
     retry.className = "secondary";
     retry.textContent = "Retry";
-    retry.onclick = () => mountGrader(panel);
+    retry.onclick = () => mountGrader(panel, receiveReport);
     host.append(" ", retry);
     return;
   }
@@ -107,6 +107,8 @@ export async function mountGrader(panel) {
   const controls = Array.from(form.elements);
   function update(next, message = "") {
     state = next;
+    if (!state.running) receiveReport(unit, state.report);
+    if (!panel.isConnected) return;
     controls.forEach((el) => (el.disabled = state.running));
     notice.textContent = state.running
       ? "Running local checks… You can leave this page and return."
@@ -114,9 +116,10 @@ export async function mountGrader(panel) {
     host.querySelector(".grade-report").innerHTML = reportView(state.report);
   }
   async function poll() {
-    while (panel.isConnected && state.running) {
+    // A run can finish after the learner has returned to the assignment list.
+    while (state.running) {
       await new Promise((resolve) => setTimeout(resolve, 650));
-      if (panel.isConnected) update(await request(unit), "Grading complete.");
+      update(await request(unit), "Grading complete.");
     }
   }
   function failure(error) {

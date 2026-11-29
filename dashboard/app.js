@@ -1,4 +1,5 @@
 import { mountGrader } from "./grading.js";
+import { allChecksPassed, completionMark, judgeId, paintCompletion } from "./completion.js";
 import { lectureCheck, mountLectureCheck } from "./lecture-check.js";
 import { catalog } from "./catalog.js";
 import { chapterForLecture, chapterLink, contents, readChapter } from "./textbook.js";
@@ -11,6 +12,8 @@ const dialog = document.querySelector("#search-dialog"),
 const KEY = "cs61b.rust.progress.v1";
 let weeks,
   lectureQuestions,
+  gradeReports = null,
+  gradeRevision = 0,
   resources,
   inventory,
   workspace,
@@ -100,6 +103,7 @@ function localLink(item, label) {
     esc(materialRoute(item.path)) +
     '">' +
     esc(label || item.title) +
+    completionMark(item, true) +
     "</a>"
   );
 }
@@ -131,6 +135,7 @@ function tag(id) {
     esc(r.title) +
     '">' +
     esc(r.short === "Exam" ? r.title : r.short) +
+    completionMark(r, true) +
     "</a>"
   );
 }
@@ -396,6 +401,7 @@ function resourceRecord(r) {
   return (
     '<div class="record"><div><h3>' +
     esc(heading) +
+    completionMark(r) +
     "</h3><p>" +
     esc(r.group) +
     (r.weeks.length ? " · Week " + r.weeks.join(", ") : "") +
@@ -520,29 +526,11 @@ function weekPage(w) {
     "</div>"
   );
 }
-function judgeId(item) {
-  if (
-    !item ||
-    ![
-      "Homeworks",
-      "Labs",
-      "Projects",
-      "Quizzes",
-      "Exams",
-      "Discussions",
-    ].includes(item.group)
-  )
-    return null;
-  return item.id.replace(
-    /^(hw|quiz|d)(\d+)$/,
-    (_, prefix, n) => prefix + numbered(n),
-  );
-}
 function gradeLabel(report) {
   if (report.status === "error") return "Could not run checks";
   const label =
     {
-      passed: "Passed",
+      passed: allChecksPassed(report) ? "Completed" : "Incomplete",
       unanswered: "Awaiting answers",
       needs_work: "Needs work",
     }[report.status] || "Checked";
@@ -554,7 +542,8 @@ function gradePanel(item) {
   return (
     '<section class="reader grade-desk" tabindex="-1" data-grade-unit="' +
     esc(id) +
-    '"><div class="overline">On this device</div><h2>Local grading</h2><div class="grader-body">Loading checks…</div></section>'
+    '"><div class="overline">On this device</div><h2>Local grading' + completionMark(item) +
+    '</h2><div class="grader-body">Loading checks…</div></section>'
   );
 }
 function gradePicker() {
@@ -585,7 +574,7 @@ function progress(grades) {
       const item = Object.values(resources).find((r) => judgeId(r) === id);
       return (
         '<div class="record"><div>' +
-        (item ? localLink(item, item.title) : esc(id)) +
+        (item ? localLink(item, item.short + " · " + item.title) : esc(id)) +
         "</div><span>" +
         esc(gradeLabel(report)) +
         "</span></div>"
@@ -684,10 +673,28 @@ async function reader(path, token) {
       )
       .join("") +
     '</div></details></div><article class="reader">' +
+    completionMark(item) +
     body +
     "</article>" +
     gradePanel(item)
   );
+}
+function receiveReport(unit, report) {
+  const previous = gradeReports?.[unit];
+  if (gradeReports && previous?.checked_at === report?.checked_at &&
+      previous?.status === report?.status && previous?.passed === report?.passed &&
+      previous?.total === report?.total) return;
+  gradeRevision++;
+  gradeReports ??= {};
+  if (report) gradeReports[unit] = report;
+  else delete gradeReports[unit];
+  paintCompletion(main, gradeReports);
+  if (route() === "progress") render();
+}
+async function refreshGradeReports() {
+  const revision = ++gradeRevision;
+  const reports = await json("/api/grades").catch(() => null);
+  if (revision === gradeRevision) gradeReports = reports;
 }
 async function render(scroll = false) {
   const token = ++renderId,
@@ -718,8 +725,9 @@ async function render(scroll = false) {
   sidebar(group);
   try {
     let html;
-    const grades =
-      page === "progress" ? await json("/api/grades").catch(() => ({})) : {};
+    if (["home", "week", "schedule", "assignments", "resources", "read", "progress"].includes(page) || chapter)
+      await refreshGradeReports();
+    if (token !== renderId) return;
     if (page === "read")
       html = await reader(decodeURIComponent(hash.slice(5)), token);
     else if (lecture) {
@@ -732,15 +740,16 @@ async function render(scroll = false) {
     else if (page === "schedule") html = schedule();
     else if (page === "resources" || page === "assignments")
       html = library(page === "assignments");
-    else if (page === "progress") html = progress(grades);
+    else if (page === "progress") html = progress(gradeReports || {});
     else if (page === "workspace") html = workspacePage();
     else if (page === "home") html = home();
     else throw Error("This course page does not exist.");
     if (token === renderId) {
       main.innerHTML = html;
+      paintCompletion(main, gradeReports);
       if (lecture) mountLectureCheck(main.querySelector(".lecture-check"), lectureQuestions[arg]);
       const gradeDesk = main.querySelector("[data-grade-unit]");
-      if (gradeDesk) mountGrader(gradeDesk);
+      if (gradeDesk) mountGrader(gradeDesk, receiveReport);
 
       if (scroll) {
         window.scrollTo(0, 0);
@@ -953,6 +962,14 @@ document.addEventListener("keydown", (e) => {
 window.addEventListener("hashchange", () => {
   document.body.classList.remove("menu-open");
   if (weeks && main.isConnected) render(true);
+});
+window.addEventListener("focus", async () => {
+  if (!main.isConnected || !main.querySelector("[data-completion-unit]")) return;
+  if (route() === "progress") await render();
+  else {
+    await refreshGradeReports();
+    paintCompletion(main, gradeReports);
+  }
 });
 window.addEventListener("storage", (e) => {
   if (e.key === KEY && weeks && main.isConnected) {

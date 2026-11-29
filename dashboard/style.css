@@ -1071,6 +1071,40 @@ main:focus {
 .grade-status[data-status="passed"] {
   color: var(--green);
 }
+.grade-mark:not([hidden]) {
+  display: inline-flex;
+  align-items: center;
+  gap: .4em;
+  margin-inline-start: .65em;
+  color: var(--muted);
+  font: 600 .82rem/1.4 "Inter", "Segoe UI", sans-serif;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+.reader > .grade-mark { margin-inline-start: 0; }
+.grade-mark.complete { color: var(--green); }
+.grade-mark.complete:not(.compact) {
+  padding: .13em .55em;
+  border: 1px solid currentColor;
+  border-radius: 1em;
+}
+.grade-box {
+  display: inline-grid;
+  place-items: center;
+  width: 1.1em;
+  height: 1.1em;
+  border: 1px solid currentColor;
+  border-radius: 3px;
+}
+.complete .grade-box { background: var(--green); color: var(--surface); border-color: var(--green); }
+.grade-mark.compact { margin-inline-start: .35em; font-size: .8em; }
+.grade-mark.compact .grade-mark-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
 .grade-status[data-status="failed"],
 .grade-status[data-status="timeout"] {
   font-weight: 700;

@@ -1,4 +1,5 @@
 import { escapeHTML as esc, markdown, materialRoute } from "./reader.js";
+import { completionMark } from "./completion.js";
 
 const number = (n) => String(n).padStart(2, "0");
 export function chapterLink(n, label) {
@@ -32,7 +33,7 @@ export async function readChapter(week, weeks, resources) {
   const body = markdown(await response.text(), path);
   const exercises = [...week.assignments, "quiz" + n].map((id) => {
     const item = resources[id];
-    return '<a href="' + esc(materialRoute(item.path)) + '">' + esc(item.short + " · " + item.title) + "</a>";
+    return '<a href="' + esc(materialRoute(item.path)) + '">' + esc(item.short + " · " + item.title) + completionMark(item, true) + "</a>";
   });
   return '<div class="book-reading"><nav class="controls" aria-label="Reading context">' +
     '<a class="secondary" href="#textbook">Contents</a><a class="secondary" href="#week/' + n +

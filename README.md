@@ -41,6 +41,8 @@ The dashboard runs in the background. You can close the launcher window or brows
 
 Open **Week 01 → HW01 → Open grader → Run checks**. The untouched starter passes **1 of 3** checks. Read one failure, edit `coursework/assignments/hw01/src/lib.rs` in your IDE, save it, then run the checks again.
 
+When every check passes, the assignment shows **☑ Completed** on its brief, in the assignments list and in the week plan. The mark follows the latest local grading report. A partial run shows how many checks passed. You can check off the weekly study blocks separately as you finish them.
+
 ## Inside the course
 
 **22 weeks · 176 study hours · 6 projects.** Start with particle simulation, build array and linked deques, model percolation, query word histories in NGordnet, then design a replayable world in Build Your Own World.
