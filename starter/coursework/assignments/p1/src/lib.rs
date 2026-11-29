@@ -28,6 +28,23 @@ impl<T> LinkedDeque<T> {
     pub fn is_empty(&self) -> bool {
         self.len == 0
     }
+    // Supplied arena bookkeeping. The endpoint operations decide which links to repair.
+    fn allocate(&mut self, node: Node<T>) -> usize {
+        if let Some(index) = self.free.pop() {
+            self.slots[index] = Some(node);
+            index
+        } else {
+            self.slots.push(Some(node));
+            self.slots.len() - 1
+        }
+    }
+
+    fn release(&mut self, index: usize) -> Node<T> {
+        let node = self.slots[index].take().expect("live slot");
+        self.free.push(index);
+        node
+    }
+
     pub fn push_front(&mut self, value: T) {
         todo!("front insertion")
     }

@@ -48,8 +48,9 @@ When every check passes, the assignment shows **☑ Completed** on its brief, in
 **22 weeks · 176 study hours · 6 projects.** Start with particle simulation, build array and linked deques, model percolation, query word histories in NGordnet, then design a replayable world in Build Your Own World.
 
 - **Read the Rust textbook.** Open **Rust textbook** in the dashboard or follow the chapter link in your week plan. The 22 local chapters include worked examples you can run in your IDE, practice questions and links to the corresponding Berkeley reading. Reading fits inside the weekly eight hours. [Read the first chapter](textbook/01.md)
+- **Follow the practice sequence.** The guide matches Rust assignments to their Berkeley counterparts, shows where to pause between milestones and identifies the optional programming labs. [Practice sequence and difficulty](starter/coursework/guides/practice-sequence.md)
 - **Watch and check.** Each of Berkeley’s 40 lectures has a one-question **Quick check**. Pick an option and click **Check answer** for feedback. You can retry a missed question. Once you answer correctly, the check opens with your answer and its explanation whenever you return in the same browser. Slides, videos and 14 discussions are also linked from the weekly plan.
-- **Build and test.** Work through 10 homework packets and 7 algorithm labs. HW05, HW07 and HW10 provide local practice for topics whose official homework requires Gradescope access. Three projects include local viewers for inspecting your simulations and queries.
+- **Build and test.** Work through 10 homework packets and short traces from 7 algorithm labs. Each lab also offers an optional full implementation. HW05, HW07 and HW10 provide local practice for topics whose official homework requires Gradescope access. Three projects include local viewers for inspecting your simulations and queries.
 - **Check your understanding.** Use 22 weekly quizzes and 3 timed exams to revisit the material. Save a draft or grade the numeric checkpoints in the browser. Proofs and design decisions have separate review prompts. **My progress → Local grades** brings you back to your latest results. [Grading guide and optional CLI](grader/README.md)
 
 <details>
@@ -85,6 +86,8 @@ The first check passes. The next two expose the starter’s distance bug on extr
 | Root `Cargo.toml` and `Cargo.lock` | Your local IDE workspace, generated on first launch and ignored by Git. |
 | `.study/` | Local grading reports, written drafts and grader build files. Git ignores this directory. |
 | Browser storage | Your completed study blocks and passed lecture quick checks for this browser and local address. Both are included in **Export progress**. |
+
+**Updating an existing checkout.** The launcher preserves your editable workspace. After updating the repository, close the dashboard and back up `coursework/`. Using your file manager, copy the updated handouts, examples and starter files you want from `starter/coursework/` to the matching paths in `coursework/`. To take the new HW02, copy its whole folder, including `src/main.rs`. Keep your solutions when merging changes to other assignments. Relaunch the dashboard. New downloads already include these files.
 
 To move computers, back up `coursework/` and `.study/`, and select **My progress → Export progress** for the browser checklist. Use **Restore backup** in the new browser. To start fresh, extract the course into a new folder and use another port for a separate browser record.
 

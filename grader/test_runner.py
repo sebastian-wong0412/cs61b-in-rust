@@ -31,6 +31,33 @@ class GradingContractTests(unittest.TestCase):
         self.assertEqual(report["passed"], report["total"])
         self.assertEqual(json.loads((grade.PRIVATE / "grades/quiz01.json").read_text()), report)
 
+    def test_prepare_revised_sheet_keeps_old_work_and_adds_current_fields(self):
+        path = grade.answer_file("quiz01")
+        legacy = {"slice-1": {"prompt": "old", "response": 5}}
+        grade.write_json(path, legacy)
+        grade.prepare_responses("quiz01", update=True)
+        saved = json.loads(path.read_text())
+        self.assertEqual(saved["slice-1"], legacy["slice-1"])
+        for current, _, _ in grade.questions("quiz01"):
+            self.assertIsNone(saved[current]["response"])
+
+    def test_old_completion_only_counts_for_the_same_exercise(self):
+        for unit in ("hw01", "hw02"):
+            path = grade.PRIVATE / "grades" / (unit + ".json")
+            old = {"unit": unit, "status": "passed"}
+            grade.write_json(path, old)
+            self.assertEqual(grade.read_report(path), old if unit == "hw01" else None)
+        grade.write_json(path, {**old, "revision": grade.REVISIONS["hw02"]})
+        self.assertEqual(grade.read_report(path)["status"], "passed")
+
+    def test_output_contract_preserves_leading_spaces_and_detects_timeout(self):
+        group = {"shape": [(["triangle", "2"], " *\n**")]}
+        for output, expected in ((" *\n**\n", "passed"), ("*\n**\n", "failed")):
+            with patch.object(grade, "invoke", return_value=subprocess.CompletedProcess([], 0, output, "")):
+                self.assertEqual(grade.output_tests("driver", ".", group)[0]["status"], expected)
+        with patch.object(grade, "invoke", side_effect=subprocess.TimeoutExpired("driver", 8)):
+            self.assertEqual(grade.output_tests("driver", ".", group)[0]["status"], "timeout")
+
     def test_missing_wrong_and_malformed_responses(self):
         self.assertEqual(grade.grade("d06")["status"], "unanswered")
         path = grade.answer_file("d06")

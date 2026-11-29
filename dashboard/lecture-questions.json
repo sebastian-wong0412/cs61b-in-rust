@@ -19,20 +19,21 @@
     ]
   },
   "l2": {
-    "prompt": "A Particle stores its age. Which method receiver lets birthday add one to the age and lets the caller keep using the same particle afterward?",
+    "prompt": "What age is printed after the particle has one birthday?",
+    "code": "struct Particle { age: i32 }\nfn main() {\n    let mut grain = Particle { age: 4 };\n    grain.age += 1;\n    println!(\"{}\", grain.age);\n}",
     "choices": [
       {
-        "label": "&self",
-        "feedback": "A shared borrow lets the method read an ordinary integer field. Updating that field needs a mutable borrow."
+        "label": "4",
+        "feedback": "The first value is 4. Read the update before the print."
       },
       {
-        "label": "&mut self",
-        "feedback": "The method temporarily borrows the particle mutably. When the call ends, the caller can read the updated age.",
-        "correct": true
+        "label": "5",
+        "correct": true,
+        "feedback": "The field starts at 4. Adding one changes the stored age to 5."
       },
       {
-        "label": "self",
-        "feedback": "This receiver takes ownership. The given contract requires the caller to keep its particle after the call."
+        "label": "1",
+        "feedback": "Adding one keeps the previous age in the calculation."
       }
     ]
   },

@@ -2,13 +2,15 @@ import { escapeHTML as esc } from "./reader.js";
 import { chapterLink } from "./textbook.js";
 
 export const checkStoragePrefix = "cs61b.rust.quick-check.v1.";
+export const questionRevisions = { l2: 2 };
+const revisionOf = (id) => String(questionRevisions[id] ?? 1);
 // Keep the answer available for this tab and its backup if browser storage is full or blocked.
 const unsaved = new Map();
 
 export function passedCheck(id) {
   if (unsaved.has(id)) return unsaved.get(id);
   try {
-    return localStorage.getItem(checkStoragePrefix + id) === "1";
+    return localStorage.getItem(checkStoragePrefix + id) === revisionOf(id);
   } catch {
     return false;
   }
@@ -16,7 +18,7 @@ export function passedCheck(id) {
 
 export function storeCheck(id, passed) {
   try {
-    if (passed) localStorage.setItem(checkStoragePrefix + id, "1");
+    if (passed) localStorage.setItem(checkStoragePrefix + id, revisionOf(id));
     else localStorage.removeItem(checkStoragePrefix + id);
     unsaved.delete(id);
     return true;

@@ -4,6 +4,10 @@ Paint sand over a shelf, run the clock, and observe a local rule changing an ent
 
 **Study budget** · 1 hour in Week 1 and 3 hours in Week 2
 
+## From a loop to a grid · 10 minutes
+
+Run [two_cells.rs](examples/two_cells.rs) in your IDE. Before each print, draw two boxes and label their contents. Try painting the lower cell as a wall before the tick. Which box changes now? `paint` and `step` use the same permission to change a value that you tried in discussion 2. Next locate the existing sand rule in `update` and trace just one cell. The coordinate checks at the top of `move_into` are provided. Start your edit below them, where both slot numbers are already valid.
+
 ## Set up
 
 In IDEA with Rust support, open the course Cargo workspace and find `coursework/assignments/p0`. Edit `src/lib.rs` there. From the repository root use `cargo test -p cs61b-p0` for starter smoke checks and `cargo test -p cs61b-p0 -- --ignored` to run the published exercise examples once you reach their milestones. Incomplete milestones deliberately panic or fail those examples. Add your own tests alongside them.

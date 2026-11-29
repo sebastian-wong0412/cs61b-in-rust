@@ -2,6 +2,10 @@
 
 Open the root Cargo.toml in your Rust-capable IDE. Edit `coursework/labs/src/sort.rs`. Use `cargo check -p cs61b-labs` while working. Write local examples or unit tests beside the code.
 
+## In the weekly study block
+
+In week 17 trace insertion sort on the tagged records. In week 18 draw the three groups for a repeated pivot. The full implementation below is an optional programming lab. Its grader checks the entire implementation whenever you choose to attempt it.
+
 ## Predict before coding
 
 Label equal keys in [(2,'a'),(1,'x'),(2,'b')]. Which properties can be seen after sorting the keys alone?

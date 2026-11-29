@@ -8,6 +8,10 @@ A glossary editor expects a second definition for the same word to replace the f
 
 In IDEA with Rust support, open the course Cargo workspace and find `coursework/assignments/hw06`. Edit `src/lib.rs` there. From the repository root use `cargo test -p cs61b-hw06` for starter smoke checks and `cargo test -p cs61b-hw06 -- --ignored` to run the published exercise examples once you reach their milestones. Incomplete milestones deliberately panic or fail those examples. Add your own tests alongside them.
 
+## From one link to two · 10 minutes
+
+Use integer keys and one-letter values on paper. For a node with key 4, a lookup for 2 follows its left link. Trace it once with the left link empty and once with a node there. In HW03 a node had one next link; here each child is the same familiar optional box. `K: Ord` in the supplied header says two keys can be compared. Start with an empty map, insert one key, then make lookup work on that root before descending or replacing a value.
+
 ## Work through the assignment
 
 1. State the invariant on every key in each subtree, then implement `get(&K) -> Option<&V>`. Empty and absent keys have the same return value. Search follows one path.

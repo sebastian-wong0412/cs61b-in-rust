@@ -2,6 +2,10 @@
 
 Open the root Cargo.toml in your Rust-capable IDE. Edit `coursework/labs/src/weighted.rs`. Use `cargo check -p cs61b-labs` while working. Write local examples or unit tests beside the code.
 
+## In the weekly study block
+
+Trace the three weighted edges below. Mark the shortest-path tree and a minimum spanning tree on separate copies. The full implementation below is an optional programming lab. Its grader checks the entire implementation whenever you choose to attempt it.
+
 ## Predict before coding
 
 Draw edges A–B 2, A–C 2, B–C 1 and an isolated D. Predict distances from A and whether a spanning tree on all four vertices exists.

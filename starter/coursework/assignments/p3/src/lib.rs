@@ -10,11 +10,26 @@ impl UnionFind {
             size: vec![1; n],
         }
     }
-    pub fn root(&mut self, node: usize) -> usize {
-        todo!("compressed root")
+    pub fn root(&mut self, mut node: usize) -> usize {
+        while self.parent[node] != node {
+            let parent = self.parent[node];
+            self.parent[node] = self.parent[parent];
+            node = self.parent[node];
+        }
+        node
     }
     pub fn union(&mut self, a: usize, b: usize) -> bool {
-        todo!("weighted merge")
+        let mut large = self.root(a);
+        let mut small = self.root(b);
+        if large == small {
+            return false;
+        }
+        if self.size[large] < self.size[small] {
+            std::mem::swap(&mut large, &mut small);
+        }
+        self.parent[small] = large;
+        self.size[large] += self.size[small];
+        true
     }
 }
 
@@ -55,6 +70,16 @@ impl Percolation {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn joining_components() {
+        let mut sets = UnionFind::new(4);
+        assert!(sets.union(0, 1));
+        assert!(sets.union(2, 3));
+        assert!(sets.union(0, 2));
+        assert_eq!(sets.root(1), sets.root(3));
+        assert!(!sets.union(0, 2));
+    }
 
     #[test]
     fn closed_grid() {

@@ -16,6 +16,7 @@ GRADER = ROOT / "grader"
 PRIVATE = ROOT / ".study"
 SUITES = json.loads((GRADER / "suites.json").read_text(encoding="utf8"))
 IDS = sorted(set(SUITES) | set(UNITS))
+REVISIONS = dict.fromkeys(("hw02", "quiz01", "quiz19", "quiz20", "d01", "d05", "d12", "d13", "p4b", "p5a"), 2)
 CASE_SECONDS = 8
 _report_lock = Lock()
 
@@ -23,7 +24,10 @@ _report_lock = Lock()
 def read_report(path):
     # Windows can deny a read while a grader thread replaces this file.
     with _report_lock:
-        return json.loads(path.read_text(encoding="utf8"))
+        report = json.loads(path.read_text(encoding="utf8"))
+    if isinstance(report, dict) and report.get("revision", 1) == REVISIONS.get(path.stem, 1):
+        return report
+    return None
 
 
 def write_json(path, value):
@@ -43,7 +47,7 @@ def answer_file(unit):
     return PRIVATE / "responses" / (unit + ".json")
 
 
-def prepare_responses(unit):
+def prepare_responses(unit, update=False):
     path = answer_file(unit)
     path.parent.mkdir(parents=True, exist_ok=True)
     try:
@@ -52,7 +56,13 @@ def prepare_responses(unit):
                       ensure_ascii=False, indent=2)
             out.write("\n")
     except FileExistsError:
-        pass
+        if update:
+            data = json.loads(path.read_text(encoding="utf-8-sig"))
+            if not isinstance(data, dict):
+                raise ValueError("Expected a JSON object in " + str(path))
+            missing = {k: {"prompt": p, "response": None} for k,p,_ in questions(unit) if k not in data}
+            if missing:
+                write_json(path, {**data, **missing})
     return path
 
 
@@ -77,6 +87,26 @@ def invoke(args, cwd, timeout):
                           creationflags=subprocess.CREATE_NO_WINDOW if os.name == "nt" else 0)
 
 
+def output_tests(binary, project, groups):
+    cases = []
+    for name, examples in groups.items():
+        status, feedback = "passed", ""
+        for args, expected in examples:
+            try:
+                run = invoke([binary, *args], project, CASE_SECONDS)
+            except subprocess.TimeoutExpired:
+                status, feedback = "timeout", "Output check timed out. Check that your loop stops."
+                break
+            actual = run.stdout.removesuffix("\n")
+            if run.returncode or actual != expected:
+                status = "failed"
+                feedback = (run.stderr[-1500:] if run.returncode else
+                            f"Input {args[1:]!r}\nExpected {expected!r}\nObserved {actual[:200]!r}")
+                break
+        cases.append({"name": name, "status": status, "feedback": feedback})
+    return cases
+
+
 def compiled_tests(unit):
     crate = SUITES[unit]["crate"]
     project = ROOT / "coursework" / ("labs" if crate == "labs" else "assignments/" + crate)
@@ -84,15 +114,18 @@ def compiled_tests(unit):
     folder = PRIVATE / "harnesses" / unit
     folder.mkdir(parents=True, exist_ok=True)
     path_value = lambda p: json.dumps(os.path.relpath(p, folder).replace(os.sep, "/"))
+    output_cases = SUITES[unit].get("output_cases")
+    kind = "bin" if output_cases else "test"
     manifest = (
         f'[package]\nname = "judge-{unit}"\nversion = "0.0.0"\nedition = "2024"\npublish = false\n'
         f'[workspace]\n[dependencies]\nstudent = {{ package = "cs61b-{crate}", path = {path_value(project)} }}\n'
-        f'[[test]]\nname = "contract"\npath = {path_value(GRADER / "checks" / (unit + ".rs"))}\n'
+        f'[[{kind}]]\nname = "contract"\npath = {path_value(GRADER / "checks" / (unit + ".rs"))}\n'
     )
     target = folder / "Cargo.toml"
     if not target.exists() or target.read_text(encoding="utf8") != manifest:
         target.write_text(manifest, encoding="utf8")
-    result = invoke(["cargo", "test", "--test", "contract", "--no-run", "--offline",
+    build = ["build", "--bin", "contract"] if output_cases else ["test", "--test", "contract", "--no-run"]
+    result = invoke(["cargo", *build, "--offline",
                      "--message-format=json", "--target-dir", str(PRIVATE / "build")], folder, 180)
     binary, diagnostics = None, []
     for line in result.stdout.splitlines():
@@ -106,6 +139,8 @@ def compiled_tests(unit):
             binary = event["executable"]
     if result.returncode or not binary:
         raise ValueError("Build failed.\n" + ("\n".join(diagnostics) or result.stderr)[-5500:])
+    if output_cases:
+        return output_tests(binary, project, output_cases)
     listing = invoke([binary, "--list", "--format", "terse"], project, 10)
     if listing.returncode:
         raise ValueError("Could not list checks: " + listing.stderr)
@@ -126,7 +161,7 @@ def compiled_tests(unit):
 
 
 def grade(unit):
-    entry = {"unit": unit, "checked_at": datetime.now(timezone.utc).isoformat(), "cases": [],
+    entry = {"unit": unit, "revision": REVISIONS.get(unit, 1), "checked_at": datetime.now(timezone.utc).isoformat(), "cases": [],
              "review": SUITES[unit]["review"] if unit in SUITES else
              "Review the full written task separately: reasoning, proofs, design choices and original code."}
     try:
@@ -159,7 +194,7 @@ def main():
         parser.error("Unsupported unit(s): " + ", ".join(sorted(unknown)) + ". Run grade.py list.")
     if args.prepare:
         for unit in units:
-            print(prepare_responses(unit))
+            print(prepare_responses(unit, update=True))
         return 0
     prepare_workspace()
     reports = []

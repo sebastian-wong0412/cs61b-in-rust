@@ -4,6 +4,7 @@ export function catalog(official, weeks, inventory) {
   function add(id, title, group, path, links = [], short = id.toUpperCase()) {
     all[id] = { id, title, group, path, links, short };
   }
+  add("practiceguide", "Practice sequence and difficulty", "Course resources", "coursework/guides/practice-sequence.md", [], "Guide");
   for (const [id, lecture] of Object.entries(official.lectures)) {
     add(
       "l" + id,
@@ -26,7 +27,7 @@ export function catalog(official, weeks, inventory) {
   }
   const titles = [
     "Setup & tooling",
-    "Rust warm-up",
+    "Loops and strings",
     "Recursive lists & debugging",
     "Local coding rehearsal",
     "Asymptotic analysis",

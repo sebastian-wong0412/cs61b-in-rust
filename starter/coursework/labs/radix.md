@@ -2,6 +2,10 @@
 
 Open the root Cargo.toml in your Rust-capable IDE. Edit `coursework/labs/src/radix.rs`. Use `cargo check -p cs61b-labs` while working. Write local examples or unit tests beside the code.
 
+## In the weekly study block
+
+Give equal keys different labels and trace the two byte passes. Check the label order after each pass. The full implementation below is an optional programming lab. Its grader checks the entire implementation whenever you choose to attempt it.
+
 ## Predict before coding
 
 Keys 0x0102, 0x0002 and 0x0101 have two bytes each. Attach a unique letter to each record and hand-simulate both passes.

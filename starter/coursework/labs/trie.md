@@ -2,6 +2,10 @@
 
 Open the root Cargo.toml in your Rust-capable IDE. Edit `coursework/labs/src/trie.rs`. Use `cargo check -p cs61b-labs` while working. Write local examples or unit tests beside the code.
 
+## In the weekly study block
+
+Draw the four words below. Mark terminal nodes and list the completions of one prefix. The full implementation below is an optional programming lab. Its grader checks the entire implementation whenever you choose to attempt it.
+
 ## Predict before coding
 
 Insert car, cart, cat and café on paper. Mark where each complete word ends. Predict the result for the prefix ca.

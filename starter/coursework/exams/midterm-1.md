@@ -20,7 +20,7 @@ Capacity starts at 4. `head` is the physical index of logical element 0. Initial
 
 32 points · 25 minutes
 
-Given `struct Node<T> { item: T, next: Option<Box<Node<T>>> }` and `type Link<T> = Option<Box<Node<T>>>`, implement `fn split_after<T>(head: &mut Link<T>, k: usize) -> Link<T>`. Keep the first k nodes in `head` and return the remaining chain in its original order. For k=0 return the entire chain; for k beyond the length return an empty chain. Do not allocate or require Clone. Draw the ownership links for `A→B→C` with k=1. State costs, and give a test for an off-by-one at the tail.
+Use the HW03 integer list, `struct Node { value: i32, next: Link }` and `type Link = Option<Box<Node>>`. Implement `fn split_after(head: &mut Link, k: usize) -> Link`. Keep the first k nodes and return the remaining chain in order. You may use `link.take()` to move a link and leave None behind. For k=0 return the entire chain; past the length return an empty chain. Draw the ownership links for `2→5→8` with k=1. State costs, and give a test for an off-by-one at the tail.
 
 ## 4 · Test a claim about deques
 

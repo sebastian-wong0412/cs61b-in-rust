@@ -8,10 +8,14 @@ The tram operator wants the same deque contract backed by nodes. The container o
 
 In IDEA with Rust support, open the course Cargo workspace and find `coursework/assignments/p1`. Edit `src/lib.rs` there. From the repository root use `cargo test -p cs61b-p1` for starter smoke checks and `cargo test -p cs61b-p1 -- --ignored` to run the published exercise examples once you reach their milestones. Incomplete milestones deliberately panic or fail those examples. Add your own tests alongside them.
 
+## From a ring slot to a link · 15 minutes
+
+Start with an empty deque of integers. Allocate A, then B. On paper write the two slot IDs and draw one arrow in each direction. Now remove A and allocate C. Which slot number is reused? Which live node should the head name? The starter provides `allocate` and `release`, including the free-list bookkeeping. Your endpoint methods decide which neighbor links, head, tail and length must change. Implement a singleton insertion/removal pair before handling two nodes. The iterator type and its lifetime annotations are provided; its remaining job is to follow one arrow per step.
+
 ## Work through the assignment
 
 1. **Choose invariants.** Write down what must hold for empty and singleton deques. For a live link a.next = b, b.prev must identify a. Every live slot is reachable from head exactly once, len counts live nodes, and each unoccupied slot belongs to the free list exactly once.
-2. **Own and connect nodes.** Fill an available slot or append one. Implement both insertions and removals. Popping transfers ownership of the value out of the removed node. Repair adjacent links and recycle the slot. Keep student API bounds free of Copy and Clone. Build the operations with safe Rust.
+2. **Own and connect nodes.** Use the supplied allocator to obtain a slot. Implement both insertions and removals. Popping transfers ownership of the value out of the removed node. Repair adjacent links and call the supplied release helper to recycle the slot. Keep student API bounds free of Copy and Clone. Build the operations with safe Rust.
 3. **Expose views.** Implement get iteratively and get_recursive recursively, returning None past the end. Complete the borrowed iterator so visiting n nodes takes Θ(n) time. Copy the cursor (a slot number) rather than copying the stored value.
 4. **Compare representations.** Trace push_back(A), push_back(B), pop_front(), push_back(C). Slot zero may now store C after slot one stores B. Show that the logical order is still B, C. Write an independent test that catches iteration by physical slot order.
 5. **Check the links.** Add a test-only invariant checker; run it after every operation in your own trace, including repeated transitions from singleton to empty. Explain which endpoint operations can grow a Vec and which work is strictly bounded per operation.

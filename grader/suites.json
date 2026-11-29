@@ -6,8 +6,14 @@
   },
   "hw02": {
     "crate": "hw02",
-    "title": "Rust warm-up",
-    "review": "Explain why Unicode scalar positions can differ from byte indices."
+    "title": "Loops and strings",
+    "output_cases": {
+      "task_1_five_rows": [[["five"], "    *\n   **\n  ***\n ****\n*****"]],
+      "task_2_variable_height": [[["triangle", "0"], ""], [["triangle", "1"], "*"], [["triangle", "4"], "   *\n  **\n ***\n****"]],
+      "task_3_label_letters": [[["letters", ""], ""], [["letters", "R"], "R0"], [["letters", "oak"], "o2a1k0"], [["letters", "abracadabra"], "a10b9r8a7c6a5d4a3b2r1a0"]],
+      "task_4_double_letters": [[["double", ""], "\"\""], [["double", "B"], "\"BB\""], [["double", "mOm"], "\"mmOOmm\""]]
+    },
+    "review": "Predict the spaces and stars in one row. Explain which task returns a new word."
   },
   "hw03": {
     "crate": "hw03",

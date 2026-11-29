@@ -2,6 +2,10 @@
 
 Open the root Cargo.toml in your Rust-capable IDE. Edit `coursework/labs/src/graph.rs`. Use `cargo check -p cs61b-labs` while working. Write local examples or unit tests beside the code.
 
+## In the weekly study block
+
+Trace the BFS queue on the diamond below. Circle the first predecessor of vertex 3. Keep this diagram for WordNet and P5C. The full implementation below is an optional programming lab. Its grader checks the entire implementation whenever you choose to attempt it.
+
 ## Predict before coding
 
 Use adjacency lists [[1,2],[3],[3],[]]. Write the queue after every discovery in BFS from 0. Count the number of times 3 enters the queue.

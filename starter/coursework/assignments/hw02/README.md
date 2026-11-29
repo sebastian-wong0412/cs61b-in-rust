@@ -1,22 +1,48 @@
-# HW 02 · Strings, ownership and slices
+# HW02 · Loops and strings
 
-A small text formatter needs four transformations. Decide which functions borrow a sequence, which produce new owned values and which mutate the existing storage. If the first three are already familiar, spend your time on Unicode and non-Copy values.
+**Week 1 · 60 minutes.** Bring the Run button and prediction habit from HW01. You will print a picture, change its size, label letters and return a new word. Open `src/main.rs` in your IDE and click Run beside `main`. The sample calls are supplied. Edit the four function bodies in `src/lib.rs`.
 
-**Study budget** · 60 minutes in Week 1
+## Warm-up · What stays on one line? (5 minutes)
 
-## Set up
+In `main`, try `print!("sun");` followed by `println!("rise");`. Predict the number of lines and run it. Next try this loop:
 
-In IDEA with Rust support, open the course Cargo workspace and find `coursework/assignments/hw02`. Edit `src/lib.rs` there. From the repository root use `cargo test -p cs61b-hw02` for starter smoke checks and `cargo test -p cs61b-hw02 -- --ignored` to run the published exercise examples once you reach their milestones. Incomplete milestones deliberately panic or fail those examples. Add your own tests alongside them.
+```rust
+for _ in 0..3 {
+    print!("+");
+}
+println!();
+```
 
-## Work through the assignment
+The range visits 0, 1 and 2. The underscore means the body does not need the counter. Change 3 to 1 and predict again.
 
-1. Build the five-row star triangle. Generalize it to `star_triangle(rows)`, returning one through `rows` asterisks per line, separated by newline characters. Zero rows returns an empty string; the final line has no trailing newline.
-2. Implement `indexed_chars`. Positions count Unicode scalar values starting at zero. For “é🦀” return the two pairs (0, 'é') and (1, '🦀'). Compare these positions with the byte offsets from `char_indices`.
-3. Implement `double_up`. For the borrowed input [A, B] return [A, A, B, B]. Use it on owned String values and keep the input usable afterward. Explain why your signature has a Clone bound.
-4. Implement `scale_in_place` over a mutable slice, doubling each value. Pass only the middle three values of a five-element array and verify both ends remain unchanged. The caller supplies values whose doubles fit in i32.
+## 1 · Five rows (10 minutes)
 
-## Evidence of completion
+Implement `star_triangle_5()`. Print five right-aligned rows. Each has width five, with spaces on the **left** and stars on the right. The first row has four spaces and one star. The fifth row has five stars. Begin with the first and last lines. You may use five print statements for this first version.
 
-Test zero and one row, ASCII and multi-byte characters, empty and nonempty slices. State what each API owns when it returns. Challenge: write a second duplication function that returns references and specify how long the duplicated views remain valid.
+## 2 · Any height (15 minutes)
 
-[Berkeley source](https://sp26.datastructur.es/homeworks/hw02/)
+Implement `star_triangle(rows)`. Draw the three-column case below. Under it, write the number of spaces and stars in each row. Which count goes up by one? Which goes down? Use those counts in a loop. To give each row a number, try `for row in 1..=3 { println!("{}", row); }` in `main`. The `=` includes 3, so the output is 1, 2, 3 on separate lines. Now use `rows` for the upper bound. Height zero prints no rows.
+
+```text
+  *
+ **
+***
+```
+
+## 3 · Count down as you read (15 minutes)
+
+Implement `print_indexed(word)`. For `"owl"`, print `o2w1l0` on one line. Keep the letters in reading order. For example, `print!("{}{}", 'z', 7);` writes `z7` without starting a new line. A letter's number is how many letters follow it. Inputs contain only ASCII letters, so `word.len()` gives the number of letters. Use `for letter in word.chars()` to visit them. A mutable counter can start at the length and decrease inside the loop. Try one letter and the empty word.
+
+## 4 · Build a new word (15 minutes)
+
+Implement `double_up(word)`. Return the new text so another caller can use it. For `"go"` the result is `"ggoo"`. Here are the two string operations you need:
+
+```rust
+let mut label = String::new();
+label.push('x');
+assert_eq!(label, "x");
+```
+
+The starter supplies the function headings. `&str` lets you read the input word and `String` holds the text you build. Once the two-letter example works, try an empty word. In the dashboard choose **Run checks** to check each of the four exercises independently.
+
+[Berkeley HW02 · Java Intro](https://sp26.datastructur.es/homeworks/hw02/)

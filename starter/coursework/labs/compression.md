@@ -2,6 +2,10 @@
 
 Open the root Cargo.toml in your Rust-capable IDE. Edit `coursework/labs/src/compression.rs`. Use `cargo check -p cs61b-labs` while working. Write local examples or unit tests beside the code.
 
+## In the weekly study block
+
+Draw a three-leaf tree, encode a word and decode it by hand. Stop once you can explain when to return to the root. The full implementation below is an optional programming lab. Its grader checks the entire implementation whenever you choose to attempt it.
+
 ## Predict before coding
 
 Combine weights 2, 3 and 5 using the Huffman rule. Give one valid code and its weighted bit cost. Ties may yield different codes.

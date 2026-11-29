@@ -2,6 +2,10 @@
 
 Open the root Cargo.toml in your Rust-capable IDE. Edit `coursework/labs/src/heap.rs`. Use `cargo check -p cs61b-labs` while working. Write local examples or unit tests beside the code.
 
+## In the weekly study block
+
+Draw the insertion path and predict two removals. Check the parent of the last slot. The full implementation below is an optional programming lab. Its grader checks the entire implementation whenever you choose to attempt it.
+
 ## Predict before coding
 
 The live queue contains priorities [2, 5, 3, 9]. Insert 1 on paper, showing each swap; then predict two consecutive removals.

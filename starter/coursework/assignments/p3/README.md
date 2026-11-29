@@ -12,7 +12,7 @@ The supplied text visualizer shows closed (#), open dry (.) and full (~) cells. 
 
 ## Work through the assignment
 
-1. **Build a disjoint-set component.** Implement size-weighted union and path compression over valid node indices. union returns true exactly when distinct components merged. Show the parent arrays after union(0,1), union(2,3), union(0,2); you may choose either root on equal sizes.
+1. **Use the supplied union-find.** Berkeley supplies a connectivity library for this project. Our `UnionFind` supplies `new`, `root` and `union`. Run the membership check first. Draw the components after joining (0,1), (2,3), then (0,2). Repeat the last join and predict its Boolean result. Your first implementation task is to use this library when a site opens.
 2. **Map coordinates to sites.** `Percolation::new(n)` requires a positive side length fitting in memory. Coordinates are zero-based. An invalid row or column is a programmer error and should panic. Open is idempotent. Connect each newly opened site to its open horizontal and vertical neighbors. A diagonal contact alone never connects sites.
 3. **Implement fullness and percolation.** A full cell is open and has an open path to the top. Percolation means at least one open path from the top to the bottom. For n = 1 both answers become true only when that one site opens. Use disjoint sets for repeated queries, without scanning the whole grid for each one.
 4. **Prevent backwash.** Try the fixture on the text visualizer and add an independent mirror-image regression. On the last step the isolated hole at (2,2) remains dry. Preserve performance while fixing any leak in your connectivity representation.

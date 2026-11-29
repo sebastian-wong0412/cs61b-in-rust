@@ -8,6 +8,12 @@ A tram line starts admitting passengers at both ends. Repeatedly opening space a
 
 In IDEA with Rust support, open the course Cargo workspace and find `coursework/assignments/p2`. Edit `src/lib.rs` there. From the repository root use `cargo test -p cs61b-p2` for starter smoke checks and `cargo test -p cs61b-p2 -- --ignored` to run the published exercise examples once you reach their milestones. Incomplete milestones deliberately panic or fail those examples. Add your own tests alongside them.
 
+## One slot before eight · 15 minutes in week 3
+
+Run [one_slot.rs](examples/one_slot.rs). Predict all three displayed values. Now replace the integer with `String::from("ticket")` and run again. The slot can lend or give up either kind of value. That is what the `T` in the supplied `ArrayDeque<T>` stands for: pick **one** element type when you create a deque. For your first test use only integers. Read `Option<T>` as “empty or holding one item.” You already saw both cases with integers in Chapter 1.
+
+Implement `push_back` and `get` on an empty eight-slot ring first. Predict `get(0)` and `get(1)` after one insertion. Then add `pop_back` using the operation from the one-slot example. Only after those tests pass, introduce front operations and wraparound. Leave the iterator and formatting blocks for week 4.
+
 ## Work through the assignment
 
 1. **Draw the representation.** Start with eight Option slots, head = 0 and len = 0. Define head as the physical position of the first logical element when len > 0. Disk-shaped drawings help: for capacity eight, head six and length four, logical entries occupy slots 6, 7, 0, 1. Document what head means for an empty deque.

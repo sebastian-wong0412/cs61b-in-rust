@@ -1,6 +1,6 @@
 import { mountGrader } from "./grading.js";
 import { allChecksPassed, completionMark, judgeId, paintCompletion } from "./completion.js";
-import { checkLabel, checkStoragePrefix, lectureCheck, mountLectureCheck, passedCheck, storeCheck } from "./lecture-check.js";
+import { checkLabel, checkStoragePrefix, questionRevisions, lectureCheck, mountLectureCheck, passedCheck, storeCheck } from "./lecture-check.js";
 import { catalog } from "./catalog.js";
 import { chapterForLecture, chapterLink, contents, readChapter } from "./textbook.js";
 import { escapeHTML as esc, markdown, materialRoute } from "./reader.js";
@@ -119,7 +119,7 @@ function refLink(id) {
     ? localLink(
         r,
         r.short +
-          (["Lab", "Exam", "Key"].includes(r.short) ? " · " + r.title : ""),
+          (["Lab", "Exam", "Key", "Guide"].includes(r.short) ? " · " + r.title : ""),
       )
     : ext(r.title, r.links[0][1]);
 }
@@ -647,7 +647,7 @@ async function reader(path, token) {
         "</a>"
       : "") +
     '<a class="secondary" href="#' +
-    (parts[1] === "lectures" || parts[1] === "discussions"
+    (["lectures", "discussions", "guides"].includes(parts[1])
       ? "resources"
       : "assignments") +
     '">Browse materials</a><button class="secondary" data-copy="' +
@@ -708,7 +708,7 @@ async function render(scroll = false) {
     page === "check" ? "resources" : page === "week"
       ? "schedule"
       : page === "read"
-        ? hash.includes("/lectures/") || hash.includes("/discussions/")
+        ? ["lectures", "discussions", "guides"].includes(hash.split("/")[2])
           ? "resources"
           : "assignments"
         : page;
@@ -825,7 +825,7 @@ function exportData() {
     .map((item) => item.id);
   const url = URL.createObjectURL(
     new Blob(
-      [JSON.stringify({ version: 1, completed: [...done].sort(), passedQuickChecks }, null, 2)],
+      [JSON.stringify({ version: 1, completed: [...done].sort(), passedQuickChecks, questionRevisions }, null, 2)],
       { type: "application/json" },
     ),
   );
@@ -952,7 +952,8 @@ document.addEventListener("change", async (e) => {
         if (checks) {
           const passed = new Set(checks);
           for (const lecture of Object.values(resources).filter((r) => r.group === "Lectures")) {
-            const shouldPass = passed.has(lecture.id);
+            const shouldPass = passed.has(lecture.id) &&
+              (backup.questionRevisions?.[lecture.id] ?? 1) === (questionRevisions[lecture.id] ?? 1);
             if (shouldPass === passedCheck(lecture.id)) continue;
             if (!storeCheck(lecture.id, shouldPass)) saveFailed = true;
           }

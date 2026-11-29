@@ -8,6 +8,10 @@ An IntList holds the sequence 5 → 7 → 9. After adding three you want 8 → 1
 
 In IDEA with Rust support, open the course Cargo workspace and find `coursework/assignments/hw03`. Edit `src/lib.rs` there. From the repository root use `cargo test -p cs61b-hw03` for starter smoke checks and `cargo test -p cs61b-hw03 -- --ignored` to run the published exercise examples once you reach their milestones. Incomplete milestones deliberately panic or fail those examples. Add your own tests alongside them.
 
+## One node before recursion
+
+Run `from_slice(&[5])` with the debugger. Open the first node, read its integer, then inspect its empty tail. Repeat for `[5, 7]`. For one node, what must an in-place increment change? For two nodes, which part is the same task on a shorter list? Use the supplied node type throughout.
+
 ## Work through the assignment
 
 1. Draw the type `Option<Box<Node>>` for an empty list, one node and two nodes. Label every owning edge. Build the supplied fixture with `from_slice` and inspect it in the debugger.

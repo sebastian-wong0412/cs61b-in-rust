@@ -3,7 +3,7 @@
     "week": 1,
     "title": "Ownership & testing",
     "phase": "Foundations",
-    "goal": "Choose a Rust signature that expresses reading, changing, or consuming a value. Turn a prediction about program state into your first test.",
+    "goal": "Predict the output of a short Rust program, build a word with a loop, and check it with a test.",
     "lectures": [
       1,
       2,
@@ -19,18 +19,20 @@
       "hw2",
       "p0"
     ],
-    "bridge": "Follow the diagrams in L1–3 and the test design in L4. In a Rust signature, &[T] permits shared observation, &mut [T] permits exclusive changes, and Vec<T> transfers ownership. Moving a Vec transfers its small handle; the elements stay in their allocation.",
-    "question": "A function needs only the first temperature, if present. What signature admits both a Vec and a slice without allocating?",
+    "bridge": "Start with Chapter 1 through section 1.4, HW01 and HW02. Then follow the collection diagrams in L2 and L3 and try one shared read and one update in discussion 2. Finish by tracing the supplied sand rule on two cells.",
+    "question": "For the word owl, what should HW02 print beside the middle letter? What changes if the input has only one letter?",
     "tasks": [
       {
-        "title": "Orient yourself and study L4",
+        "title": "Run Hello, world! and trace a test with L1 and L4",
         "minutes": 75,
         "refs": [
-          "l4"
+          "l1",
+          "l4",
+          "practiceguide"
         ]
       },
       {
-        "title": "Run the setup check and warm-up",
+        "title": "Finish HW01 and the four loop and string tasks in HW02",
         "minutes": 140,
         "refs": [
           "hw1",
@@ -38,7 +40,7 @@
         ]
       },
       {
-        "title": "Work through the reference diagrams",
+        "title": "Trace loops and one shared read or update",
         "minutes": 85,
         "refs": [
           "d1",
@@ -46,10 +48,12 @@
         ]
       },
       {
-        "title": "Open the particle starter and predict one tick",
+        "title": "Run the two-cell example and trace one tick in P0",
         "minutes": 180,
         "refs": [
-          "p0"
+          "p0",
+          "l2",
+          "l3"
         ]
       }
     ]
@@ -66,11 +70,11 @@
     "assignments": [
       "p0"
     ],
-    "bridge": "A grid owns its cells. Compute coordinates first, inspect the source and target briefly, then update them. Define scan order and whether a moved particle may act again during this tick; those choices are part of the simulation.",
+    "bridge": "A grid owns its cells. Compute coordinates first, inspect the source and target briefly, then update them. Define scan order and whether a moved particle may act again during this tick; those choices are part of the simulation. The recursion section of L5 can wait until HW03 in week 5.",
     "question": "Why can a grain fall two squares in a single tick even if the movement function only moves one?",
     "tasks": [
       {
-        "title": "Read the update and rendering boundaries",
+        "title": "Trace the grid and the supplied update rule",
         "minutes": 60,
         "refs": [
           "p0",
@@ -129,14 +133,15 @@
         ]
       },
       {
-        "title": "Trace two end operations",
+        "title": "Run the one-slot example and trace D04 part A",
         "minutes": 70,
         "refs": [
+          "p2",
           "d4"
         ]
       },
       {
-        "title": "Build the fixed-capacity ring",
+        "title": "Build the integer case, then both ends of the ring",
         "minutes": 245,
         "refs": [
           "p2"
@@ -162,6 +167,7 @@
       11
     ],
     "discussions": [
+      4,
       5
     ],
     "assignments": [
@@ -180,9 +186,10 @@
         ]
       },
       {
-        "title": "Practice borrowed iteration",
+        "title": "Compare deque interfaces in D04 B and trace the D05 cursor",
         "minutes": 70,
         "refs": [
+          "d4",
           "d5"
         ]
       },
@@ -231,7 +238,7 @@
         ]
       },
       {
-        "title": "Solve the linked-list worksheet",
+        "title": "Trace the supplied integer list in D03; try reversal as an extension",
         "minutes": 85,
         "refs": [
           "d3"
@@ -273,7 +280,7 @@
     "question": "After removing the only item, which pieces of state must be checked before reusing its slot?",
     "tasks": [
       {
-        "title": "Compare sentinel nodes with slot indices",
+        "title": "Trace arena links and free slots in D04 C",
         "minutes": 65,
         "refs": [
           "l7",
@@ -393,7 +400,7 @@
         ]
       },
       {
-        "title": "Build the union-find core for P3",
+        "title": "Trace the supplied union-find and connect two open sites",
         "minutes": 225,
         "refs": [
           "p3"
@@ -534,7 +541,7 @@
         ]
       },
       {
-        "title": "Trace the collision questions",
+        "title": "Trace buckets in D11 A/C and D12 A",
         "minutes": 65,
         "refs": [
           "d11",
@@ -582,7 +589,7 @@
         ]
       },
       {
-        "title": "Practice an array min-heap",
+        "title": "Trace one heap insertion and two removals",
         "minutes": 80,
         "refs": [
           "heap"
@@ -635,7 +642,7 @@
         ]
       },
       {
-        "title": "Trace a diamond graph",
+        "title": "Trace the BFS queue on a diamond graph",
         "minutes": 65,
         "refs": [
           "d9",
@@ -737,7 +744,7 @@
         ]
       },
       {
-        "title": "Practice prefix queries",
+        "title": "Trace prefix queries in D11 B, D12 B/C and the trie lab",
         "minutes": 85,
         "refs": [
           "d11",
@@ -839,7 +846,7 @@
         ]
       },
       {
-        "title": "Trace stability with tagged records",
+        "title": "Trace insertion sort with tagged records in D13 A",
         "minutes": 80,
         "refs": [
           "d13",
@@ -890,7 +897,7 @@
         ]
       },
       {
-        "title": "Exercise a repeated-pivot example",
+        "title": "Work through a repeated pivot in D13 B/C",
         "minutes": 70,
         "refs": [
           "d13",
@@ -940,7 +947,7 @@
         ]
       },
       {
-        "title": "Implement one byte-key pass",
+        "title": "Trace a stable byte-key pass",
         "minutes": 85,
         "refs": [
           "radix"
@@ -1035,7 +1042,7 @@
         ]
       },
       {
-        "title": "Build and decode a small bit sequence",
+        "title": "Build a tiny code tree and decode one bit sequence",
         "minutes": 95,
         "refs": [
           "compression"

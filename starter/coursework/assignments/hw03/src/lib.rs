@@ -7,10 +7,11 @@ pub struct Node {
 }
 
 pub fn from_slice(values: &[i32]) -> Link {
-    values
-        .iter()
-        .rev()
-        .fold(None, |next, &value| Some(Box::new(Node { value, next })))
+    let mut head = None;
+    for &value in values.iter().rev() {
+        head = Some(Box::new(Node { value, next: head }));
+    }
+    head
 }
 
 pub fn add_in_place(head: &mut Link, delta: i32) {

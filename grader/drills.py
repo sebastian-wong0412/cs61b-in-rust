@@ -6,13 +6,13 @@ instance so that a learner can reproduce a failure on paper.
 import hashlib
 from random import Random
 
-QUIZ_TOPICS = ("slice", "tick", "ring", "growth", "chain", "deque", "ring",
+QUIZ_TOPICS = ("loop", "tick", "ring", "growth", "chain", "deque", "ring",
                "union", "grid", "bst", "bucket", "heap", "dag", "paths",
-               "rank", "index", "stable", "partition", "radix", "paths",
+               "rank", "index", "stable", "partition", "save", "walk",
                "prefix", "index")
-DISCUSSION_TOPICS = ("slice", "slice", "chain", "ring", "stable", "union",
-                     "growth", "bst", "dag", "paths", "bucket", "index",
-                     "partition", "radix")
+DISCUSSION_TOPICS = ("loop", "slice", "chain", "ring", "cursor", "union",
+                     "growth", "bst", "dag", "paths", "bucket", "bucket",
+                     "stable", "radix")
 UNITS = {
     **{f"quiz{i:02}": [t] for i, t in enumerate(QUIZ_TOPICS, 1)},
     **{f"d{i:02}": [t] for i, t in enumerate(DISCUSSION_TOPICS, 1)},
@@ -20,7 +20,7 @@ UNITS = {
     "hw10": ["stable", "index", "prefix"],
     "mid1": ["slice", "ring", "chain"], "mid2": ["bst", "paths", "bucket"],
     "final": ["index", "radix", "prefix"],
-    "p4b": ["dag", "rank"], "p5a": ["grid", "paths"],
+    "p4b": ["dag", "senses"], "p5a": ["world"],
 }
 
 
@@ -32,6 +32,18 @@ def questions(unit):
         n, extra = rng.randint(4, 9), rng.randint(2, 5)
         last = 2 ** n
         bank = {
+            "loop": [(f"A Rust loop runs for step in 0..{n}. How many times does its body run?", n),
+                     (f"A display prints {extra} stars on each of {n} lines. How many stars appear?", n*extra)],
+            "cursor": [(f"A cursor visits slots 0, 2, 4, ... in an array of {2*n} items. How many values can it return?", n),
+                       (f"After visiting slot {2*extra} it takes one more step of two in a sufficiently long array. What slot is next?", 2*extra+2)],
+            "save": [(f"A save records {n} changed tiles. After loading, the player changes {extra} other tiles. How many changed tiles should the next save remember?", n+extra),
+                     (f"A counter starts at {n}. Two turns occur, the game is saved and loaded, then {extra} more turns occur. What is the counter now?", n+2+extra)],
+            "walk": [(f"On an empty grid, from (0,0) walk to ({n},{extra}) using orthogonal unit moves. Minimum move count?", n+extra),
+                     (f"A shortest route takes {n} moves. How many positions does its path include when you list both endpoints?", n+1)],
+            "world": [(f"A room covers {n} columns and {extra} rows, all floor. How many floor tiles?", n*extra),
+                      (f"An avatar begins in column {n}. Replay {extra} successful one-tile moves right. Final column?", n+extra)],
+            "senses": [(f"A spelling occurs in {extra} distinct senses. How many starting IDs should its query visit?", extra),
+                       ("Two reached senses both contain the word oak and no other spelling. How many distinct output words?", 1)],
             "slice": [(f"A slice has {n} items. How many valid zero-based positions exist?", n),
                       (f"How many items are in the half-open slice 1..{n}?", n-1)],
             "tick": [(f"A sand grain starts at row 1 in an empty {n+extra}-row column. Down increases the row by one per tick. Which row after {extra} ticks?", 1+extra),
