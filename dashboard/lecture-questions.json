@@ -1,0 +1,725 @@
+{
+  "l1": {
+    "prompt": "What does this program print?",
+    "code": "fn main() {\n    println!(\"Hello, world!\");\n}",
+    "choices": [
+      {
+        "label": "main",
+        "feedback": "main is where execution starts. Look inside its braces for the instruction that produces output."
+      },
+      {
+        "label": "\"Hello, world!\"",
+        "feedback": "The quotes mark the beginning and end of the text in the program. They are not part of its output."
+      },
+      {
+        "label": "Hello, world!",
+        "feedback": "The text inside the quotes is the message. println! writes it and starts a new line.",
+        "correct": true
+      }
+    ]
+  },
+  "l2": {
+    "prompt": "A Particle stores its age. Which method receiver lets birthday add one to the age and lets the caller keep using the same particle afterward?",
+    "choices": [
+      {
+        "label": "&self",
+        "feedback": "A shared borrow lets the method read an ordinary integer field. Updating that field needs a mutable borrow."
+      },
+      {
+        "label": "&mut self",
+        "feedback": "The method temporarily borrows the particle mutably. When the call ends, the caller can read the updated age.",
+        "correct": true
+      },
+      {
+        "label": "self",
+        "feedback": "This receiver takes ownership. The given contract requires the caller to keep its particle after the call."
+      }
+    ]
+  },
+  "l3": {
+    "prompt": "You move a vector from names into saved. Which line can you add next?",
+    "code": "let names = vec![\"Ada\", \"Lin\"];\nlet saved = names;",
+    "choices": [
+      {
+        "label": "println!(\"{}\", saved.len());",
+        "feedback": "saved now owns the vector and can read its length. The move did not copy its elements.",
+        "correct": true
+      },
+      {
+        "label": "println!(\"{}\", names[0]);",
+        "feedback": "Indexing still requires access to the vector through names. The move transferred that access to saved."
+      },
+      {
+        "label": "println!(\"{}\", names.len());",
+        "feedback": "The binding names has been moved from. Try using the binding that now owns the vector."
+      }
+    ]
+  },
+  "l4": {
+    "prompt": "A function should remove the last item. You suspect it removes the first instead. Which test can tell those behaviors apart?",
+    "choices": [
+      {
+        "label": "Start with [4, 9], remove once and check that [4] remains.",
+        "feedback": "Removing the last item leaves [4]. Removing the first leaves [9], so the expected sequence distinguishes the two behaviors.",
+        "correct": true
+      },
+      {
+        "label": "Start empty and check that the length stays zero.",
+        "feedback": "With no items, neither end can reveal which item would have been removed."
+      },
+      {
+        "label": "Start with [4, 9], remove once and check that the length is one.",
+        "feedback": "Either removal leaves one item. Check the surviving value as well."
+      }
+    ]
+  },
+  "l5": {
+    "prompt": "A recursive sum adds the first number to the sum of the remaining numbers. Which result for the empty slice makes the sum of [4] equal to 4?",
+    "choices": [
+      {
+        "label": "4",
+        "feedback": "Returning the previous element would count it again, and the empty slice itself has no element to read."
+      },
+      {
+        "label": "1",
+        "feedback": "Unwinding the last call would give 4 + 1, one too many."
+      },
+      {
+        "label": "0",
+        "feedback": "The final call contributes zero, so the single-element case becomes 4 + 0.",
+        "correct": true
+      }
+    ]
+  },
+  "l6": {
+    "prompt": "A singly linked list has head A, and A points to B. After removing A, what should the list's head contain?",
+    "choices": [
+      {
+        "label": "None, because A was the head.",
+        "feedback": "The list still contains B. None is the right new head only when A had no successor."
+      },
+      {
+        "label": "The former next link of A, which points to B.",
+        "feedback": "Transfer A's next link into the head. For a one-node list the same operation naturally installs None.",
+        "correct": true
+      },
+      {
+        "label": "A, with its next link cleared.",
+        "feedback": "This keeps the removed node in the list and disconnects the node that should remain."
+      }
+    ]
+  },
+  "l7": {
+    "prompt": "A four-slot ring holds A and B in slots 1 and 2. It has room to prepend X. Which change preserves the order X, A, B?",
+    "choices": [
+      {
+        "label": "Overwrite slot 1 with X and keep 1 as the head.",
+        "feedback": "This would discard A. An unused slot is available before the head."
+      },
+      {
+        "label": "Put X in slot 3 and keep 1 as the head.",
+        "feedback": "Reading forward from 1 would yield A, B, X. That appends X."
+      },
+      {
+        "label": "Put X in slot 0 and make 0 the head.",
+        "feedback": "Slot 0 is just before the old head. A and B stay in place and the new logical length is three.",
+        "correct": true
+      }
+    ]
+  },
+  "l8": {
+    "prompt": "A full four-slot deque has the physical layout shown. After growing it, you choose slot 0 as the new head. What belongs in the first four slots?",
+    "code": "slot:    0  1  2  3\nvalue:   B  C  D  A\nhead:             ^",
+    "choices": [
+      {
+        "label": "A, B, C, D",
+        "feedback": "Read from the old head and wrap at the end. Copying in that order preserves the sequence seen by the caller.",
+        "correct": true
+      },
+      {
+        "label": "B, C, D, A",
+        "feedback": "That copies physical order. With the new head at zero, a caller would see B first."
+      },
+      {
+        "label": "A, D, C, B",
+        "feedback": "The head is correct, but moving backward around the ring reverses the remaining items."
+      }
+    ]
+  },
+  "l9": {
+    "prompt": "A Rust trait requires len(&self). Which default method can work for both an array deque and a linked deque using only that requirement?",
+    "choices": [
+      {
+        "label": "front(), by reading slot zero",
+        "feedback": "A linked deque need not have slots. Even an array ring can have its front elsewhere."
+      },
+      {
+        "label": "is_empty(), by checking whether self.len() == 0",
+        "feedback": "Every implementation can report its length. No knowledge of its storage layout is needed.",
+        "correct": true
+      },
+      {
+        "label": "capacity(), by returning len()",
+        "feedback": "The number of stored elements does not tell you the number of allocated slots."
+      }
+    ]
+  },
+  "l10": {
+    "prompt": "Two deques both yield red, blue in iteration order. Their head indices differ. Under sequence equality, which observation should decide the result?",
+    "choices": [
+      {
+        "label": "Both deques allocated the same capacity.",
+        "feedback": "Capacity neither determines the stored values nor their order."
+      },
+      {
+        "label": "The head indices are equal.",
+        "feedback": "Head indices describe where the sequence starts in storage. Equal sequences can start in different slots."
+      },
+      {
+        "label": "Both iterators end together and each pair of values matches.",
+        "feedback": "This compares the logical sequences and works across storage layouts.",
+        "correct": true
+      }
+    ]
+  },
+  "l11": {
+    "prompt": "Jobs normally sort by ID. One report must sort them by ascending duration and break ties by ID. Where should this report's ordering live?",
+    "choices": [
+      {
+        "label": "In a new global ordering by duration alone.",
+        "feedback": "That would change every caller's ordering and leave duration ties unresolved."
+      },
+      {
+        "label": "In the report's sort key, using (duration, id).",
+        "feedback": "Tuple keys compare duration first and then ID. Other callers can keep their usual ordering.",
+        "correct": true
+      },
+      {
+        "label": "In the insertion order of the input.",
+        "feedback": "Insertion order only helps when the input already happens to satisfy the requested ordering."
+      }
+    ]
+  },
+  "l12": {
+    "prompt": "A long test fails when a deque wraps around. You want a shorter regression test. Which sequence should you keep?",
+    "choices": [
+      {
+        "label": "A reduced sequence that still fails the same assertion for the same reason.",
+        "feedback": "Keep the failure observable while removing irrelevant steps. Then record the expected logical sequence.",
+        "correct": true
+      },
+      {
+        "label": "The shortest sequence that executes a push.",
+        "feedback": "A lone push need not reach the state that exposes the bug."
+      },
+      {
+        "label": "Any sequence ending with the same number of elements.",
+        "feedback": "The same length can occur without wraparound or a failure."
+      }
+    ]
+  },
+  "l13": {
+    "prompt": "One loop makes two complete passes over n elements. Another visits each of the n elements five times. How does the work grow?",
+    "choices": [
+      {
+        "label": "Both are Θ(n).",
+        "feedback": "The visit counts are 2n and 5n. The constants change the count but not its growth rate.",
+        "correct": true
+      },
+      {
+        "label": "Only the first is Θ(n). The second is Θ(n²).",
+        "feedback": "An inner loop contributes a second factor of n only if its bound grows with n. Here it stays at five."
+      },
+      {
+        "label": "Both are Θ(1) because the pass counts are fixed.",
+        "feedback": "Each complete pass still visits n elements. Doubling n doubles both counts."
+      }
+    ]
+  },
+  "l14": {
+    "prompt": "A union-find starts with six singleton sets. After union(0,1), union(2,3), union(0,2), which pair must share a component regardless of tie-breaking?",
+    "choices": [
+      {
+        "label": "3 and 4",
+        "feedback": "No union involved 4. It is still a singleton."
+      },
+      {
+        "label": "4 and 5",
+        "feedback": "Both are untouched, but untouched singletons are distinct components."
+      },
+      {
+        "label": "1 and 3",
+        "feedback": "The final union joins the component containing 0 and 1 with the one containing 2 and 3.",
+        "correct": true
+      }
+    ]
+  },
+  "l15": {
+    "prompt": "A vector starts with capacity 1 and doubles each time it is full. How many existing elements move during growth from capacity 1 through capacity 16? Exclude the newly inserted elements.",
+    "choices": [
+      {
+        "label": "15",
+        "feedback": "The four growths move 1 + 2 + 4 + 8 existing elements.",
+        "correct": true
+      },
+      {
+        "label": "16",
+        "feedback": "Sixteen is the final capacity. No growth out of capacity 16 is included."
+      },
+      {
+        "label": "4",
+        "feedback": "There are four growth events, but each moves a different number of elements."
+      }
+    ]
+  },
+  "l16": {
+    "prompt": "A recursive function scans its slice and then recurses on both halves, stopping at length one. A length-8 input incurs 8 visits at the root. How many visits do the two length-4 calls make together during their own scans?",
+    "choices": [
+      {
+        "label": "4",
+        "feedback": "Four counts only one of the two calls at that level."
+      },
+      {
+        "label": "8",
+        "feedback": "The two slices each contain four elements. The scans at that level total 4 + 4, just as the root scanned eight.",
+        "correct": true
+      },
+      {
+        "label": "16",
+        "feedback": "The calls cover disjoint halves. Neither scans all eight elements."
+      }
+    ]
+  },
+  "l17": {
+    "prompt": "A BST map receives keys 7, 2, 9, 2. The last insertion supplies a new value. If inserting an existing key updates it, what is the final size?",
+    "choices": [
+      {
+        "label": "4",
+        "feedback": "That would count an extra entry for the repeated key. This map replaces its associated value."
+      },
+      {
+        "label": "2",
+        "feedback": "Updating key 2 does not remove any of the other keys."
+      },
+      {
+        "label": "3",
+        "feedback": "The keys are 2, 7 and 9. The second insertion at 2 updates the same map entry.",
+        "correct": true
+      }
+    ]
+  },
+  "l18": {
+    "prompt": "In a 2–3 tree, inserting 6 into a root leaf containing 2 and 4 temporarily produces three keys. Which key becomes the new root when the leaf splits?",
+    "choices": [
+      {
+        "label": "2",
+        "feedback": "Promoting the smallest key leaves no smaller key for the left child."
+      },
+      {
+        "label": "4",
+        "feedback": "Promote the median. The left child contains 2 and the right child contains 6.",
+        "correct": true
+      },
+      {
+        "label": "6",
+        "feedback": "Promoting the largest key leaves no larger key for the right child."
+      }
+    ]
+  },
+  "l19": {
+    "prompt": "A BST node 4 has right child 8, and 8 has left child 6. After a left rotation at 4, where does 6 belong?",
+    "choices": [
+      {
+        "label": "As the right child of 4.",
+        "feedback": "The new root is 8, with 4 on its left. Putting 6 to the right of 4 keeps the in-order sequence 4, 6, 8.",
+        "correct": true
+      },
+      {
+        "label": "As the left child of 4.",
+        "feedback": "Six is greater than four, so this would violate the search-tree order."
+      },
+      {
+        "label": "As the right child of 8.",
+        "feedback": "Six is smaller than eight. The middle subtree stays to the left of the new root."
+      }
+    ]
+  },
+  "l20": {
+    "prompt": "A zero-based array stores a binary min-heap. Which of these layouts is a valid heap, even though its keys are not fully sorted?",
+    "choices": [
+      {
+        "label": "[1, 8, 3, 4]",
+        "feedback": "At index 1, parent 8 is larger than child 4."
+      },
+      {
+        "label": "[3, 1, 5, 8]",
+        "feedback": "The root 3 is larger than its child 1."
+      },
+      {
+        "label": "[1, 5, 3, 8]",
+        "feedback": "Parent 1 is no larger than 5 or 3, and parent 5 is no larger than 8. Siblings need not be sorted.",
+        "correct": true
+      }
+    ]
+  },
+  "l21": {
+    "prompt": "DFS uses a Vec as a stack and visits a vertex when it pops it. Vertex 0 has unvisited neighbors 1 and 2. To visit 1 next, in which order should you push them?",
+    "choices": [
+      {
+        "label": "Push 2, then 1.",
+        "feedback": "The last item pushed is the first popped. This matches a recursive traversal that explores neighbor 1 first.",
+        "correct": true
+      },
+      {
+        "label": "Either order gives the same next vertex.",
+        "feedback": "Both orders can reach both vertices, but they give different visit orders."
+      },
+      {
+        "label": "Push 1, then 2.",
+        "feedback": "A stack pops the most recent push, so 2 would be visited next."
+      }
+    ]
+  },
+  "l22": {
+    "prompt": "A directed graph has 10,000 vertices and about two outgoing edges per vertex. The main operation scans one vertex's neighbors. Which representation fits this workload?",
+    "choices": [
+      {
+        "label": "A full matrix scanned one row at a time.",
+        "feedback": "Each neighbor scan checks 10,000 positions even when only two edges exist."
+      },
+      {
+        "label": "One vector of outgoing neighbors per vertex.",
+        "feedback": "A scan visits only the listed neighbors. The whole graph needs space proportional to vertices plus edges.",
+        "correct": true
+      },
+      {
+        "label": "One unsorted list of all edges, scanned for each vertex.",
+        "feedback": "Every scan inspects edges originating at many unrelated vertices."
+      }
+    ]
+  },
+  "l23": {
+    "prompt": "Dijkstra's frontier contains an entry for A at distance 8. Later a route of cost 5 to A is found. After processing the entry at 5, what should happen when the old entry at 8 is popped?",
+    "choices": [
+      {
+        "label": "Replace the distance to A with 8.",
+        "feedback": "This would discard the cheaper route already recorded."
+      },
+      {
+        "label": "Add 8 and 5 and store 13.",
+        "feedback": "The entries are competing routes to the same vertex. They are not consecutive segments."
+      },
+      {
+        "label": "Skip it because 8 exceeds A's recorded distance of 5.",
+        "feedback": "The old heap entry represents a superseded route. Relax edges from the best live distance.",
+        "correct": true
+      }
+    ]
+  },
+  "l24": {
+    "prompt": "An undirected triangle has edge weights AB = 1, BC = 2 and AC = 3. Which edges does Kruskal keep?",
+    "choices": [
+      {
+        "label": "AB and BC",
+        "feedback": "They are the two cheapest edges and connect all three vertices without a cycle.",
+        "correct": true
+      },
+      {
+        "label": "All three edges",
+        "feedback": "The third edge closes a cycle after all vertices are connected."
+      },
+      {
+        "label": "AB and AC",
+        "feedback": "After AB, the weight-2 edge BC already joins the remaining vertex at lower cost."
+      }
+    ]
+  },
+  "l25": {
+    "prompt": "A build requires A before B and B before C. A new rule requires C before A. What should a topological scheduler report?",
+    "choices": [
+      {
+        "label": "The only valid order is A, B, C.",
+        "feedback": "That order places C after A and violates the new rule."
+      },
+      {
+        "label": "No ordering satisfies all the rules.",
+        "feedback": "Every element of the cycle would need to come before itself if you follow the requirements around.",
+        "correct": true
+      },
+      {
+        "label": "Starting the schedule at C fixes the constraints.",
+        "feedback": "Starting at C still violates the requirement that B precede C."
+      }
+    ]
+  },
+  "l26": {
+    "prompt": "Two ASCII keys, Cat and cat, compare equal in a custom Rust key type. How must its Hash implementation treat them when using the same hasher settings?",
+    "choices": [
+      {
+        "label": "They must occupy different buckets to retain both spellings.",
+        "feedback": "For this key type, the spellings represent the same key. Splitting them can break lookup."
+      },
+      {
+        "label": "Their hashes may differ as long as equality checks ignore case.",
+        "feedback": "An equality check cannot help if lookup searches a different bucket and never sees the stored key."
+      },
+      {
+        "label": "They must hash equally, for example by hashing the same lowercase bytes.",
+        "feedback": "Hash-based lookup relies on equal keys producing equal hashes. Distinct keys are still allowed to collide.",
+        "correct": true
+      }
+    ]
+  },
+  "l27": {
+    "prompt": "Keys with hashes 1 and 5 both occupy bucket 1 when the bucket count is 4. Using hash modulo bucket count, where should they go after growing to 8 buckets?",
+    "choices": [
+      {
+        "label": "Both stay in bucket 1.",
+        "feedback": "Five modulo eight is five. A new lookup for the second key would miss it in bucket 1."
+      },
+      {
+        "label": "They go to buckets 1 and 5, respectively.",
+        "feedback": "Recompute each bucket with the new count. Previously colliding keys can separate after growth.",
+        "correct": true
+      },
+      {
+        "label": "Both move to bucket 5.",
+        "feedback": "One modulo eight remains one."
+      }
+    ]
+  },
+  "l28": {
+    "prompt": "A trie contains artist but nobody has inserted art. A search can follow a, r, t successfully. What must the trie check before reporting that art is a stored word?",
+    "choices": [
+      {
+        "label": "Whether the node reached by t is marked as a complete word.",
+        "feedback": "Reaching it proves the prefix exists. The terminal marker distinguishes a word from a prefix alone.",
+        "correct": true
+      },
+      {
+        "label": "Whether the t node has children.",
+        "feedback": "Children show that longer spellings exist. They do not establish that art itself was inserted."
+      },
+      {
+        "label": "Whether the path had exactly three edges.",
+        "feedback": "The length establishes how many symbols matched, but not whether a stored word ends there."
+      }
+    ]
+  },
+  "l29": {
+    "prompt": "In the word-history project, a new data export swaps the year and count columns. The in-memory record and query contract stay the same. Which module should change?",
+    "choices": [
+      {
+        "label": "The chart renderer.",
+        "feedback": "A chart consuming named record fields should not need to know the CSV column order."
+      },
+      {
+        "label": "Every graph traversal.",
+        "feedback": "The graph algorithms operate on their in-memory representation. No graph operation depends on the CSV positions here."
+      },
+      {
+        "label": "The parser that constructs records from CSV rows.",
+        "feedback": "It translates file positions into named fields. Graph queries and charts can continue using their existing inputs.",
+        "correct": true
+      }
+    ]
+  },
+  "l30": {
+    "prompt": "A sparse index stores counts by year. Queries repeatedly request all stored years in an interval, in increasing order. Which Rust collection directly supports that operation?",
+    "choices": [
+      {
+        "label": "BinaryHeap keyed by count",
+        "feedback": "Heap priority orders by count here. It cannot directly seek to a lower year and iterate through the interval."
+      },
+      {
+        "label": "BTreeMap keyed by year",
+        "feedback": "Its ordered keys support range iteration beginning at the lower bound and ending at the upper bound.",
+        "correct": true
+      },
+      {
+        "label": "HashMap keyed by year",
+        "feedback": "Exact lookup is convenient, but its iteration order does not give sorted year ranges."
+      }
+    ]
+  },
+  "l31": {
+    "prompt": "A running game is paused halfway through a sequence of random events. Which save is sufficient to reproduce future actions when the player resumes?",
+    "choices": [
+      {
+        "label": "A versioned snapshot of the world, pending actions and all state governing future events, including the generator state.",
+        "feedback": "These are the inputs to future transitions. Restoring them allows the same subsequent commands to produce the same next states.",
+        "correct": true
+      },
+      {
+        "label": "The original seed and the current frame's pixels.",
+        "feedback": "A frame need not encode inventory, pending actions or how far the generator has advanced."
+      },
+      {
+        "label": "The avatar position and number of rendered frames.",
+        "feedback": "Two worlds can share both values yet have different terrain, items and random state."
+      }
+    ]
+  },
+  "l32": {
+    "prompt": "Two already sorted runs contain 2A on the left and 2B on the right. A appeared earlier than B in the original data. When merging by the numeric key, which choice preserves stability?",
+    "choices": [
+      {
+        "label": "Take 2B first.",
+        "feedback": "The keys remain sorted but the two records exchange order."
+      },
+      {
+        "label": "Take 2A first.",
+        "feedback": "The keys tie, so preserving input order means retaining the left run's earlier record first.",
+        "correct": true
+      },
+      {
+        "label": "Either choice preserves stability.",
+        "feedback": "Either choice preserves key order. Only one preserves the order of equal-key records."
+      }
+    ]
+  },
+  "l33": {
+    "prompt": "Insertion sort has the sorted prefix [1, 3, 5]. Before placing 2, how many existing elements must shift one slot to the right?",
+    "choices": [
+      {
+        "label": "One",
+        "feedback": "Shifting only 5 still leaves 3 before 2."
+      },
+      {
+        "label": "Three",
+        "feedback": "The element 1 already belongs before 2 and can stay in place."
+      },
+      {
+        "label": "Two",
+        "feedback": "Shift 5 and 3. The gap between 1 and 3 is the insertion position for 2.",
+        "correct": true
+      }
+    ]
+  },
+  "l34": {
+    "prompt": "After a three-way partition of [3, 1, 3, 2, 3] around 3, which part still needs sorting?",
+    "choices": [
+      {
+        "label": "All five elements together.",
+        "feedback": "That would repeat work on keys whose region is already determined."
+      },
+      {
+        "label": "Only the region containing the three copies of 3.",
+        "feedback": "Equal keys are interchangeable for key order. The two smaller keys may still be out of order."
+      },
+      {
+        "label": "Only the region containing 1 and 2.",
+        "feedback": "All three pivot-equal keys are already in their final range. The greater-than region is empty.",
+        "correct": true
+      }
+    ]
+  },
+  "l35": {
+    "prompt": "A radix sort processes fixed-width integer keys by inspecting digits. Why can it beat the general comparison-sorting lower bound?",
+    "choices": [
+      {
+        "label": "It obtains information by indexing on digits, beyond pairwise comparisons.",
+        "feedback": "The comparison lower bound applies to algorithms whose ordering information comes only from comparing keys.",
+        "correct": true
+      },
+      {
+        "label": "The lower bound applies only to recursive algorithms.",
+        "feedback": "Both iterative and recursive comparison sorts are covered by the decision-tree argument."
+      },
+      {
+        "label": "Integer keys never have enough possible orderings for the bound.",
+        "feedback": "Distinct integer keys can occur in every permutation. The change is the operations the algorithm can use."
+      }
+    ]
+  },
+  "l36": {
+    "prompt": "LSD radix sort orders the numbers 21 and 22 by their ones digits, then by their tens digits. What must the tens-digit pass do with this pair?",
+    "choices": [
+      {
+        "label": "Put 22 first because its ones digit is larger.",
+        "feedback": "That would undo the increasing order already established for the ones digits."
+      },
+      {
+        "label": "Keep 21 before 22 because their tens digits tie.",
+        "feedback": "A stable pass preserves the previous ordering inside each equal-digit bucket.",
+        "correct": true
+      },
+      {
+        "label": "It may output either order because the tens digits match.",
+        "feedback": "An arbitrary tie order can destroy the lower-digit ordering."
+      }
+    ]
+  },
+  "l37": {
+    "prompt": "A corpus contains 100 occurrences of a word out of 10,000 tokens in year A, and 120 out of 20,000 in year B. Which statement follows from those observations?",
+    "choices": [
+      {
+        "label": "Its raw count rose while its share of this corpus fell.",
+        "feedback": "The shares are 1% and 0.6%. Identifying the corpus and denominator makes the result interpretable.",
+        "correct": true
+      },
+      {
+        "label": "The word became more popular in the entire population.",
+        "feedback": "The corpus alone cannot establish how everybody used the word, and the two years have different token totals."
+      },
+      {
+        "label": "The word appeared less often in absolute terms in year B.",
+        "feedback": "Year B contains 120 occurrences, up from 100. It is the proportion that fell."
+      }
+    ]
+  },
+  "l38": {
+    "prompt": "An AI suggestion replaces your ring-buffer implementation with VecDeque. Its sample outputs match. P2 asks you to implement and explain wraparound yourself. How should you use the suggestion?",
+    "choices": [
+      {
+        "label": "Judge the change only by whether the new code compiles.",
+        "feedback": "Compilation checks types, but it does not check the exercise's design requirement or its behavior on wraparound."
+      },
+      {
+        "label": "Submit the wrapper because both outputs match.",
+        "feedback": "Matching output does not demonstrate the requested representation, indexing or resizing work."
+      },
+      {
+        "label": "Use VecDeque as a reference when testing your own ring implementation.",
+        "feedback": "It can help check behavior across operation sequences while you still build and explain the required representation.",
+        "correct": true
+      }
+    ]
+  },
+  "l39": {
+    "prompt": "A prefix code uses A = 0, B = 10 and C = 11. The decoder knows this codebook. What should it conclude if the complete payload is 101?",
+    "choices": [
+      {
+        "label": "It contains B followed by A.",
+        "feedback": "B consumes 10. The last bit is 1, while A requires a 0."
+      },
+      {
+        "label": "It contains B followed by an incomplete codeword.",
+        "feedback": "After consuming 10, the final 1 could begin either 10 or 11. The payload ends before that choice is resolved.",
+        "correct": true
+      },
+      {
+        "label": "It contains C followed by A.",
+        "feedback": "The first two bits are 10, which identifies B, not C."
+      }
+    ]
+  },
+  "l40": {
+    "prompt": "WordNet needs every reachable sense in a directed graph. The tile world needs a route with the fewest unit-cost moves. What traversal decision follows from these two requirements?",
+    "choices": [
+      {
+        "label": "DFS or BFS works for the reachable set. BFS with predecessors can recover a shortest grid route.",
+        "feedback": "The set does not depend on visit order. For unit moves, BFS discovers cells by increasing distance, and predecessors recover the route.",
+        "correct": true
+      },
+      {
+        "label": "DFS from the start guarantees both results.",
+        "feedback": "DFS can find every reachable sense, but the first route it finds on a grid can be longer than another route."
+      },
+      {
+        "label": "Union-find parent links give paths for both projects.",
+        "feedback": "Component links do not encode directed reachability or an actual shortest sequence of grid moves."
+      }
+    ]
+  }
+}

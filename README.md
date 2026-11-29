@@ -46,7 +46,7 @@ Open **Week 01 → HW01 → Open grader → Run checks**. The untouched starter 
 **22 weeks · 176 study hours · 6 projects.** Start with particle simulation, build array and linked deques, model percolation, query word histories in NGordnet, then design a replayable world in Build Your Own World.
 
 - **Read the Rust textbook.** Open **Rust textbook** in the dashboard or follow the chapter link in your week plan. The 22 local chapters include worked examples you can run in your IDE, practice questions and links to the corresponding Berkeley reading. Reading fits inside the weekly eight hours. [Read the first chapter](textbook/01.md)
-- **Read and watch.** The dashboard pairs Berkeley’s lectures, slides and worksheets with 40 Rust lecture companions and 14 discussions. Online resources open at their source.
+- **Watch and check.** Each of Berkeley’s 40 lectures has a one-question **Quick check**. Pick an option and click **Check answer** for feedback on your choice. You can retry or revisit the Rust textbook. Slides, videos and 14 discussions are also linked from the weekly plan.
 - **Build and test.** Work through 10 homework packets and 7 algorithm labs. HW05, HW07 and HW10 provide local practice for topics whose official homework requires Gradescope access. Three projects include local viewers for inspecting your simulations and queries.
 - **Check your understanding.** Use 22 weekly quizzes and 3 timed exams to revisit the material. Save a draft or grade the numeric checkpoints in the browser. Proofs and design decisions have separate review prompts. **My progress → Local grades** brings you back to your latest results. [Grading guide and optional CLI](grader/README.md)
 

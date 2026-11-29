@@ -688,6 +688,27 @@ details summary {
 .book-entry, .book-reading > .reader { margin-top: 16px; }
 .book-reading { max-width: 56rem; margin: 0 auto; }
 .book-reading .reader p { max-width: 72ch; }
+.lecture-check fieldset {
+  min-width: 0;
+  margin: 0 0 14px;
+  padding: 0;
+  border: 0;
+}
+.lecture-check legend { padding: 0; margin-bottom: 10px; font-weight: 600; }
+.lecture-check pre { margin: 0 0 12px; }
+.check-choice {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin: 6px 0;
+  padding: 9px 12px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  cursor: pointer;
+}
+.check-choice:has(input:checked) { background: var(--active); border-color: var(--link); }
+.check-feedback:not(:empty) { margin-top: 12px; padding-left: 12px; border-left: 3px solid var(--gold); }
+.lecture-check[data-result="correct"] .check-feedback { border-color: var(--green); }
 .resource-group {
   margin: 20px 0 8px;
   font-size: 18px;

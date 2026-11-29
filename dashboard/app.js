@@ -1,4 +1,5 @@
 import { mountGrader } from "./grading.js";
+import { lectureCheck, mountLectureCheck } from "./lecture-check.js";
 import { catalog } from "./catalog.js";
 import { chapterForLecture, chapterLink, contents, readChapter } from "./textbook.js";
 import { escapeHTML as esc, markdown, materialRoute } from "./reader.js";
@@ -9,6 +10,7 @@ const dialog = document.querySelector("#search-dialog"),
   search = document.querySelector("#search-input");
 const KEY = "cs61b.rust.progress.v1";
 let weeks,
+  lectureQuestions,
   resources,
   inventory,
   workspace,
@@ -107,6 +109,7 @@ function refLink(id) {
   if (r.group === "Lectures") {
     const video = r.links.find(([k]) => k === "Video");
     if (video) return ext(r.short + " video", video[1]);
+    return '<a href="#check/' + r.id + '">' + esc(r.short) + ' quick check</a>';
   }
   return r.path
     ? localLink(
@@ -397,10 +400,12 @@ function resourceRecord(r) {
     esc(r.group) +
     (r.weeks.length ? " · Week " + r.weeks.join(", ") : "") +
     '</p></div><div class="links">' +
-    (r.group === "Lectures" ? chapterLink(chapterForLecture(r, weeks), "Rust textbook") : "") +
-    (r.path
-      ? '<a href="' + materialRoute(r.path) + '">Rust material</a>'
-      : "") +
+    (r.group === "Lectures"
+      ? chapterLink(chapterForLecture(r, weeks), "Rust textbook") +
+        '<a href="#check/' + r.id + '">Quick check · 1 question</a>'
+      : r.path
+        ? '<a href="' + materialRoute(r.path) + '">Rust material</a>'
+        : "") +
     r.links.map(([label, url]) => ext(label.startsWith("Ch. ") ? "Berkeley " + label : label, url)).join("") +
     "</div></div>"
   );
@@ -468,7 +473,7 @@ function library(isAssignments) {
       isAssignments ? "Assignments" : "Resource library",
       isAssignments
         ? "Open an English brief, then implement and test it in your local IDE. Project letters identify milestones in a shared crate."
-        : "Open original Berkeley resources directly, or use the Rust companions and discussion sheets saved in your repository.",
+        : "Watch a Berkeley lecture, try its one-question quick check, or open a Rust discussion sheet.",
     ) +
     filterBar(groups) +
     items.map(resourceRecord).join("")
@@ -483,7 +488,7 @@ function weekPage(w) {
     dur(minutes(w)) +
     " / 8h</span></div>" +
     taskList(w) +
-    '</section><section class="panel"><div class="overline">Lecture companion</div><h2>The Rust connection</h2><p>' +
+    '</section><section class="panel"><div class="overline">Weekly reading</div><h2>The Rust connection</h2><p>' +
     esc(w.bridge) +
     '</p><p class="book-entry">' + chapterLink(w.week, "Read textbook chapter " + w.week) +
     '</p></section></div><section class="reader"><h2>Check your understanding</h2><p>' +
@@ -494,7 +499,7 @@ function weekPage(w) {
         materialRoute("coursework/quizzes/keys/w" + numbered(w.week) + ".md") +
         '">Read your local reasoning notes</a>'
       : "") +
-    '</section><div class="section-head"><h2>Resources for this week</h2></div><h3 class="resource-group">Berkeley lectures &amp; Rust companions</h3>' +
+    '</section><div class="section-head"><h2>Resources for this week</h2></div><h3 class="resource-group">Berkeley lectures &amp; quick checks</h3>' +
     records(w.lectures.map((n) => "l" + n)) +
     (w.discussions.length
       ? '<h3 class="resource-group">Discussions</h3>' +
@@ -618,7 +623,7 @@ function workspacePage() {
     esc(workspace) +
     '</pre><button class="secondary" data-copy="' +
     esc(workspace) +
-    '">Copy workspace path</button><h2>Study locally</h2><ol><li>Open the current week and read its Rust companion.</li><li>Follow an assignment link to its brief and examples.</li><li>Edit the assigned Rust module in your IDE. From the root, run <code>cargo check --workspace</code> or the package command in the brief.</li><li>Mark the study block complete once you can explain your result.</li></ol><h2>Your files</h2><p>Write code and answers under <code>coursework/</code>. Git ignores this entire local workspace. The original templates live under <code>starter/</code>. Browser progress and exported backups stay on your device.</p></section>'
+    '">Copy workspace path</button><h2>Study locally</h2><ol><li>Open the week plan, read the Rust textbook chapter and try a quick check after each lecture.</li><li>Follow an assignment link to its brief and examples.</li><li>Edit the assigned Rust module in your IDE. From the root, run <code>cargo check --workspace</code> or the package command in the brief.</li><li>Mark the study block complete once you can explain your result.</li></ol><h2>Your files</h2><p>Write code and answers under <code>coursework/</code>. Git ignores this entire local workspace. The original templates live under <code>starter/</code>. Browser progress and exported backups stay on your device.</p></section>'
   );
 }
 async function reader(path, token) {
@@ -659,6 +664,9 @@ async function reader(path, token) {
     '">Browse materials</a><button class="secondary" data-copy="' +
     esc(full) +
     '">Copy file path</button>' +
+    (item?.group === "Lectures"
+      ? '<a class="secondary" href="#check/' + item.id + '">Quick check · 1 question</a>'
+      : "") +
     (judgeId(item)
       ? '<button class="primary" data-action="jump-grading">Open grader</button>'
       : "") +
@@ -690,7 +698,7 @@ async function render(scroll = false) {
     lastView = page;
   }
   const group =
-    page === "week"
+    page === "check" ? "resources" : page === "week"
       ? "schedule"
       : page === "read"
         ? hash.includes("/lectures/") || hash.includes("/discussions/")
@@ -699,7 +707,8 @@ async function render(scroll = false) {
         : page;
   const w = page === "week" ? weeks.find((w) => w.week === Number(arg)) : null;
   const chapter = page === "textbook" && weeks.find((week) => String(week.week) === arg);
-  const name = chapter ? "Rust textbook / " + chapter.title : w
+  const lecture = page === "check" && resources[arg]?.group === "Lectures" ? resources[arg] : null;
+  const name = lecture ? lecture.short + " / Quick check" : chapter ? "Rust textbook / " + chapter.title : w
     ? "Week " + numbered(w.week)
     : page === "read"
       ? "Course material"
@@ -713,6 +722,10 @@ async function render(scroll = false) {
       page === "progress" ? await json("/api/grades").catch(() => ({})) : {};
     if (page === "read")
       html = await reader(decodeURIComponent(hash.slice(5)), token);
+    else if (lecture) {
+      lectureQuestions ??= await json("/dashboard/lecture-questions.json");
+      html = lectureCheck(lecture, lectureQuestions[arg], chapterForLecture(lecture, weeks));
+    }
     else if (page === "week" && w) html = weekPage(w);
     else if (page === "textbook" && !arg) html = contents(weeks);
     else if (chapter) html = await readChapter(chapter, weeks, resources);
@@ -725,6 +738,7 @@ async function render(scroll = false) {
     else throw Error("This course page does not exist.");
     if (token === renderId) {
       main.innerHTML = html;
+      if (lecture) mountLectureCheck(main.querySelector(".lecture-check"), lectureQuestions[arg]);
       const gradeDesk = main.querySelector("[data-grade-unit]");
       if (gradeDesk) mountGrader(gradeDesk);
 
@@ -758,8 +772,8 @@ function results() {
     })),
     ...Object.values(resources).map((r) => ({
       title: r.short + " · " + r.title,
-      group: r.group,
-      url: r.path ? materialRoute(r.path) : r.links[0][1],
+      group: r.group === "Lectures" ? "Lectures · Quick check" : r.group,
+      url: r.group === "Lectures" ? "#check/" + r.id : r.path ? materialRoute(r.path) : r.links[0][1],
     })),
     ...weeks.map((w) => ({
       title: "Chapter " + numbered(w.week) + " · " + w.title,
