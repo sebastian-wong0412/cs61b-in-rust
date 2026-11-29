@@ -71,6 +71,16 @@ export function markdown(source, path) {
       continue;
     }
     const heading = line.match(/^(#{1,6})\s+(.+)/);
+    if (line === "<details>") {
+      const summary = lines[i]?.match(/^<summary>(.+)<\/summary>$/);
+      const end = lines.indexOf("</details>", i + 1);
+      if (summary && end >= 0) {
+        const answer = markdown(lines.slice(i + 1, end).join("\n"), path);
+        out.push("<details><summary>" + format(summary[1]) + "</summary>" + answer + "</details>");
+        i = end + 1;
+        continue;
+      }
+    }
     if (heading) {
       const h = "h" + Math.min(4, heading[1].length);
       out.push("<" + h + ">" + format(heading[2]) + "</" + h + ">");

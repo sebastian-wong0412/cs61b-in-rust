@@ -1,5 +1,6 @@
 import { mountGrader } from "./grading.js";
 import { catalog } from "./catalog.js";
+import { chapterForLecture, chapterLink, contents, readChapter } from "./textbook.js";
 import { escapeHTML as esc, markdown, materialRoute } from "./reader.js";
 
 const main = document.querySelector("#main"),
@@ -22,6 +23,7 @@ const icons = {
   schedule: "M3 6h18v15H3z M7 3v5m10-5v5M3 11h18",
   assignments: "M5 4h14v17H5z M8 9h8m-8 4h8m-8 4h5",
   resources: "M3 5q5-2 9 1 4-3 9-1v14q-5-2-9 1-5-3-9-1z M12 6v14",
+  textbook: "M5 3h14v18H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2m-2 16a2 2 0 0 1 2-2h13M8 7h8m-8 4h6",
   progress: "M4 20h17M6 16v-3m5 3V9m5 7V5",
   local: "M3 5h7l2 3h9v12H3z",
   ext: "M6 17 18 5m-9 0h9v9",
@@ -34,6 +36,7 @@ const icon = (id) =>
 const navNames = {
   home: "Course home",
   schedule: "Schedule",
+  textbook: "Rust textbook",
   assignments: "Assignments",
   resources: "Resource library",
   progress: "My progress",
@@ -394,10 +397,11 @@ function resourceRecord(r) {
     esc(r.group) +
     (r.weeks.length ? " · Week " + r.weeks.join(", ") : "") +
     '</p></div><div class="links">' +
+    (r.group === "Lectures" ? chapterLink(chapterForLecture(r, weeks), "Rust textbook") : "") +
     (r.path
       ? '<a href="' + materialRoute(r.path) + '">Rust material</a>'
       : "") +
-    r.links.map(([label, url]) => ext(label, url)).join("") +
+    r.links.map(([label, url]) => ext(label.startsWith("Ch. ") ? "Berkeley " + label : label, url)).join("") +
     "</div></div>"
   );
 }
@@ -481,6 +485,7 @@ function weekPage(w) {
     taskList(w) +
     '</section><section class="panel"><div class="overline">Lecture companion</div><h2>The Rust connection</h2><p>' +
     esc(w.bridge) +
+    '</p><p class="book-entry">' + chapterLink(w.week, "Read textbook chapter " + w.week) +
     '</p></section></div><section class="reader"><h2>Check your understanding</h2><p>' +
     esc(w.question) +
     "</p>" +
@@ -693,7 +698,8 @@ async function render(scroll = false) {
           : "assignments"
         : page;
   const w = page === "week" ? weeks.find((w) => w.week === Number(arg)) : null;
-  const name = w
+  const chapter = page === "textbook" && weeks.find((week) => String(week.week) === arg);
+  const name = chapter ? "Rust textbook / " + chapter.title : w
     ? "Week " + numbered(w.week)
     : page === "read"
       ? "Course material"
@@ -708,6 +714,8 @@ async function render(scroll = false) {
     if (page === "read")
       html = await reader(decodeURIComponent(hash.slice(5)), token);
     else if (page === "week" && w) html = weekPage(w);
+    else if (page === "textbook" && !arg) html = contents(weeks);
+    else if (chapter) html = await readChapter(chapter, weeks, resources);
     else if (page === "schedule") html = schedule();
     else if (page === "resources" || page === "assignments")
       html = library(page === "assignments");
@@ -752,6 +760,11 @@ function results() {
       title: r.short + " · " + r.title,
       group: r.group,
       url: r.path ? materialRoute(r.path) : r.links[0][1],
+    })),
+    ...weeks.map((w) => ({
+      title: "Chapter " + numbered(w.week) + " · " + w.title,
+      group: "Rust textbook · " + w.phase,
+      url: "#textbook/" + w.week,
     })),
   ];
   const matches = entries

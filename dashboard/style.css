@@ -679,6 +679,15 @@ details summary {
 .week-resources {
   margin-top: 22px;
 }
+.book-part { margin: 26px 0; }
+.book-part ol { padding-left: 2.5rem; }
+.book-part li { padding: 8px 0; }
+.book-part li::marker { color: var(--muted); font-variant-numeric: tabular-nums; }
+.book-part li a, .book-entry a { font-weight: 650; }
+.book-part li p { color: var(--muted); font-size: 14px; }
+.book-entry, .book-reading > .reader { margin-top: 16px; }
+.book-reading { max-width: 56rem; margin: 0 auto; }
+.book-reading .reader p { max-width: 72ch; }
 .resource-group {
   margin: 20px 0 8px;
   font-size: 18px;

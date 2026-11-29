@@ -182,6 +182,8 @@ class Handler(BaseHTTPRequestHandler):
             path = DASHBOARD / "index.html"
         elif re.fullmatch(r"/dashboard/[a-zA-Z0-9_-]+\.(?:js|css|json|svg)", route):
             path = DASHBOARD / route.rsplit("/", 1)[1]
+        elif re.fullmatch(r"/textbook/[0-9]{2}\.md", route):
+            path = ROOT / route.lstrip("/")
         elif route.startswith("/coursework/"):
             path = course_file(route.lstrip("/"))
         else:
