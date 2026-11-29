@@ -1,6 +1,6 @@
 import { mountGrader } from "./grading.js";
 import { allChecksPassed, completionMark, judgeId, paintCompletion } from "./completion.js";
-import { lectureCheck, mountLectureCheck } from "./lecture-check.js";
+import { checkLabel, checkStoragePrefix, lectureCheck, mountLectureCheck, passedCheck, storeCheck } from "./lecture-check.js";
 import { catalog } from "./catalog.js";
 import { chapterForLecture, chapterLink, contents, readChapter } from "./textbook.js";
 import { escapeHTML as esc, markdown, materialRoute } from "./reader.js";
@@ -408,7 +408,7 @@ function resourceRecord(r) {
     '</p></div><div class="links">' +
     (r.group === "Lectures"
       ? chapterLink(chapterForLecture(r, weeks), "Rust textbook") +
-        '<a href="#check/' + r.id + '">Quick check · 1 question</a>'
+        '<a href="#check/' + r.id + '">' + checkLabel(r.id) + '</a>'
       : r.path
         ? '<a href="' + materialRoute(r.path) + '">Rust material</a>'
         : "") +
@@ -654,7 +654,7 @@ async function reader(path, token) {
     esc(full) +
     '">Copy file path</button>' +
     (item?.group === "Lectures"
-      ? '<a class="secondary" href="#check/' + item.id + '">Quick check · 1 question</a>'
+      ? '<a class="secondary" href="#check/' + item.id + '">' + checkLabel(item.id) + '</a>'
       : "") +
     (judgeId(item)
       ? '<button class="primary" data-action="jump-grading">Open grader</button>'
@@ -747,7 +747,7 @@ async function render(scroll = false) {
     if (token === renderId) {
       main.innerHTML = html;
       paintCompletion(main, gradeReports);
-      if (lecture) mountLectureCheck(main.querySelector(".lecture-check"), lectureQuestions[arg]);
+      if (lecture) mountLectureCheck(main.querySelector(".lecture-check"), arg, lectureQuestions[arg]);
       const gradeDesk = main.querySelector("[data-grade-unit]");
       if (gradeDesk) mountGrader(gradeDesk, receiveReport);
 
@@ -820,9 +820,12 @@ function openSearch() {
   search.focus();
 }
 function exportData() {
+  const passedQuickChecks = Object.values(resources)
+    .filter((item) => item.group === "Lectures" && passedCheck(item.id))
+    .map((item) => item.id);
   const url = URL.createObjectURL(
     new Blob(
-      [JSON.stringify({ version: 1, completed: [...done].sort() }, null, 2)],
+      [JSON.stringify({ version: 1, completed: [...done].sort(), passedQuickChecks }, null, 2)],
       { type: "application/json" },
     ),
   );
@@ -933,7 +936,12 @@ document.addEventListener("change", async (e) => {
   }
   if (e.target.id === "restore" && e.target.files.length) {
     try {
-      const restored = safeProgress(JSON.parse(await e.target.files[0].text()));
+      const backup = JSON.parse(await e.target.files[0].text());
+      const restored = safeProgress(backup);
+      const checks = backup.passedQuickChecks;
+      if (checks !== undefined && (!Array.isArray(checks) ||
+          checks.some((id) => typeof id !== "string" || resources[id]?.group !== "Lectures")))
+        throw Error("The file contains an unknown lecture quick check.");
       if (
         confirm(
           "Replace this browser’s course progress with the selected backup?",
@@ -941,8 +949,16 @@ document.addEventListener("change", async (e) => {
       ) {
         done = restored;
         save();
+        if (checks) {
+          const passed = new Set(checks);
+          for (const lecture of Object.values(resources).filter((r) => r.group === "Lectures")) {
+            const shouldPass = passed.has(lecture.id);
+            if (shouldPass === passedCheck(lecture.id)) continue;
+            if (!storeCheck(lecture.id, shouldPass)) saveFailed = true;
+          }
+        }
         await render();
-        notify("Progress restored.");
+        notify(saveFailed ? "Progress restored for this tab. Browser storage is unavailable." : "Progress restored.");
       }
     } catch (err) {
       notify(err.message || "Could not restore this backup.");
@@ -972,6 +988,16 @@ window.addEventListener("focus", async () => {
   }
 });
 window.addEventListener("storage", (e) => {
+  if (weeks && main.isConnected && (e.key === null || e.key?.startsWith(checkStoragePrefix))) {
+    const id = e.key?.slice(checkStoragePrefix.length);
+    if (route().startsWith("check/") && (!id || route() === "check/" + id)) render();
+    else {
+      for (const link of main.querySelectorAll('.record a[href^="#check/"], .reader-tools a[href^="#check/"]')) {
+        const lectureId = link.hash.slice("#check/".length);
+        if (!id || id === lectureId) link.textContent = checkLabel(lectureId);
+      }
+    }
+  }
   if (e.key === KEY && weeks && main.isConnected) {
     try {
       done = e.newValue ? safeProgress(JSON.parse(e.newValue)) : new Set();

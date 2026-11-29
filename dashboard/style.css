@@ -709,6 +709,7 @@ details summary {
 .check-choice:has(input:checked) { background: var(--active); border-color: var(--link); }
 .check-feedback:not(:empty) { margin-top: 12px; padding-left: 12px; border-left: 3px solid var(--gold); }
 .lecture-check[data-result="correct"] .check-feedback { border-color: var(--green); }
+.lecture-check[data-result="correct"] .check-feedback strong { color: var(--green); }
 .resource-group {
   margin: 20px 0 8px;
   font-size: 18px;
