@@ -20,6 +20,19 @@ async function request(unit, action, body) {
   return data;
 }
 
+// Preserve Rust's left/right order. A test may put the expected value on either side.
+function feedbackView(output) {
+  if (!output) return "";
+  const full = "<pre>" + esc(output) + "</pre>";
+  const pair = output.match(
+    /assertion `left == right` failed[^\n]*\n\s*left: ([^\r\n]+)\r?\n\s*right: ([^\r\n]+)/,
+  );
+  if (!pair) return full;
+  return '<div class="comparison"><span>Left <code>' + esc(pair[1]) +
+    '</code></span><span>Right <code>' + esc(pair[2]) +
+    '</code></span></div><details><summary>Full Rust output</summary>' + full + "</details>";
+}
+
 function reportView(report) {
   if (!report) return "";
   const cases = report.cases || [];
@@ -29,7 +42,7 @@ function reportView(report) {
     .map((c) => {
       const name = esc(c.name.replaceAll("_", " "));
       const status = esc(c.status);
-      const feedback = c.feedback ? "<pre>" + esc(c.feedback) + "</pre>" : "";
+      const feedback = feedbackView(c.feedback);
       return (
         '<li><span class="grade-status" data-status="' +
         status +

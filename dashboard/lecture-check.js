@@ -1,4 +1,4 @@
-import { escapeHTML as esc } from "./reader.js";
+import { escapeHTML as esc, rustExample } from "./reader.js";
 import { chapterLink } from "./textbook.js";
 
 export const checkStoragePrefix = "cs61b.rust.quick-check.v1.";
@@ -44,7 +44,7 @@ export function lectureCheck(lecture, question, chapter) {
     '<p class="muted">Berkeley lecture · ' + esc(lecture.title) + '</p>' +
     '<form class="lecture-check"><fieldset' + (question.code ? ' aria-describedby="check-example"' : '') +
     '><legend>' + esc(question.prompt) + '</legend>' +
-    (question.code ? '<pre id="check-example"><code>' + esc(question.code) + '</code></pre>' : '') +
+    (question.code ? rustExample(question.code, "check-example") : '') +
     '<div class="check-options">' + choices.join("") + '</div></fieldset><button class="primary" type="submit">Check answer</button>' +
     '<p class="check-feedback" role="status" aria-live="polite"></p></form>' +
     '<p>' + chapterLink(chapter, 'Review in the Rust textbook') + '</p></article></div>';

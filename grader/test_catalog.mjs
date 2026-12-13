@@ -4,7 +4,7 @@ import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { catalog } from "../dashboard/catalog.js";
 import { chapterForLecture } from "../dashboard/textbook.js";
 import { judgeId, isWrittenAssessment, allChecksPassed, milestoneLabel } from "../dashboard/completion.js";
-import { markdown } from "../dashboard/reader.js";
+import { escapeHTML, markdown, rustExample } from "../dashboard/reader.js";
 
 const read = path => JSON.parse(readFileSync(path, "utf8"));
 const weeks = read("dashboard/weeks.json");
@@ -53,6 +53,19 @@ for (const r of Object.values(resources)) {
 for (const name of Object.keys(suites)) assert(units.has(name), name);
 assert.equal(units.size, 67);
 assert.match(markdown("1. First\n\n2. Second", "x.md"), /<ol start="2">/);
+
+// The copy button must preserve indentation, literals, and angle brackets.
+function checkSnippet(code) {
+  const html = rustExample(code);
+  const highlighted = html.match(/<code>([\s\S]*?)<\/code>/)[1];
+  assert.equal(highlighted.replace(/<\/?span[^>]*>/g, ""), escapeHTML(code));
+}
+checkSnippet('    println!("<img> & \\"quoted\\""); // <tag>');
+for (const { code } of Object.values(checks)) if (code) checkSnippet(code);
+for (const { week } of weeks) {
+  const chapter = readFileSync("textbook/" + String(week).padStart(2, "0") + ".md", "utf8");
+  for (const [, code] of chapter.matchAll(/```rust\r?\n([\s\S]*?)```/g)) checkSnippet(code);
+}
 
 const full = { status: "passed", passed: 3, total: 3 };
 const partial = { ...full, milestone: "Fixed-capacity ring", week: 3 };

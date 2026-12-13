@@ -12,6 +12,9 @@
 !/docs/screenshots/
 /docs/screenshots/*
 !/docs/screenshots/course-home.png
+!/docs/screenshots/course-home-dark.png
+!/docs/screenshots/rust-textbook.png
+!/docs/screenshots/quick-check.png
 !/docs/screenshots/week-plan.png
 !/docs/screenshots/local-grader.png
 !/Study.cmd

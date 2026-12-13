@@ -17,7 +17,12 @@
 
 **Why learn CS 61B in Rust?** In Java, data structures are mostly boxes and arrows floating on a heap—the garbage collector cleans up the mess, so you rarely feel the real cost of your design choices. Rust takes off the training wheels. When the compiler refuses to let you create careless pointers, you’re forced to ask the questions that actually matter in systems and algorithms: *Who owns this data? Where does it live in memory? Why is one `O(1)` lookup ten times faster than another?* You don't just memorize Big-O in Rust—you build the intuition for why hardware cares about your code.
 
-[![The course dashboard showing the first week’s checklist, a binary search diagram and a fresh study record.](docs/screenshots/course-home.png)](docs/screenshots/course-home.png)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/course-home-dark.png">
+  <img width="100%" src="docs/screenshots/course-home.png" alt="CS 61B in Rust with the Berkeley skyline, the first week's four study blocks, course progress and the schedule.">
+</picture>
+
+<p align="center"><a href="docs/screenshots/course-home.png">Light mode</a> · <a href="docs/screenshots/course-home-dark.png">Dark mode</a> · <a href="#dashboard-tour">Dashboard tour</a></p>
 
 Follow Berkeley’s lectures, then open a Rust starter in your IDE and test the same idea on your machine. You’ll build a deque with a circular array before tackling linked nodes and ownership. Later, you’ll use graph traversal to explore word meanings and find paths through a world you generate.
 
@@ -55,23 +60,17 @@ P2, P3, P4C and P5C span multiple weeks. Use the **Week …** button to check ju
 - **Build and test.** Work through 10 homework packets and short traces from 7 algorithm labs. Each lab also offers an optional full implementation. HW05, HW07 and HW10 provide local practice for topics whose official homework requires Gradescope access. Three projects include local viewers for inspecting your simulations and queries.
 - **Check your understanding.** Use 22 weekly quizzes and 3 timed exams to revisit the material. Save a draft or grade the numeric checkpoints in the browser. Proofs and design decisions have separate review prompts. **My progress → Local grades** brings you back to your latest results. [Grading guide and optional CLI](grader/README.md)
 
-<details>
-<summary><strong>See a week in dark mode</strong> · Circular arrays</summary>
+### Dashboard tour
 
-Week 03 pairs Berkeley’s array diagrams with a Rust indexing question, a paper trace and the fixed-capacity stage of the deque project.
+Select a screenshot to see it at full size. These examples use a fresh course copy with one sample study block checked off in Week 03.
 
-![The Week 03 page in dark mode with four timed study blocks and a Rust companion on circular indexing.](docs/screenshots/week-plan.png)
-
-</details>
-
-<details>
-<summary><strong>See the local grader</strong> · A real HW01 starter run</summary>
-
-The first check passes. The next two expose the starter’s distance bug on extreme and reversed inputs. Each failure includes the Rust test output you can trace back to your code.
-
-![HW01 grading report showing one passed check, two failures and Rust assertion diagnostics.](docs/screenshots/local-grader.png)
-
-</details>
+| Plan your week | Read the Rust textbook |
+| --- | --- |
+| [![Week 03 in dark mode with four timed blocks and a circular array reading prompt.](docs/screenshots/week-plan.png)](docs/screenshots/week-plan.png) | [![Chapter 1 with a highlighted Hello, world! program and its output.](docs/screenshots/rust-textbook.png)](docs/screenshots/rust-textbook.png) |
+| Follow the lecture links and see how much of the eight-hour plan you’ve covered. | Copy a runnable example into your IDE, then compare the output with the chapter. |
+| **Try a Quick check** | **Run the local grader** |
+| [![A Rust ownership question with three possible lines of code.](docs/screenshots/quick-check.png)](docs/screenshots/quick-check.png) | [![The HW01 starter passes one test and fails two. Each failed assertion shows both values and a link to the Rust output.](docs/screenshots/local-grader.png)](docs/screenshots/local-grader.png) |
+| Predict which line compiles after a move. Retry a missed question or return to a saved explanation. | The untouched HW01 starter passes one of three checks. Compare the two values in each failed assertion and expand **Full Rust output** for the trace. |
 
 ## Prerequisites
 

@@ -1,3 +1,4 @@
+import { campus } from "./campus.js";
 import { mountGrader } from "./grading.js";
 import { allChecksPassed, completionMark, isWrittenAssessment, judgeId, milestoneLabel, paintCompletion } from "./completion.js";
 import { checkLabel, checkStoragePrefix, questionRevisions, lectureCheck, mountLectureCheck, passedCheck, storeCheck } from "./lecture-check.js";
@@ -31,6 +32,9 @@ const icons = {
   textbook: "M5 3h14v18H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2m-2 16a2 2 0 0 1 2-2h13M8 7h8m-8 4h6",
   progress: "M4 20h17M6 16v-3m5 3V9m5 7V5",
   local: "M3 5h7l2 3h9v12H3z",
+  next: "M3 12h17m-6-6 6 6-6 6",
+  clock: "M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0ZM12 7v5l3 2",
+  stack: "m12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5",
   ext: "M6 17 18 5m-9 0h9v9",
   search: "M16 16l5 5M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0",
 };
@@ -69,6 +73,15 @@ const dur = (m) =>
 const wr = (n) => "#week/" + n;
 const percent = (a, b) => Math.round((a * 100) / b);
 const numbered = (n) => String(n).padStart(2, "0");
+function reflectTheme() {
+  const dark = document.documentElement.dataset.theme === "dark";
+  const label = dark ? "Switch to light mode" : "Switch to dark mode";
+  const toggle = document.querySelector('[data-action="theme"]');
+  toggle.title = label;
+  toggle.setAttribute("aria-label", label);
+  document.querySelector('meta[name="theme-color"]').content = dark ? "#181c20" : "#faf9f6";
+}
+reflectTheme();
 function notify(message) {
   const node = document.querySelector("#toast");
   node.textContent = message;
@@ -164,15 +177,15 @@ function sidebar(active) {
     ["p5a", "Build your own world"],
   ];
   side.innerHTML =
-    '<div class="nav-title">Course navigation</div><nav aria-label="Course navigation">' +
+    '<div class="nav-title">Course</div><nav aria-label="Course navigation">' +
     links +
-    '</nav><div class="nav-title">Project shortcuts</div><nav aria-label="Projects">' +
+    '</nav><div class="nav-title">Projects</div><nav aria-label="Projects">' +
     quick
       .map(
         ([id, name]) =>
           '<a class="side-link" href="' +
           materialRoute(resources[id].path) +
-          '"><span class="mini">' +
+          '"><span class="mini ' + id.slice(0, 2) + '">' +
           id.slice(0, 2).toUpperCase() +
           "</span>" +
           name +
@@ -246,85 +259,29 @@ function progressCard() {
     cnt = weeks.filter(complete).length,
     total = weeks.length * 480,
     p = cnt === weeks.length ? 100 : Math.min(99, percent(m, total));
-  return (
-    '<section class="panel"><div class="overline">Study record</div><h2>Course progress</h2><div class="progress-stat">' +
-    p +
-    '%</div><div class="meter" role="progressbar" aria-label="Course progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' +
-    p +
-    '"><span style="width:' +
-    p +
-    '%"></span></div><p class="panel-note">' +
-    cnt +
-    " of " + weeks.length + " weeks complete · " +
-    dur(m) +
-    " of " + dur(total) + "</p>" +
-    ledger() +
-    '<p style="margin-top:16px"><a class="text-link" href="#progress">View progress</a></p></section>'
-  );
+  const link = route() === "progress" ? "" :
+    `<a class="text-link" href="#progress">Details ${icon("next")}</a>`;
+  return `<section class="panel progress-panel">
+    <div class="card-head"><h2>Course progress</h2>${link}</div>
+    <div class="stats">
+      <div class="progress-ring" role="progressbar" aria-label="Course progress"
+           aria-valuemin="0" aria-valuemax="100" aria-valuenow="${p}">
+        <svg viewBox="0 0 100 100" aria-hidden="true">
+          <circle cx="50" cy="50" r="45"/>
+          <circle cx="50" cy="50" r="45" pathLength="100" stroke-dasharray="${p} 100"/>
+        </svg>
+        <strong>${p}<small>%</small></strong>
+      </div>
+      <dl>
+        <div><dt>Weeks</dt><dd>${cnt} <span>/ ${weeks.length}</span></dd></div>
+        <div><dt>Study time</dt><dd>${dur(m)} <span>/ ${dur(total)}</span></dd></div>
+      </dl>
+    </div>
+    <div class="ledger-label"><span>Week 01</span><span>Week ${weeks.length}</span></div>
+    ${ledger()}
+  </section>`;
 }
-function treeArt() {
-  const nodes = [
-    [150, 34, "48"],
-    [85, 93, "20"],
-    [214, 93, "72"],
-    [43, 154, "09"],
-    [113, 154, "27"],
-    [186, 154, "61"],
-    [258, 154, "88"],
-  ];
-  const branches = [
-    [0, 1],
-    [0, 2],
-    [1, 3],
-    [1, 4],
-    [2, 5],
-    [2, 6],
-  ];
-  return (
-    '<div class="hero-art"><svg role="img" aria-label="A search for 27 visits 48, 20, then 27 in a binary search tree" viewBox="0 0 300 215">' +
-    branches
-      .map(
-        ([a, b]) =>
-          '<path d="M' +
-          nodes[a][0] +
-          " " +
-          nodes[a][1] +
-          " L" +
-          nodes[b][0] +
-          " " +
-          nodes[b][1] +
-          '" stroke="' +
-          ((a === 0 && b === 1) || (a === 1 && b === 4)
-            ? "#f6ca70"
-            : "#7790a7") +
-          '" stroke-width="2" fill="none"/>',
-      )
-      .join("") +
-    nodes
-      .map(
-        ([x, y, n], i) =>
-          '<g><circle cx="' +
-          x +
-          '" cy="' +
-          y +
-          '" r="18" stroke="' +
-          ([0, 1, 4].includes(i) ? "#ecca83" : "#8ba4b9") +
-          '" stroke-width="1.5" fill="' +
-          (i === 4 ? "#f2c96f" : "#1b3854") +
-          '"/><text x="' +
-          x +
-          '" y="' +
-          (y + 5) +
-          '" fill="' +
-          (i === 4 ? "#172f48" : "#e7edf1") +
-          '" text-anchor="middle" font-size="14" font-family="monospace">' +
-          n +
-          "</text></g>",
-      )
-      .join("") +
-    '<text x="150" y="198" fill="#c4d2df" text-anchor="middle" font-size="10" letter-spacing="1.4" font-family="monospace">BINARY SEARCH · KEY 27</text></svg></div>'
-  );
-}
+
 function table(list) {
   return (
     '<div class="schedule"><div class="sched-row sched-label"><span>Week</span><span>Topic</span><span>Coursework</span><span>Progress</span></div>' +
@@ -373,30 +330,41 @@ function home() {
   const w = current(),
     last = complete(w);
   const start = Math.min(w.week - 1, weeks.length - 4);
-  return (
-    '<section class="hero"><div class="hero-copy"><div class="overline">CS 61B &nbsp; / &nbsp; Spring 2026</div><h1>Data Structures<br>in Rust</h1><p>Berkeley lectures, Rust coursework, and your personal study schedule. 22 weeks at 8 hours per week.</p><div class="hero-actions"><a class="primary" href="' +
-    wr(w.week) +
-    '">' +
-    (last ? "Review week " : minutes(w) ? "Continue week " : "Start week ") +
-    numbered(w.week) +
-    '</a><a class="hero-link" href="https://sp26.datastructur.es/" target="_blank" rel="noopener noreferrer">Original course</a></div></div>' +
-    treeArt() +
-    '</section><div class="dashboard-grid"><section class="panel"><div class="card-head"><span class="overline">Week ' +
-    numbered(w.week) +
-    " · " +
-    esc(w.phase) +
-    '</span><a class="text-link" href="' +
-    wr(w.week) +
-    '">Week guide</a></div><h2>' +
-    esc(w.title) +
-    "</h2>" +
-    taskList(w, false) +
-    "</section>" +
-    progressCard() +
-    '</div><div class="section-head"><h2>Course schedule</h2><a class="text-link" href="#schedule">All 22 weeks</a></div>' +
-    table(weeks.slice(start, start + 4))
-  );
+  const action = last ? "Review" : minutes(w) ? "Continue" : "Start";
+  return `<section class="hero">
+      <div class="hero-copy">
+        <div class="overline">CS 61B <span>·</span> Spring 2026</div>
+        <h1>Data Structures <em>in Rust</em></h1>
+        <div class="hero-facts">
+          <span>${icon("schedule")} ${weeks.length} weeks</span>
+          <span>${icon("clock")} 8 hours / week</span>
+          <span>${icon("stack")} 6 projects</span>
+        </div>
+        <div class="hero-actions">
+          <a class="primary" href="${wr(w.week)}">${action} week ${numbered(w.week)} ${icon("next")}</a>
+          <a class="hero-link" href="https://sp26.datastructur.es/" target="_blank" rel="noopener noreferrer">Berkeley course ${icon("ext")}</a>
+        </div>
+      </div>
+      <div class="hero-art">${campus()}</div>
+    </section>
+    <div class="dashboard-grid">
+      <section class="panel week-panel">
+        <div class="card-head">
+          <span class="overline">Week ${numbered(w.week)} &nbsp;·&nbsp; ${esc(w.phase)}</span>
+          <a class="text-link" href="${wr(w.week)}">Week guide ${icon("next")}</a>
+        </div>
+        <h2>${esc(w.title)}</h2>
+        ${taskList(w, false)}
+      </section>
+      ${progressCard()}
+    </div>
+    <div class="section-head">
+      <h2>Course schedule</h2>
+      <a class="text-link" href="#schedule">All ${weeks.length} weeks ${icon("next")}</a>
+    </div>
+    ${table(weeks.slice(start, start + 4))}`;
 }
+
 function resourceRecord(r, week) {
   const heading = r.path ? r.short + " · " + r.title : r.title;
   return (
@@ -490,16 +458,16 @@ function library(isAssignments) {
 function weekPage(w) {
   const book = { 1: "book11", 4: "book13", 5: "book15", 12: "book12" }[w.week];
   return (
-    '<a class="back" href="#schedule">Course schedule</a>' +
+    '<a class="back" href="#schedule">← Course schedule</a>' +
     title("Week " + numbered(w.week) + " / " + w.phase, w.title, w.goal) +
-    '<div class="dashboard-grid"><section class="panel"><div class="card-head"><h2>Study blocks</h2><span class="mono">' +
+    '<div class="dashboard-grid"><section class="panel blocks"><div class="card-head"><h2>Study blocks</h2><span class="mono">' +
     dur(minutes(w)) +
-    " / 8h</span></div>" +
+    ` / 8h</span></div><div class="meter"><span style="width:${percent(minutes(w), 480)}%"></span></div>` +
     taskList(w) +
-    '</section><section class="panel"><div class="overline">Weekly reading</div><h2>What to try in Rust</h2><p>' +
+    '</section><section class="panel reading-panel"><div class="overline">' + icon("resources") + ' Weekly reading</div><h2>What to try in Rust</h2><p>' +
     esc(w.bridge) +
     '</p><p class="book-entry">' + chapterLink(w.week, "Read textbook chapter " + w.week) +
-    '</p></section></div><section class="reader"><h2>Check your understanding</h2><p>' +
+    '</p></section></div><section class="reader weekly-review"><h2>Check your understanding</h2><p>' +
     esc(w.question) +
     "</p>" +
     '<p>Save the last 10 minutes of the week for the quiz. ' + localLink(resources["quiz" + w.week], "Open this week’s quiz") + "</p>" +
@@ -730,7 +698,9 @@ async function render(scroll = false) {
       ? "Course material"
       : navNames[page] || "Course home";
   document.title = name + " · CS 61B in Rust";
-  document.querySelector("#crumb").textContent = "CS 61B  /  " + name;
+  document.querySelector("#crumb").innerHTML =
+    '<a href="#home">CS 61B</a><span aria-hidden="true">›</span>' + esc(name);
+  main.dataset.page = page;
   sidebar(group);
   try {
     let html;
@@ -874,9 +844,16 @@ async function exitCourse(button) {
     button.disabled = false;
   }
 }
+const menuToggle = document.querySelector('[data-action="menu"]');
+function setMenu(open) {
+  document.body.classList.toggle("menu-open", open);
+  menuToggle.setAttribute("aria-expanded", String(open));
+  if (open) (side.querySelector('[aria-current="page"]') || side.querySelector("a"))?.focus();
+}
 document.addEventListener("click", async (e) => {
   if (e.target.closest("#search-results a")) dialog.close();
-  if (e.target.closest("aside a")) document.body.classList.remove("menu-open");
+  if (document.body.classList.contains("menu-open") &&
+      (e.target.closest("aside a") || !e.target.closest("aside, .menu"))) setMenu(false);
   const b = e.target.closest("button");
   if (!b) return;
   if (b.dataset.filter) {
@@ -894,6 +871,16 @@ document.addEventListener("click", async (e) => {
     return;
   }
   switch (b.dataset.action) {
+    case "copy-example": {
+      const code = b.closest(".code-sample").querySelector("code").textContent;
+      try {
+        await navigator.clipboard.writeText(code);
+        notify("Rust example copied.");
+      } catch {
+        notify("Select the code to copy it with your keyboard.");
+      }
+      break;
+    }
     case "exit":
       await exitCourse(b);
       break;
@@ -911,7 +898,7 @@ document.addEventListener("click", async (e) => {
       render();
       break;
     case "menu":
-      document.body.classList.toggle("menu-open");
+      setMenu(!document.body.classList.contains("menu-open"));
       break;
     case "search":
       openSearch();
@@ -920,6 +907,7 @@ document.addEventListener("click", async (e) => {
       const next =
         document.documentElement.dataset.theme === "dark" ? "light" : "dark";
       document.documentElement.dataset.theme = next;
+      reflectTheme();
       try {
         localStorage.setItem("cs61b.theme", next);
       } catch {}
@@ -982,8 +970,27 @@ document.addEventListener("change", async (e) => {
   }
 });
 search.addEventListener("input", results);
+dialog.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") {
+    e.preventDefault();
+    dialog.close();
+  } else if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+    const links = Array.from(dialog.querySelectorAll("#search-results a"));
+    const index = links.indexOf(e.target);
+    if (index < 0 && e.target !== search) return;
+    const next = e.key === "ArrowDown" ? links[index + 1] : links[index - 1] || search;
+    if (next) {
+      e.preventDefault();
+      next.focus();
+    }
+  }
+});
 document.addEventListener("keydown", (e) => {
   if (!main.isConnected) return;
+  if (e.key === "Escape" && document.body.classList.contains("menu-open") && !dialog.open) {
+    setMenu(false);
+    menuToggle.focus();
+  }
   if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
     e.preventDefault();
     if (dialog.open) dialog.close();
@@ -1005,7 +1012,7 @@ window.addEventListener("hashchange", (event) => {
     history.replaceState(null, "", event.oldURL);
     return;
   }
-  document.body.classList.remove("menu-open");
+  setMenu(false);
   if (weeks && main.isConnected) render(true);
 });
 window.addEventListener("focus", async () => {

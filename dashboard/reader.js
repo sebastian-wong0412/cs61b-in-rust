@@ -46,6 +46,28 @@ function inline(text, path) {
     })
     .join("");
 }
+// Highlight only the short Rust examples. Escape every piece, including literals.
+export function rustExample(source, id = "") {
+  const syntax = /\/\/[^\n]*|"(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])'|\b(?:as|break|const|continue|else|enum|false|fn|for|if|impl|in|let|loop|match|mod|move|mut|pub|ref|return|self|struct|trait|true|type|use|where|while)\b|\b[A-Za-z_]\w*!(?=[([{])|\b[A-Za-z_]\w*(?=\()|\b(?:[A-Z]\w*|[iuf]\d+|usize|isize|bool|str|char|\d[\d_]*)\b/g;
+  let output = "";
+  let start = 0;
+  for (const { 0: token, index } of source.matchAll(syntax)) {
+    const kind = token.startsWith("//") ? "comment"
+      : /^["']/.test(token) ? "string"
+      : token.endsWith("!") || source[index + token.length] === "(" ? "call"
+      : /^[A-Z0-9]|^(?:[iuf]\d+|usize|isize|bool|str|char)$/.test(token) ? "value"
+      : "keyword";
+    output += escapeHTML(source.slice(start, index)) +
+      '<span class="rs-' + kind + '">' + escapeHTML(token) + '</span>';
+    start = index + token.length;
+  }
+  return '<div class="code-sample"><div class="code-bar">Rust' +
+    '<button type="button" data-action="copy-example" aria-label="Copy Rust example">' +
+    '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H4v12h1"/></svg>Copy</button></div>' +
+    '<pre' + (id ? ' id="' + escapeHTML(id) + '"' : '') + '><code>' + output +
+    escapeHTML(source.slice(start)) + '</code></pre></div>';
+}
+
 export function markdown(source, path) {
   const lines = source.replace(/\r/g, "").split("\n"),
     out = [];
@@ -67,7 +89,10 @@ export function markdown(source, path) {
       while (i < lines.length && !lines[i].trimStart().startsWith("```"))
         code.push(lines[i++]);
       if (i < lines.length) i++;
-      out.push("<pre><code>" + escapeHTML(code.join("\n")) + "</code></pre>");
+      const sourceCode = code.join("\n");
+      out.push(line.trim() === "```rust"
+        ? rustExample(sourceCode)
+        : "<pre><code>" + escapeHTML(sourceCode) + "</code></pre>");
       continue;
     }
     const heading = line.match(/^(#{1,6})\s+(.+)/);
