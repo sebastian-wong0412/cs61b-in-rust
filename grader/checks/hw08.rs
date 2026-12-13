@@ -39,3 +39,20 @@ fn clear_and_reuse() {
     m.insert(5, 9);
     assert_eq!(m.get(&5), Some(&9));
 }
+
+#[test]
+fn grow_from_one_bucket_and_retrieve_distinct_hashes() {
+    use std::collections::hash_map::DefaultHasher;
+    use std::hash::BuildHasherDefault;
+    let mut map = ChainMap::with_hasher(1, BuildHasherDefault::<DefaultHasher>::default());
+    for key in 0..12 {
+        assert_eq!(map.insert(key, key + 10), None);
+        assert!(4 * map.len() <= 3 * map.bucket_count());
+        for prior in 0..=key {
+            assert_eq!(map.get(&prior), Some(&(prior + 10)));
+        }
+    }
+    assert_eq!(map.insert(3, 99), Some(13));
+    assert_eq!(map.get(&3), Some(&99));
+    assert_eq!(map.len(), 12);
+}

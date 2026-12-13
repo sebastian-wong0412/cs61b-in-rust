@@ -2,6 +2,8 @@
 
 Start with the Week 1 plan and open each exercise in your IDE. The four study blocks in each week total eight hours. The short rehearsals below fit inside those blocks. Berkeley numbers stay on the dashboard even when a Rust exercise moves to a later week.
 
+Each lecture group points to the diagrams or examples worth watching first. Use slides to find that part of a longer video. The handout budget covers the core attempt. The rest of the block leaves time to read, test, debug and review. Keep the final ten minutes for the quiz. When a block runs long, defer the optional lab implementation and bring one failing example to the next session.
+
 ## Weeks 1–2 · From a print statement to one moving grain
 
 - **HW01** establishes the baseline: run a supplied test, change an integer calculation and try again.
@@ -11,7 +13,7 @@ Start with the Week 1 plan and open each exercise in your IDE. The four study bl
 
 ## Weeks 3–7 · Two implementations of a deque
 
-- **P2 before P1.** Draw a circular array of integers and run the one-slot example. Try it with a string. This gives the supplied `ArrayDeque<T>` a purpose: the same operations work for either element type. Add back operations first, then both ends, wrapping and resizing. In week 4 use the supplied iterator and compare logical order. D04 A belongs with indexing; D04 B and D05 belong with interfaces and iteration. [Berkeley P2](https://sp26.datastructur.es/projects/proj2/)
+- **P2 before P1.** Draw a circular array of integers and run the one-slot example. Try it with a string. This gives the supplied `ArrayDeque<T>` a purpose: the same operations work for either element type. Add back operations first, then both ends and wrapping. In week 4 add resizing, use the supplied iterator and compare logical order. D04 A belongs with indexing; D04 B and D05 belong with interfaces and iteration. [Berkeley P2](https://sp26.datastructur.es/projects/proj2/)
 - **HW03 and D03.** Inspect a supplied one-node integer list in the debugger, then a two-node list. Use recursion to update the original and to make a separate copy. Diagnose the traversal bug using a breakpoint. Reversing ownership of an entire chain is an optional challenge. [Berkeley HW03](https://sp26.datastructur.es/homeworks/hw03/)
 - **P1 and D04 C.** Keep the deque operations you already know. Draw links using slot numbers, then repair both neighbors when a node leaves. The starter allocates and recycles slots. Students implement the linked structure, including traversal and empty/singleton cases. [Berkeley P1](https://sp26.datastructur.es/projects/proj1/)
 - **HW04 and Midterm I.** Rehearse four short coding contracts before attempting the local timed paper. Berkeley publishes names and logistics for its coding rehearsal. The local prompts and scoring are original. [Berkeley HW04](https://sp26.datastructur.es/homeworks/hw04/)
@@ -27,10 +29,12 @@ Start with the Week 1 plan and open each exercise in your IDE. The four study bl
 ## Weeks 17–22 · Sorting, building a world and final review
 
 - **D13–D14.** Trace tagged records for stability in week 17. Reopen D13 after the partition lecture in week 18. In week 19, D14 follows one digit pass with labels still attached to equal keys.
-- **P5A–C.** In 5A design one room and replay a short input. In 5B generate a world and test whether rooms connect. In 5C save and restore one coordinate before adding more game state. Reuse the BFS predecessor trace from week 13 to preview a shortest walk around an obstacle, then test an interrupted game against an uninterrupted one. [Berkeley course calendar and BYOW milestones](https://sp26.datastructur.es/)
+- **P5A–C.** In 5A trace the practice room, then sketch two rooms joined by a corridor. In 5B generate a world and test whether rooms connect. In 5C save and restore one coordinate before adding more game state. Reuse the BFS predecessor trace from week 13 to preview a shortest walk around an obstacle, then test an interrupted game against an uninterrupted one. [Berkeley course calendar and BYOW milestones](https://sp26.datastructur.es/)
 - **HW10 and the final** revisit earlier representations, algorithms and cost arguments. Try the final after reviewing the problems you missed. [Berkeley exam archive](https://sp26.datastructur.es/resources/exam-archive/)
 
 ## What fits inside a study block?
+
+In weeks 3, 8, 13 and 19, use the week button in the project grader. It checks only the part of P2, P3, P4C or P5C due that week. In the following project block, finish the remaining steps and choose **Run all checks**. Your checklist tracks study time separately.
 
 The **seven supplementary labs** begin with a bounded paper task: a heap insertion, a BFS queue, a weighted triangle, a trie prefix, a tagged sort, a radix pass and a code tree. Each also has a full Rust implementation track with its own grader. Choose that track for extra programming practice or revisit it after the project.
 

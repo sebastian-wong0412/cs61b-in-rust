@@ -41,7 +41,9 @@ The dashboard runs in the background. You can close the launcher window or brows
 
 Open **Week 01 → HW01 → Open grader → Run checks**. The untouched starter passes **1 of 3** checks. Read one failure, edit `coursework/assignments/hw01/src/lib.rs` in your IDE, save it, then run the checks again.
 
-When every check passes, the assignment shows **☑ Completed** on its brief, in the assignments list and in the week plan. The mark follows the latest local grading report. A partial run shows how many checks passed. You can check off the weekly study blocks separately as you finish them.
+When all the Rust checks pass, the assignment shows **☑ Completed** on its brief, in the assignments list and in the week plan. Written work shows **Checkpoints passed** for correct numeric answers. Review your reasoning and design separately. Saving a changed answer clears its previous result until you grade again.
+
+P2, P3, P4C and P5C span multiple weeks. Use the **Week …** button to check just the current step, then **Run all checks** when you finish the project stage. Only the full run changes the completion mark. You can check off each study block independently.
 
 ## Inside the course
 
@@ -56,7 +58,7 @@ When every check passes, the assignment shows **☑ Completed** on its brief, in
 <details>
 <summary><strong>See a week in dark mode</strong> · Circular arrays</summary>
 
-Week 03 pairs Berkeley’s array diagrams with a Rust indexing question, a fixed-capacity ring lab and the first milestone of the deque project.
+Week 03 pairs Berkeley’s array diagrams with a Rust indexing question, a paper trace and the fixed-capacity stage of the deque project.
 
 ![The Week 03 page in dark mode with four timed study blocks and a Rust companion on circular indexing.](docs/screenshots/week-plan.png)
 

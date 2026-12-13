@@ -10,6 +10,10 @@ In IDEA with Rust support, open the course Cargo workspace and find `coursework/
 
 The supplied text visualizer shows closed (#), open dry (.) and full (~) cells. After implementing queries, run `cargo run -p cs61b-p3 --example grid -- 3`. Enter zero-based row/column pairs, one per line. A complete input trace is in `fixtures/backwash.txt`.
 
+## Where to pause
+
+Week 8 covers steps 1–2. Run **Week 8 · Opening sites** to check the library and your handling of repeated opens. Draw which components merge when the second site opens. Week 9 covers steps 3–4. Run all checks to test actual connectivity and backwash, then use the grid viewer.
+
 ## Work through the assignment
 
 1. **Use the supplied union-find.** Berkeley supplies a connectivity library for this project. Our `UnionFind` supplies `new`, `root` and `union`. Run the membership check first. Draw the components after joining (0,1), (2,3), then (0,2). Repeat the last join and predict its Boolean result. Your first implementation task is to use this library when a site opens.

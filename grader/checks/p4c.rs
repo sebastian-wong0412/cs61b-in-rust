@@ -22,3 +22,18 @@ fn intersect_spellings_after_traversal() {
 fn unknown_query_term() {
     assert!(corpus().common(&["animal", "ghost"]).is_empty());
 }
+
+#[test]
+fn follow_edges_beyond_one_hop() {
+    let net = WordNet::read(
+        &b"1,root,top\n4,a,first\n8,b,second\n11,c,leaf\n17,other,isolated\n"[..],
+        &b"1,4\n1,8\n4,11\n8,11\n"[..],
+    )
+    .unwrap();
+    assert_eq!(net.common(&["root"]), words(&["root", "a", "b", "c"]));
+    assert_eq!(net.common(&["other"]), words(&["other"]));
+}
+#[test]
+fn empty_query_has_no_vocabulary() {
+    assert!(corpus().common(&[]).is_empty());
+}

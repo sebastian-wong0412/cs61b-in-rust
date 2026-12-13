@@ -49,3 +49,30 @@ fn plant_grows_near_water() {
         "new growth must wait until the following tick"
     );
 }
+
+#[test]
+fn sideways_water_obeys_the_tick_and_moves_only_once() {
+    for (tick, dest) in [(0, 1), (1, 3)] {
+        let mut w = World::new(5, 2);
+        for _ in 0..tick {
+            w.step();
+        }
+        w.paint(2, 1, Wall);
+        w.paint(2, 0, Water);
+        w.step();
+        assert_eq!(w.cell(dest, 0).kind, Water);
+        assert_eq!(w.cell(2, 0).kind, Air);
+        assert_eq!(w.cell(2, 1).kind, Wall);
+    }
+}
+#[test]
+fn plant_flowers_at_age_four() {
+    let mut w = World::new(1, 1);
+    w.paint(0, 0, Plant);
+    for _ in 0..3 {
+        w.step();
+        assert_eq!(w.cell(0, 0).kind, Plant);
+    }
+    w.step();
+    assert_eq!(w.cell(0, 0).kind, Flower);
+}

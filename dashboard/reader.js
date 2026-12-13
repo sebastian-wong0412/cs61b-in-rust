@@ -123,6 +123,7 @@ export function markdown(source, path) {
       out.push(
         "<" +
           tag +
+          (li[2] && li[2] !== "1" ? ' start="' + li[2] + '"' : "") +
           ">" +
           entries.map((x) => "<li>" + format(x) + "</li>").join("") +
           "</" +

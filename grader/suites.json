@@ -53,11 +53,21 @@
   "p2": {
     "crate": "p2",
     "title": "Array deque",
+    "milestone": {
+      "week": 3,
+      "title": "Fixed-capacity ring",
+      "checks": ["one_back_insertion", "wrap_without_resize", "owns_nonclone_payload"]
+    },
     "review": "Inspect the backing representation and justify amortised end operations."
   },
   "p3": {
     "crate": "p3",
     "title": "Percolation",
+    "milestone": {
+      "week": 8,
+      "title": "Opening sites",
+      "checks": ["open_count_and_neighbors", "weighted_membership"]
+    },
     "review": "Explain the connection between grid coordinates, fullness and backwash."
   },
   "p4a": {
@@ -68,6 +78,11 @@
   "p4c": {
     "crate": "p4",
     "title": "Hyponym queries",
+    "milestone": {
+      "week": 13,
+      "title": "One query word",
+      "checks": ["all_senses_and_self", "follow_edges_beyond_one_hop"]
+    },
     "review": "Explain where the query joins senses, vertices and word sets."
   },
   "p4d": {
@@ -83,6 +98,11 @@
   "p5c": {
     "crate": "p5",
     "title": "World interaction",
+    "milestone": {
+      "week": 19,
+      "title": "Save and restore",
+      "checks": ["resume_replays_state", "reject_corrupted_save"]
+    },
     "review": "Demonstrate the HUD, animation and both creative features across a save boundary."
   },
   "heap": {

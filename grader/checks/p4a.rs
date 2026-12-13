@@ -26,3 +26,21 @@ fn normalized_weights() {
 fn missing_denominator_is_a_load_error() {
     assert!(NGrams::read(&b"x\t2002\t4\n"[..], &b"2001,22\n"[..]).is_err());
 }
+
+#[test]
+fn malformed_counts_and_zero_totals_are_errors() {
+    assert!(NGrams::read(&b"x\t2002\t4\n"[..], &b"2002,0\n"[..]).is_err());
+    assert!(NGrams::read(&b"x\t2002\tbad\n"[..], &b"2002,20\n"[..]).is_err());
+}
+#[test]
+fn trailing_columns_and_sparse_sums() {
+    let n = NGrams::read(
+        &b"a\t2000\t2\t1\nb\t2001\t3\t2\n"[..],
+        &b"2000,10,1,1\n2001,10,1,1\n"[..],
+    )
+    .unwrap();
+    let sum = n.summed_weights(&["a", "b", "missing"], 2000, 2001);
+    assert_eq!(sum.len(), 2);
+    assert!((sum[&2000] - 0.2).abs() < 1e-9);
+    assert!((sum[&2001] - 0.3).abs() < 1e-9);
+}

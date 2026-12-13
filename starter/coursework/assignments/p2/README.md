@@ -14,6 +14,10 @@ Run [one_slot.rs](examples/one_slot.rs). Predict all three displayed values. Now
 
 Implement `push_back` and `get` on an empty eight-slot ring first. Predict `get(0)` and `get(1)` after one insertion. Then add `pop_back` using the operation from the one-slot example. Only after those tests pass, introduce front operations and wraparound. Leave the iterator and formatting blocks for week 4.
 
+## Where to pause
+
+After steps 1–2, choose **Week 3 · Fixed-capacity ring** in the grader. It checks the back insertion, both ends, wraparound and a value that cannot be cloned. Stop there for the week. In week 4, do steps 3–5 and choose **Run all checks**. The full suite also exercises the eight-slot minimum, logical equality and exact display format.
+
 ## Work through the assignment
 
 1. **Draw the representation.** Start with eight Option slots, head = 0 and len = 0. Define head as the physical position of the first logical element when len > 0. Disk-shaped drawings help: for capacity eight, head six and length four, logical entries occupy slots 6, 7, 0, 1. Document what head means for an empty deque.

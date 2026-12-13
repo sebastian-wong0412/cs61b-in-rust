@@ -24,6 +24,7 @@ function reportView(report) {
   if (!report) return "";
   const cases = report.cases || [];
   const time = new Date(report.checked_at).toLocaleString();
+  const scope = report.milestone ? esc(report.milestone) + " · " : "";
   const rows = cases
     .map((c) => {
       const name = esc(c.name.replaceAll("_", " "));
@@ -44,6 +45,7 @@ function reportView(report) {
     .join("");
   return (
     '<div class="grade-results"><h3>' +
+    scope +
     (report.status === "error"
       ? "Could not run checks"
       : esc(report.passed) + " of " + esc(report.total) + " checks passed") +
@@ -76,6 +78,7 @@ export async function mountGrader(panel, receiveReport) {
   }
   if (!panel.isConnected) return;
   const written = Array.isArray(state.questions);
+  const milestone = state.milestone;
   const fields = (state.questions || [])
     .map(
       (q) =>
@@ -91,12 +94,21 @@ export async function mountGrader(panel, receiveReport) {
   host.innerHTML =
     "<p>" +
     (written
-      ? "Enter whole numbers for the objective checkpoints. Save a draft or grade your answers."
-      : "Save your Rust changes in your IDE, then run the checks against your local files.") +
+      ? state.handout
+        ? "Use the numbered problems above. These checks cover numeric results. Review code, diagrams and arguments separately."
+        : "Try these short follow-up questions after the worksheet. Save a draft or check your answers."
+      : milestone
+        ? "Save your code in your IDE. The week button checks just this step. Run all checks to update the project grade."
+        : "Save your Rust changes in your IDE, then run the checks against your local files.") +
     '</p><form class="grade-form">' +
     fields +
-    '<div class="controls"><button type="submit" value="run" class="primary">' +
-    (written ? "Grade answers" : "Run checks") +
+    '<div class="controls">' +
+    (milestone
+      ? '<button type="submit" value="milestone" class="secondary">Week ' +
+        esc(milestone.week) + " · " + esc(milestone.title) + "</button>"
+      : "") +
+    '<button type="submit" value="run" class="primary">' +
+    (written ? "Grade answers" : milestone ? "Run all checks" : "Run checks") +
     "</button>" +
     (written
       ? '<button type="submit" value="save" class="secondary">Save draft</button>'
@@ -106,14 +118,23 @@ export async function mountGrader(panel, receiveReport) {
     notice = host.querySelector(".grade-notice");
   const controls = Array.from(form.elements);
   function update(next, message = "") {
+    if (written && next.revision !== state.revision && !form.dataset.dirty) {
+      for (const q of next.questions) form.elements.namedItem(q.id).value = q.response ?? "";
+    }
     state = next;
-    if (!state.running) receiveReport(unit, state.report);
+    if (!state.running) receiveReport(unit, state.report ?? state.milestone_report);
     if (!panel.isConnected) return;
     controls.forEach((el) => (el.disabled = state.running));
     notice.textContent = state.running
       ? "Running local checks… You can leave this page and return."
       : state.error || message;
-    host.querySelector(".grade-report").innerHTML = reportView(state.report);
+    const partial = state.milestone_report;
+    const showPartial = partial && (!state.report || partial.checked_at > state.report.checked_at);
+    host.querySelector(".grade-report").innerHTML = showPartial
+      ? reportView(partial) + (state.report
+        ? "<details><summary>Last full run</summary>" + reportView(state.report) + "</details>"
+        : "")
+      : reportView(state.report);
   }
   async function poll() {
     // A run can finish after the learner has returned to the assignment list.
@@ -138,14 +159,14 @@ export async function mountGrader(panel, receiveReport) {
           answers: Object.fromEntries(new FormData(form)),
           revision: state.revision,
         }
-      : {};
+      : action === "milestone" ? { milestone: true } : {};
     controls.forEach((el) => (el.disabled = true));
     form.dataset.sending = "true";
     notice.textContent =
-      action === "run" ? "Starting checks…" : "Saving draft…";
+      action === "save" ? "Saving draft…" : "Starting checks…";
     try {
       update(
-        await request(unit, action, body),
+        await request(unit, action === "milestone" ? "run" : action, body),
         action === "save" ? "Draft saved on this device." : "Grading complete.",
       );
       delete form.dataset.dirty;

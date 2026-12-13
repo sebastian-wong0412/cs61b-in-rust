@@ -29,3 +29,26 @@ fn backwash_and_diagonals() {
     assert!(p.percolates());
     assert!(!p.is_full(2, 2));
 }
+
+#[test]
+fn open_count_and_neighbors() {
+    let mut grid = Percolation::new(3);
+    for (row, col) in [(0, 1), (1, 1), (1, 1)] {
+        grid.open(row, col);
+    }
+    assert_eq!(grid.open_count(), 2);
+    assert!(grid.is_open(0, 1) && grid.is_open(1, 1));
+    assert!(!grid.is_open(1, 0));
+}
+#[test]
+fn full_component_connects_in_either_opening_order() {
+    let mut grid = Percolation::new(4);
+    for (row, col) in [(3, 2), (2, 2), (2, 1), (1, 1)] {
+        grid.open(row, col);
+    }
+    assert!(!grid.is_full(3, 2));
+    grid.open(0, 1);
+    assert!(grid.is_full(3, 2));
+    assert!(grid.percolates());
+    assert!(!grid.is_full(3, 1));
+}

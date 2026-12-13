@@ -76,6 +76,15 @@ class GradingContractTests(unittest.TestCase):
             report = grade.grade("hw01")
         self.assertEqual((report["status"], report["passed"], report["total"]), ("error", 0, 0))
 
+    def test_written_checks_accept_equivalent_integers_only(self):
+        for unit in grade.UNITS:
+            sheet = {k: {"response": f"{v:04d}"} for k, _, v in grade.questions(unit)}
+            grade.write_json(grade.answer_file(unit), sheet)
+            self.assertEqual(grade.grade(unit)["status"], "passed", unit)
+            sheet[next(iter(sheet))]["response"] = "3.1"
+            raw = json.dumps(sheet).encode()
+            self.assertEqual(grade.written(unit, raw)[0]["status"], "failed")
+
     def test_all_units_have_unique_discoverable_checks(self):
         for unit in grade.SUITES:
             self.assertTrue((grade.GRADER / "checks" / (unit + ".rs")).is_file(), unit)

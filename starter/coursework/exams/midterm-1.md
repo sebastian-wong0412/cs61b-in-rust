@@ -30,6 +30,6 @@ You may call `push_front`, `push_back`, `pop_front`, and `pop_back`; pops return
 
 ## One week later
 
-A playlist is a `Link<String>`. Design `take_first(head, k)` so the returned list contains the first k songs and `head` keeps the remainder. Draw the k=0 and k>length cases and implement it using the exam's split operation.
+A playlist stores integer song IDs in the same `Link` type as problem 3. Design `take_first(head, k)` so the returned list contains the first k songs and `head` keeps the remainder. Draw the k=0 and k>length cases and implement it using the exam's split operation.
 
 [Berkeley exam archive](https://sp26.datastructur.es/resources/exam-archive/)

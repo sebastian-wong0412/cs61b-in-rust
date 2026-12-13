@@ -12,6 +12,21 @@ In IDEA with Rust support, open the course Cargo workspace and find `coursework/
 
 Start with an empty deque of integers. Allocate A, then B. On paper write the two slot IDs and draw one arrow in each direction. Now remove A and allocate C. Which slot number is reused? Which live node should the head name? The starter provides `allocate` and `release`, including the free-list bookkeeping. Your endpoint methods decide which neighbor links, head, tail and length must change. Implement a singleton insertion/removal pair before handling two nodes. The iterator type and its lifetime annotations are provided; its remaining job is to follow one arrow per step.
 
+## Repair one edge at a time
+
+In a two-node chain, save the neighbor's slot number in a local variable. Finish inspecting the first slot before borrowing its neighbor mutably. Practice that sequence on a tiny row in a scratch program.
+
+```rust
+fn main() {
+    let mut links = [Some(1_usize), None];
+    let neighbor = links[0].unwrap();
+    links[neighbor] = Some(0);
+    assert_eq!(links, [Some(1), Some(0)]);
+}
+```
+
+In the real deque the forward and backward links are separate fields. Draw the two arrows before touching either field. Which one must disappear when a node becomes the new head?
+
 ## Work through the assignment
 
 1. **Choose invariants.** Write down what must hold for empty and singleton deques. For a live link a.next = b, b.prev must identify a. Every live slot is reachable from head exactly once, len counts live nodes, and each unoccupied slot belongs to the free list exactly once.

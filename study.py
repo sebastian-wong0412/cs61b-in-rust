@@ -95,20 +95,23 @@ class Handler(BaseHTTPRequestHandler):
 
     def read_action(self):
         from grader.web import RequestError
+        size = int(self.headers.get("Content-Length", "0"))
+        if not 0 < size <= 16384:
+            raise RequestError(400, "Invalid request size.")
+        # An unread request body can cause a TCP reset on Windows, hiding a 4xx response.
+        raw = self.rfile.read(size)
         if self.headers.get("Origin") != "http://" + self.headers["Host"]:
             raise RequestError(403, "Use the local dashboard for this action.")
         if self.headers.get_content_type() != "application/json":
             raise RequestError(415, "The dashboard expects a JSON request.")
-        size = int(self.headers.get("Content-Length", "0"))
-        if not 0 < size <= 16384:
-            raise RequestError(400, "Invalid request size.")
-        return json.loads(self.rfile.read(size))
+        return json.loads(raw)
 
     def course_action(self, unit=None, action=None):
         from grader.web import RequestError, desk, engine
         try:
+            payload = self.read_action() if action else None
             if action == "exit":
-                if self.read_action() != {}:
+                if payload != {}:
                     raise RequestError(400, "Invalid exit request.")
                 desk.begin_exit()
                 try:
@@ -121,7 +124,7 @@ class Handler(BaseHTTPRequestHandler):
             if action is None:
                 result = desk.state(unit)
             else:
-                result = desk.submit(unit, action, self.read_action())
+                result = desk.submit(unit, action, payload)
             self.send_body(json.dumps(result).encode(), "application/json")
         except (RequestError, OSError, ValueError) as error:
             status = error.status if isinstance(error, RequestError) else 400
@@ -151,16 +154,22 @@ class Handler(BaseHTTPRequestHandler):
             self.course_action(grading[1])
             return
         if route == "/api/grades":
-            from grade import read_report
+            from grade import PRIVATE, read_report
             grades = {}
-            for path in sorted((ROOT / ".study" / "grades").glob("*.json")):
-                try:
-                    report = read_report(path)
-                    if not isinstance(report, dict) or report.get("unit") != path.stem:
+            # Prefer a full result. Before that run, show the week checked so far.
+            for folder in ("grades", "milestones"):
+                fields = ("status", "passed", "total", "checked_at")
+                if folder == "milestones":
+                    fields += ("milestone", "week")
+                for path in (PRIVATE / folder).glob("*.json"):
+                    if path.stem in grades:
                         continue
-                    grades[path.stem] = {k: report[k] for k in ("status", "passed", "total", "checked_at")}
-                except (OSError, ValueError, KeyError):
-                    continue
+                    try:
+                        report = read_report(path)
+                        if report and report.get("unit") == path.stem:
+                            grades[path.stem] = {k: report[k] for k in fields}
+                    except (OSError, ValueError, KeyError):
+                        continue
             self.send_body(json.dumps(grades).encode(), "application/json")
             return
         if route == "/api/workspace":

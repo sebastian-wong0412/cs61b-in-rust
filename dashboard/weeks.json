@@ -20,11 +20,12 @@
       "p0"
     ],
     "bridge": "Start with Chapter 1 through section 1.4, HW01 and HW02. Then follow the collection diagrams in L2 and L3 and try one shared read and one update in discussion 2. Finish by tracing the supplied sand rule on two cells.",
-    "question": "For the word owl, what should HW02 print beside the middle letter? What changes if the input has only one letter?",
+    "question": "A loop prints the numbers in 1..4. What changes if the end is inclusive?",
+    "lectureFocus": "Use L1 for program structure and L4 for one failing test. Return to L2–3 for fields and references after the loops in HW02. Skip Java installation.",
     "tasks": [
       {
-        "title": "Run Hello, world! and trace a test with L1 and L4",
-        "minutes": 75,
+        "title": "Run your first program and test with L1 and L4",
+        "minutes": 105,
         "refs": [
           "l1",
           "l4",
@@ -33,27 +34,28 @@
       },
       {
         "title": "Finish HW01 and the four loop and string tasks in HW02",
-        "minutes": 140,
+        "minutes": 130,
         "refs": [
           "hw1",
           "hw2"
         ]
       },
       {
-        "title": "Trace loops and one shared read or update",
-        "minutes": 85,
+        "title": "Trace D01, study L2–3 and try the read and update in D02",
+        "minutes": 155,
         "refs": [
           "d1",
+          "l2",
+          "l3",
           "d2"
         ]
       },
       {
-        "title": "Run the two-cell example and trace one tick in P0",
-        "minutes": 180,
+        "title": "Predict one tick in P0, then take the week 1 quiz",
+        "minutes": 90,
         "refs": [
           "p0",
-          "l2",
-          "l3"
+          "quiz1"
         ]
       }
     ]
@@ -64,21 +66,24 @@
     "phase": "Foundations",
     "goal": "Describe a world update precisely enough to test it on a three-cell board.",
     "lectures": [
-      5
+      2,
+      4
     ],
     "discussions": [],
     "assignments": [
       "p0"
     ],
-    "bridge": "A grid owns its cells. Compute coordinates first, inspect the source and target briefly, then update them. Define scan order and whether a moved particle may act again during this tick; those choices are part of the simulation. The recursion section of L5 can wait until HW03 in week 5.",
+    "bridge": "A grid owns its cells. Compute coordinates first, inspect the source and target briefly, then update them. Define scan order and whether a moved particle may act again during this tick; those choices are part of the simulation.",
     "question": "Why can a grain fall two squares in a single tick even if the movement function only moves one?",
+    "lectureFocus": "Revisit just the object diagrams in L2 and the test examples in L4. Predict what a second visit to a moved particle would do.",
     "tasks": [
       {
-        "title": "Trace the grid and the supplied update rule",
+        "title": "Revisit fields and testing, then trace the supplied sand rule",
         "minutes": 60,
         "refs": [
-          "p0",
-          "l5"
+          "l2",
+          "l4",
+          "p0"
         ]
       },
       {
@@ -99,7 +104,8 @@
         "title": "Replay a small board and explain scan order",
         "minutes": 75,
         "refs": [
-          "p0"
+          "p0",
+          "quiz2"
         ]
       }
     ]
@@ -111,8 +117,7 @@
     "goal": "Implement the two ends of a queue using a fixed set of slots.",
     "lectures": [
       7,
-      8,
-      9
+      8
     ],
     "discussions": [
       4
@@ -120,16 +125,16 @@
     "assignments": [
       "p2"
     ],
-    "bridge": "Keep front as the physical index of logical item zero. With positive capacity C, logical i lives at (front+i) mod C. In Rust, keep occupied and empty slots distinguishable with Option<T>; taking a value empties its slot.",
+    "bridge": "Start with five numbered boxes and three pieces of fruit. Move the start of the row and trace each lookup by hand. Then run the P2 one-slot example. This week ends with a working fixed-capacity ring. Resizing and formatting come in week 4.",
     "question": "With capacity 5, front 4 and length 3, which slots hold the logical sequence? Where does a new back element go?",
+    "lectureFocus": "Use the array portion of L7 and the wraparound diagrams in L8. Save linked nodes for week 6 and resizing code for next week.",
     "tasks": [
       {
-        "title": "Watch the L8 array diagrams",
+        "title": "Use the array portion of L7, then draw a ring with L8",
         "minutes": 95,
         "refs": [
-          "l8",
           "l7",
-          "l9"
+          "l8"
         ]
       },
       {
@@ -141,17 +146,18 @@
         ]
       },
       {
-        "title": "Build the integer case, then both ends of the ring",
+        "title": "Test with integers, then build both ends of the ring",
         "minutes": 245,
         "refs": [
           "p2"
         ]
       },
       {
-        "title": "Test empty, full and wraparound states",
+        "title": "Run the week 3 checks on an eight-slot ring",
         "minutes": 70,
         "refs": [
-          "p2"
+          "p2",
+          "quiz3"
         ]
       }
     ]
@@ -175,11 +181,13 @@
     ],
     "bridge": "One iteration cursor can hold a shared borrow and a logical offset. Its next operation advances the offset; it never moves stored items. Reallocation is different: move the items in logical order, then reset front to zero.",
     "question": "Why should pop_front return Option<T> while front can return Option<&T>?",
+    "lectureFocus": "Follow the common interface in L9 and the examples of iteration and equality in L10. Use the ordering example from L11 for D05.",
     "tasks": [
       {
-        "title": "Study iterators and ordering",
+        "title": "Study traits, iteration and ordering with L9–11",
         "minutes": 90,
         "refs": [
+          "l9",
           "l10",
           "l11",
           "book13"
@@ -194,17 +202,18 @@
         ]
       },
       {
-        "title": "Finish resizing and iteration in P2",
+        "title": "Resize a wrapped ring and compare two logical sequences",
         "minutes": 240,
         "refs": [
           "p2"
         ]
       },
       {
-        "title": "Exercise P2 with a non-Clone item",
+        "title": "Check formatting and non-Clone values, then run all P2 checks",
         "minutes": 80,
         "refs": [
-          "p2"
+          "p2",
+          "quiz4"
         ]
       }
     ]
@@ -216,8 +225,7 @@
     "goal": "Trace one owned chain, then modify its values in place.",
     "lectures": [
       5,
-      6,
-      7
+      6
     ],
     "discussions": [
       3
@@ -227,6 +235,7 @@
     ],
     "bridge": "An Option<Box<Node>> encodes either an empty link or ownership of one heap node. Read through as_deref(), edit through as_deref_mut(), and use take() when transferring ownership. Follow a single link per recursive call.",
     "question": "When incrementing every integer in place, why is allocating a replacement node at each step unnecessary?",
+    "lectureFocus": "Pause L5 at a recursive call and draw the smaller input. In L6, compare the first real node with a sentinel.",
     "tasks": [
       {
         "title": "Draw a Box-owned chain",
@@ -238,24 +247,25 @@
         ]
       },
       {
-        "title": "Trace the supplied integer list in D03; try reversal as an extension",
+        "title": "Trace a borrowed integer chain in D03",
         "minutes": 85,
         "refs": [
           "d3"
         ]
       },
       {
-        "title": "Use the debugger on HW03",
+        "title": "Debug HW03 on one node, then update and copy a longer chain",
         "minutes": 205,
         "refs": [
           "hw3"
         ]
       },
       {
-        "title": "Trace empty and three-node calls",
+        "title": "Test empty and repeated values, then trace taking one link",
         "minutes": 90,
         "refs": [
-          "hw3"
+          "hw3",
+          "quiz5"
         ]
       }
     ]
@@ -278,9 +288,10 @@
     ],
     "bridge": "Let the deque own a pool of nodes. A private slot number identifies a node independently of the address of the pool allocation. The live chain needs a head, a tail, and matching next/previous links; freed slots may be reused only after detachment.",
     "question": "After removing the only item, which pieces of state must be checked before reusing its slot?",
+    "lectureFocus": "Return to the two-way links in L7. Use L6 only to review what happens at an empty endpoint. Trace both cases before opening P1.",
     "tasks": [
       {
-        "title": "Trace arena links and free slots in D04 C",
+        "title": "Compare L7 links with slot indices in D04 C",
         "minutes": 65,
         "refs": [
           "l7",
@@ -288,14 +299,14 @@
         ]
       },
       {
-        "title": "Implement two-way insertion and removal",
+        "title": "Implement both ends, then make one borrowed iterator step",
         "minutes": 220,
         "refs": [
           "p1"
         ]
       },
       {
-        "title": "Replay mixed operations on both deques",
+        "title": "Compare iterative and recursive lookup and replay both deques",
         "minutes": 130,
         "refs": [
           "p1",
@@ -306,7 +317,8 @@
         "title": "Explain reuse and amortised insertion cost",
         "minutes": 65,
         "refs": [
-          "p1"
+          "p1",
+          "quiz6"
         ]
       }
     ]
@@ -327,6 +339,7 @@
     ],
     "bridge": "Read a public contract before the implementation. Predict which case fails, shrink the input until removing another operation makes the failure disappear, then repair the representation.",
     "question": "A deque passes all single-end sequences. What short mixed case deserves a test?",
+    "lectureFocus": "Use one failing example from L12. In L13, distinguish the number of loop iterations from the cost of one iteration. Keep the exam block uninterrupted.",
     "tasks": [
       {
         "title": "Review contracts and cost models",
@@ -337,7 +350,7 @@
         ]
       },
       {
-        "title": "Rehearse local timed Rust work",
+        "title": "Rehearse map operations, sit HW04 for 45 minutes and retry one case",
         "minutes": 145,
         "refs": [
           "hw4"
@@ -355,7 +368,8 @@
         "minutes": 180,
         "refs": [
           "mid1",
-          "hw4"
+          "hw4",
+          "quiz7"
         ]
       }
     ]
@@ -380,10 +394,11 @@
     ],
     "bridge": "A component is identified by its root. Weighted union attaches the smaller tree below the larger. Path compression rewrites links on a find, so a Rust find that compresses paths needs mutable access.",
     "question": "Does a compressed find change the set partition? Which aspect of the structure does it change?",
+    "lectureFocus": "Draw the forest from L14, count the moves in one resize with L15 and compare recursion trees with L16. Then close the slides and try D06.",
     "tasks": [
       {
         "title": "Trace weighted union and compression",
-        "minutes": 95,
+        "minutes": 120,
         "refs": [
           "l14",
           "l15",
@@ -391,8 +406,8 @@
         ]
       },
       {
-        "title": "Solve growth-rate and forest questions",
-        "minutes": 95,
+        "title": "Trace D06 and D07, then sketch the four HW05 arguments",
+        "minutes": 125,
         "refs": [
           "d6",
           "d7",
@@ -400,17 +415,18 @@
         ]
       },
       {
-        "title": "Trace the supplied union-find and connect two open sites",
-        "minutes": 225,
+        "title": "Open sites in P3 and run the week 8 checks",
+        "minutes": 160,
         "refs": [
           "p3"
         ]
       },
       {
-        "title": "Explain a cost bound from HW05",
-        "minutes": 65,
+        "title": "Finish the HW05 derivations and explain one cost bound",
+        "minutes": 75,
         "refs": [
-          "hw5"
+          "hw5",
+          "quiz8"
         ]
       }
     ]
@@ -419,7 +435,7 @@
     "week": 9,
     "title": "Percolation & maps",
     "phase": "Trees & maps",
-    "goal": "Distinguish connectivity to the top from connectivity to any open site.",
+    "goal": "Prevent backwash in P3, then use the ordering of BST keys to search, insert and replace one value.",
     "lectures": [
       17
     ],
@@ -430,6 +446,7 @@
     ],
     "bridge": "An open cell is full only if an open path reaches the top. A virtual bottom useful for detecting percolation can connect an isolated bottom site to a virtual top after the first spanning path. Design two different queries deliberately.",
     "question": "Give a 3×3 backwash witness using zero-based coordinates.",
+    "lectureFocus": "Follow one lookup and one overwrite in L17. Draw both before reading about Rust ownership in a tree.",
     "tasks": [
       {
         "title": "Study the BST map contract",
@@ -439,7 +456,7 @@
         ]
       },
       {
-        "title": "Test and finish percolation",
+        "title": "Test a one-cell grid, a diagonal and backwash, then run all P3 checks",
         "minutes": 185,
         "refs": [
           "p3"
@@ -456,7 +473,8 @@
         "title": "Trace overwrite versus new-key insertion",
         "minutes": 65,
         "refs": [
-          "hw6"
+          "hw6",
+          "quiz9"
         ]
       }
     ]
@@ -479,6 +497,7 @@
     ],
     "bridge": "A BST comparison chooses exactly one branch. Its height determines cost; inserting sorted keys exposes this dependency. In a left-leaning red-black tree a red link models part of a multi-key node. Moving the owner of a subtree permits a rotation without parent pointers.",
     "question": "How can you detect a broken rotation that still returns the expected answers for three searches?",
+    "lectureFocus": "Compare a split in L18 with a rotation and color change in L19. Follow the middle subtree during each rotation.",
     "tasks": [
       {
         "title": "Draw equivalent 2–3 and red-black trees",
@@ -496,7 +515,7 @@
         ]
       },
       {
-        "title": "Compare BST heights and insert into LLRB",
+        "title": "Finish HW06 traversal and height, then rotate one branch and insert in HW09",
         "minutes": 235,
         "refs": [
           "hw6",
@@ -507,7 +526,8 @@
         "title": "Audit ordering and black height",
         "minutes": 75,
         "refs": [
-          "hw9"
+          "hw9",
+          "quiz10"
         ]
       }
     ]
@@ -531,6 +551,7 @@
     ],
     "bridge": "Equal keys must hash equally; distinct keys may collide. Compare equality within the chosen bucket. After growing the bucket array, recompute each bucket from the new modulus. An old bucket number is insufficient.",
     "question": "If all keys hash to zero, what still works and what becomes expensive?",
+    "lectureFocus": "Use L26 to trace a collision and L27 to recompute a bucket after growth. Leave the trie questions in D11 and D12 for week 15.",
     "tasks": [
       {
         "title": "Study hash functions and resizing",
@@ -556,10 +577,11 @@
         ]
       },
       {
-        "title": "Inspect the NGrams input formats",
+        "title": "Parse one NGrams record and predict a two-year query",
         "minutes": 70,
         "refs": [
-          "p4a"
+          "p4a",
+          "quiz11"
         ]
       }
     ]
@@ -579,6 +601,7 @@
     ],
     "bridge": "An array heap keeps parent/child priority without sorting siblings. A year range, by contrast, needs ordered keys. For a word's relative frequency, divide its count by the corpus total for the same year, then sum weights only where appropriate.",
     "question": "A word occurs 20 times in each of two years whose totals are 100 and 400. What should its two plotted points be?",
+    "lectureFocus": "Use L20 to trace which child rises on removal. In the heap lab, do the paper trace first. Reserve the longer coding block for P4A.",
     "tasks": [
       {
         "title": "Trace heap operations and file parsing",
@@ -606,7 +629,8 @@
         "title": "Check textual and plotted year histories",
         "minutes": 65,
         "refs": [
-          "p4a"
+          "p4a",
+          "quiz12"
         ]
       }
     ]
@@ -631,6 +655,7 @@
     ],
     "bridge": "Use integer IDs for vertices and let one graph own adjacency lists. Store visited marks outside the graph so two queries do not interfere. In WordNet a word may occur in several synsets; begin from every matching ID.",
     "question": "Suppose two paths reach different synsets both containing the word span. At which level should a multiword query intersect results?",
+    "lectureFocus": "Follow the frontier in L21–22 and the cycle example in L25. Use a hand-drawn graph for the lab and save implementation time for WordNet.",
     "tasks": [
       {
         "title": "Study graph searches and DAG ordering",
@@ -650,7 +675,7 @@
         ]
       },
       {
-        "title": "Write the 4B design and build a tiny index",
+        "title": "Sketch word senses in 4B and implement one-word traversal in 4C",
         "minutes": 235,
         "refs": [
           "p4b",
@@ -658,10 +683,11 @@
         ]
       },
       {
-        "title": "Check a two-sense counterexample",
+        "title": "Run the week 13 checks and draw the two-sense example",
         "minutes": 80,
         "refs": [
-          "p4c"
+          "p4c",
+          "quiz13"
         ]
       }
     ]
@@ -684,6 +710,7 @@
     ],
     "bridge": "BFS minimises hops on an unweighted graph. Dijkstra finalises eligible distances using nonnegative edge costs and a priority queue. Kruskal accepts a cheap undirected edge only if it joins two components; its objective is total tree weight.",
     "question": "In a triangle with AB=2, AC=2 and BC=1, must a shortest-path tree from A be a minimum spanning tree?",
+    "lectureFocus": "Trace L23 and L24 on the same weighted graph. Compare the cost of one route with the total cost of connecting every vertex.",
     "tasks": [
       {
         "title": "Compare shortest paths and MSTs",
@@ -702,7 +729,7 @@
         ]
       },
       {
-        "title": "Finish single and multiword queries",
+        "title": "Intersect word sets and run all 4C checks",
         "minutes": 225,
         "refs": [
           "p4c"
@@ -712,7 +739,8 @@
         "title": "Check duplicates, missing words and senses",
         "minutes": 75,
         "refs": [
-          "p4c"
+          "p4c",
+          "quiz14"
         ]
       }
     ]
@@ -735,6 +763,7 @@
     ],
     "bridge": "A trie follows symbols along edges; a terminal mark differentiates a word from a mere prefix. For ranked hyponyms, first find eligible words, then sum raw counts in the interval, select k eligible words, and only then alphabetise the output.",
     "question": "Why can choosing the first k alphabetic candidates and sorting by frequency afterwards give a wrong answer?",
+    "lectureFocus": "Use L28 to distinguish a complete key from a prefix. Revisit the heap from L20 only after a full-sort version of P4D works.",
     "tasks": [
       {
         "title": "Study trie nodes and terminal markers",
@@ -763,7 +792,8 @@
         "title": "Contrast k=0, zero count and missing years",
         "minutes": 75,
         "refs": [
-          "p4d"
+          "p4d",
+          "quiz15"
         ]
       }
     ]
@@ -784,6 +814,7 @@
     ],
     "bridge": "Separate a data structure's internal representation from the guarantee made to its callers. In a design answer, state the workload before stating the bound: key lookup, ordered range queries and minimum extraction reward different choices.",
     "question": "An unordered lookup implementation is fast. What additional operation could justify a second ordered index?",
+    "lectureFocus": "Use L29 to check one design choice in P4. Try a review problem from L30 before looking at the explanation.",
     "tasks": [
       {
         "title": "Review design and the second midterm",
@@ -811,7 +842,8 @@
         "title": "Mark, correct and retry a transfer problem",
         "minutes": 175,
         "refs": [
-          "mid2"
+          "mid2",
+          "quiz16"
         ]
       }
     ]
@@ -835,10 +867,11 @@
     ],
     "bridge": "A stable sort preserves the input order among keys that compare equal. Test with tagged equal records rather than bare integers. For BYOW, separate an input command, the state update, and the rendering of the result.",
     "question": "What should be compared to verify that two deterministic runs match when their window layouts differ?",
+    "lectureFocus": "Follow one input event in L31. In L32–33, attach labels to equal keys and see which sorts keep them in order.",
     "tasks": [
       {
         "title": "Study the BYOW warm-up and basic sorts",
-        "minutes": 95,
+        "minutes": 135,
         "refs": [
           "l31",
           "l32",
@@ -846,16 +879,16 @@
         ]
       },
       {
-        "title": "Trace insertion sort with tagged records in D13 A",
-        "minutes": 80,
+        "title": "Trace D13 A, then compare insertion and merge on tagged records",
+        "minutes": 115,
         "refs": [
           "d13",
           "sort"
         ]
       },
       {
-        "title": "Write the game design and map contract",
-        "minutes": 225,
+        "title": "Trace the practice room, draft the 5A design and connect two rooms on paper",
+        "minutes": 150,
         "refs": [
           "p5a"
         ]
@@ -864,7 +897,8 @@
         "title": "Walk through one deterministic input sequence",
         "minutes": 80,
         "refs": [
-          "p5a"
+          "p5a",
+          "quiz17"
         ]
       }
     ]
@@ -887,6 +921,7 @@
     ],
     "bridge": "A partition promises an ordering relation across boundaries, not sorted partitions. Generated maps likewise have testable properties even when exact layouts vary. Keep the seed in the failing example so the same world can be inspected twice.",
     "question": "Why is a screenshot from one seed weak evidence that every room is reachable?",
+    "lectureFocus": "Pause L34 after a partition. Identify the unsorted regions, then use the decision tree from L35 to count comparisons.",
     "tasks": [
       {
         "title": "Analyse partitioning and lower bounds",
@@ -905,7 +940,7 @@
         ]
       },
       {
-        "title": "Generate rooms, walls and corridors",
+        "title": "Connect two fixed rooms before generating a seeded layout",
         "minutes": 255,
         "refs": [
           "p5b"
@@ -915,7 +950,8 @@
         "title": "Check connectivity over saved seeds",
         "minutes": 70,
         "refs": [
-          "p5b"
+          "p5b",
+          "quiz18"
         ]
       }
     ]
@@ -937,6 +973,7 @@
     ],
     "bridge": "An LSD radix pass must preserve the ordering established by earlier passes. A game save must preserve everything needed by later commands, including relevant randomness state or enough history to reproduce it.",
     "question": "How can two runs reveal incomplete game saving?",
+    "lectureFocus": "Use L36 to trace a single stable pass before combining bytes. Keep the rest of the coding block for saving and restoring a game.",
     "tasks": [
       {
         "title": "Trace stable digit passes",
@@ -954,17 +991,18 @@
         ]
       },
       {
-        "title": "Add menu, input, HUD and save/load",
+        "title": "Try the supplied controls, then build and check save/load",
         "minutes": 250,
         "refs": [
           "p5c"
         ]
       },
       {
-        "title": "Compare uninterrupted and resumed runs",
+        "title": "Run the week 19 checks and compare interrupted play",
         "minutes": 75,
         "refs": [
-          "p5c"
+          "p5c",
+          "quiz19"
         ]
       }
     ]
@@ -985,6 +1023,7 @@
     ],
     "bridge": "For an unweighted floor grid, record a predecessor when first discovering a cell during BFS. Reconstruct the path backwards, then replay it forwards. Keep path hints separate from terrain so erasing a hint cannot destroy a wall.",
     "question": "Two shortest routes tie. How can a test accept either route without weakening the requirement?",
+    "lectureFocus": "Use L37 to identify one person affected by a design choice. Take one suggestion from L38 and design a test that could disprove it.",
     "tasks": [
       {
         "title": "Study social implications and AI in engineering",
@@ -995,15 +1034,16 @@
         ]
       },
       {
-        "title": "Implement path preview and movement",
+        "title": "Reconstruct a BFS route, then preview and follow it",
         "minutes": 165,
         "refs": [
-          "p5c",
-          "graph"
+          "graph",
+          "hw7",
+          "p5c"
         ]
       },
       {
-        "title": "Finish chosen play features",
+        "title": "Finish play features and run all 5C checks",
         "minutes": 180,
         "refs": [
           "p5c"
@@ -1013,7 +1053,8 @@
         "title": "Write a design-impact reflection",
         "minutes": 55,
         "refs": [
-          "p5c"
+          "p5c",
+          "quiz20"
         ]
       }
     ]
@@ -1033,6 +1074,7 @@
     ],
     "bridge": "A prefix-free code represents symbols at leaves. A decoder can emit a symbol immediately when reaching a leaf, then restart at the root. A Huffman construction repeatedly joins two least frequent subtrees.",
     "question": "Given codes A=0, B=10, C=11, decode 01110. Why is the split unambiguous?",
+    "lectureFocus": "Use L39 to trace one merge and one decode. A drawing is enough for the lab before the game demonstration.",
     "tasks": [
       {
         "title": "Trace a prefix-code tree",
@@ -1060,7 +1102,8 @@
         "minutes": 95,
         "refs": [
           "p5a",
-          "p5c"
+          "p5c",
+          "quiz21"
         ]
       }
     ]
@@ -1080,6 +1123,7 @@
     ],
     "bridge": "A useful final response connects a workload to an invariant, an algorithm, and an observable test. Check the cost of the whole operation, including sorting the answer or copying returned values.",
     "question": "An index returns m results out of n records. What lower bound applies if the API must emit every result?",
+    "lectureFocus": "Use L40 to choose two topics for review. Solve those parts of HW10 without notes and save a continuous three-hour block for the final.",
     "tasks": [
       {
         "title": "Consolidate the course and review log",
@@ -1106,7 +1150,8 @@
         "title": "Mark, retry and write your course reflection",
         "minutes": 125,
         "refs": [
-          "final"
+          "final",
+          "quiz22"
         ]
       }
     ]

@@ -1,5 +1,5 @@
 import { mountGrader } from "./grading.js";
-import { allChecksPassed, completionMark, judgeId, paintCompletion } from "./completion.js";
+import { allChecksPassed, completionMark, isWrittenAssessment, judgeId, milestoneLabel, paintCompletion } from "./completion.js";
 import { checkLabel, checkStoragePrefix, questionRevisions, lectureCheck, mountLectureCheck, passedCheck, storeCheck } from "./lecture-check.js";
 import { catalog } from "./catalog.js";
 import { chapterForLecture, chapterLink, contents, readChapter } from "./textbook.js";
@@ -244,7 +244,8 @@ function ledger() {
 function progressCard() {
   const m = weeks.reduce((s, w) => s + minutes(w), 0),
     cnt = weeks.filter(complete).length,
-    p = percent(m, 10560);
+    total = weeks.length * 480,
+    p = cnt === weeks.length ? 100 : Math.min(99, percent(m, total));
   return (
     '<section class="panel"><div class="overline">Study record</div><h2>Course progress</h2><div class="progress-stat">' +
     p +
@@ -254,9 +255,9 @@ function progressCard() {
     p +
     '%"></span></div><p class="panel-note">' +
     cnt +
-    " of 22 weeks complete · " +
+    " of " + weeks.length + " weeks complete · " +
     dur(m) +
-    " of 176h</p>" +
+    " of " + dur(total) + "</p>" +
     ledger() +
     '<p style="margin-top:16px"><a class="text-link" href="#progress">View progress</a></p></section>'
   );
@@ -396,7 +397,7 @@ function home() {
     table(weeks.slice(start, start + 4))
   );
 }
-function resourceRecord(r) {
+function resourceRecord(r, week) {
   const heading = r.path ? r.short + " · " + r.title : r.title;
   return (
     '<div class="record"><div><h3>' +
@@ -407,22 +408,23 @@ function resourceRecord(r) {
     (r.weeks.length ? " · Week " + r.weeks.join(", ") : "") +
     '</p></div><div class="links">' +
     (r.group === "Lectures"
-      ? chapterLink(chapterForLecture(r, weeks), "Rust textbook") +
+      ? chapterLink(week ?? chapterForLecture(r, weeks), "Rust textbook") +
         '<a href="#check/' + r.id + '">' + checkLabel(r.id) + '</a>'
       : r.path
-        ? '<a href="' + materialRoute(r.path) + '">Rust material</a>'
+        ? '<a href="' + materialRoute(r.path) + '">' +
+          (r.group === "Course resources" ? "Open guide" : r.group === "Labs" ? "Trace & optional lab" : "Open " + esc(r.short)) + "</a>"
         : "") +
     r.links.map(([label, url]) => ext(label.startsWith("Ch. ") ? "Berkeley " + label : label, url)).join("") +
     "</div></div>"
   );
 }
-function records(ids) {
+function records(ids, week) {
   return (
     '<div class="list">' +
     ids
       .map((id) => resources[id])
       .filter(Boolean)
-      .map(resourceRecord)
+      .map((r) => resourceRecord(r, week))
       .join("") +
     "</div>"
   );
@@ -482,7 +484,7 @@ function library(isAssignments) {
         : "Watch a Berkeley lecture, try its one-question quick check, or open a Rust discussion sheet.",
     ) +
     filterBar(groups) +
-    items.map(resourceRecord).join("")
+    items.map((r) => resourceRecord(r)).join("")
   );
 }
 function weekPage(w) {
@@ -500,19 +502,21 @@ function weekPage(w) {
     '</p></section></div><section class="reader"><h2>Check your understanding</h2><p>' +
     esc(w.question) +
     "</p>" +
+    '<p>Save the last 10 minutes of the week for the quiz. ' + localLink(resources["quiz" + w.week], "Open this week’s quiz") + "</p>" +
     (inventory.has("coursework/quizzes/keys/w" + numbered(w.week) + ".md")
       ? '<a href="' +
         materialRoute("coursework/quizzes/keys/w" + numbered(w.week) + ".md") +
         '">Read your local reasoning notes</a>'
       : "") +
     '</section><div class="section-head"><h2>Resources for this week</h2></div><h3 class="resource-group">Berkeley lectures &amp; quick checks</h3>' +
-    records(w.lectures.map((n) => "l" + n)) +
+    '<p class="panel-note">' + esc(w.lectureFocus) + '</p>' +
+    records(w.lectures.map((n) => "l" + n), w.week) +
     (w.discussions.length
       ? '<h3 class="resource-group">Discussions</h3>' +
         records(w.discussions.map((n) => "d" + n))
       : "") +
     '<h3 class="resource-group">Local coursework</h3>' +
-    records([...w.assignments, "quiz" + w.week]) +
+    records(w.assignments) +
     (book
       ? '<h3 class="resource-group">The Rust Book</h3>' + records([book])
       : "") +
@@ -526,11 +530,13 @@ function weekPage(w) {
     "</div>"
   );
 }
-function gradeLabel(report) {
+function gradeLabel(report, item) {
+  if (report.milestone) return milestoneLabel(report);
+  const passedLabel = isWrittenAssessment(item) ? "Checkpoints passed" : "Completed";
   if (report.status === "error") return "Could not run checks";
   const label =
     {
-      passed: allChecksPassed(report) ? "Completed" : "Incomplete",
+      passed: allChecksPassed(report) ? passedLabel : "Incomplete",
       unanswered: "Awaiting answers",
       needs_work: "Needs work",
     }[report.status] || "Checked";
@@ -576,7 +582,7 @@ function progress(grades) {
         '<div class="record"><div>' +
         (item ? localLink(item, item.short + " · " + item.title) : esc(id)) +
         "</div><span>" +
-        esc(gradeLabel(report)) +
+        esc(gradeLabel(report, item)) +
         "</span></div>"
       );
     })
@@ -633,26 +639,26 @@ async function reader(path, token) {
   );
   const sep = workspace.startsWith("/") ? "/" : "\\",
     full = workspace + sep + path.replaceAll("/", sep);
-  const back = item?.weeks[0];
+  const weekLinks = (item?.weeks || []).map((n) =>
+    '<a class="secondary" href="' + wr(n) + '">Week ' + numbered(n) + '</a>'
+  ).join("");
+  const module = parts[1] === "labs" ? "src/" + item?.id + ".rs" : "src/lib.rs";
+  const sourcePath = family + "/" + module;
+  const copySource = item && inventory.has(sourcePath) && !["p4b", "p5a"].includes(item.id);
+  const copyPath = copySource ? workspace + sep + sourcePath.replaceAll("/", sep) : full;
   const body = path.endsWith(".md")
     ? markdown(source, path)
     : "<pre><code>" + esc(source) + "</code></pre>";
   return (
     '<div class="reader-tools"><div class="controls">' +
-    (back
-      ? '<a class="secondary" href="' +
-        wr(back) +
-        '">Week ' +
-        numbered(back) +
-        "</a>"
-      : "") +
+    weekLinks +
     '<a class="secondary" href="#' +
     (["lectures", "discussions", "guides"].includes(parts[1])
       ? "resources"
       : "assignments") +
     '">Browse materials</a><button class="secondary" data-copy="' +
-    esc(full) +
-    '">Copy file path</button>' +
+    esc(copyPath) +
+    '">' + (copySource ? "Copy " + esc(module) + " path" : "Copy file path") + "</button>" +
     (item?.group === "Lectures"
       ? '<a class="secondary" href="#check/' + item.id + '">' + checkLabel(item.id) + '</a>'
       : "") +
@@ -660,8 +666,10 @@ async function reader(path, token) {
       ? '<button class="primary" data-action="jump-grading">Open grader</button>'
       : "") +
     "</div><details><summary>Local files &amp; IDE path</summary><pre>" +
-    esc(full) +
-    '</pre><div class="file-list">' +
+    esc(copyPath) +
+    "</pre>" +
+    (copySource ? '<button class="secondary" data-copy="' + esc(full) + '">Copy handout path</button>' : "") +
+    '<div class="file-list">' +
     related
       .map(
         (p) =>
@@ -682,6 +690,7 @@ async function reader(path, token) {
 function receiveReport(unit, report) {
   const previous = gradeReports?.[unit];
   if (gradeReports && previous?.checked_at === report?.checked_at &&
+      previous?.milestone === report?.milestone &&
       previous?.status === report?.status && previous?.passed === report?.passed &&
       previous?.total === report?.total) return;
   gradeRevision++;
@@ -928,6 +937,11 @@ document.addEventListener("change", async (e) => {
   if (e.target.dataset.task) {
     const field = e.target.id,
       id = e.target.dataset.task;
+    // Merge another tab's last change even if its storage event is still queued.
+    try {
+      const raw = localStorage.getItem(KEY);
+      if (!saveFailed && raw) done = safeProgress(JSON.parse(raw));
+    } catch {}
     if (e.target.checked) done.add(id);
     else done.delete(id);
     save();
@@ -976,7 +990,21 @@ document.addEventListener("keydown", (e) => {
     else openSearch();
   }
 });
-window.addEventListener("hashchange", () => {
+function hasUnsavedAnswers() {
+  return !!main.querySelector(".grade-form[data-dirty], .grade-form[data-sending]");
+}
+window.addEventListener("beforeunload", (event) => {
+  if (main.isConnected && hasUnsavedAnswers()) {
+    event.preventDefault();
+    event.returnValue = true;
+  }
+});
+window.addEventListener("hashchange", (event) => {
+  if (main.isConnected && hasUnsavedAnswers() &&
+      !confirm("Leave this page with unsaved answers? Cancel to save a draft first.")) {
+    history.replaceState(null, "", event.oldURL);
+    return;
+  }
   document.body.classList.remove("menu-open");
   if (weeks && main.isConnected) render(true);
 });
@@ -999,10 +1027,11 @@ window.addEventListener("storage", (e) => {
       }
     }
   }
-  if (e.key === KEY && weeks && main.isConnected) {
+  if ((e.key === KEY || e.key === null) && weeks && main.isConnected) {
     try {
-      done = e.newValue ? safeProgress(JSON.parse(e.newValue)) : new Set();
-      render();
+      const currentRecord = localStorage.getItem(KEY);
+      done = currentRecord ? safeProgress(JSON.parse(currentRecord)) : new Set();
+      if (["home", "week", "schedule", "progress"].includes(route().split("/")[0])) render();
     } catch {}
   }
 });

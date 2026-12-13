@@ -1,22 +1,26 @@
 """Grade local Rust implementations or short written checkpoints."""
 import argparse
 from datetime import datetime, timezone
+import hashlib
 import json
 import os
+import re
 from pathlib import Path
 import subprocess
 import sys
 import tempfile
 from threading import Lock
 
-from grader.drills import UNITS, questions
+from grader.drills import HANDOUT_CHECKS, UNITS, questions
 from study import ROOT, prepare_workspace
 
 GRADER = ROOT / "grader"
 PRIVATE = ROOT / ".study"
 SUITES = json.loads((GRADER / "suites.json").read_text(encoding="utf8"))
 IDS = sorted(set(SUITES) | set(UNITS))
-REVISIONS = dict.fromkeys(("hw02", "quiz01", "quiz19", "quiz20", "d01", "d05", "d12", "d13", "p4b", "p5a"), 2)
+REVISIONS = dict.fromkeys(("hw02", "quiz01", "quiz19", "quiz20", "d01", "d05", "d12", "d13"), 2)
+REVISIONS.update(dict.fromkeys(("hw04", "hw08", "hw09", "p0", "p1", "p2", "p3", "p4a", "p4c", "p5c"), 2))
+REVISIONS.update(dict.fromkeys(HANDOUT_CHECKS, 3))
 CASE_SECONDS = 8
 _report_lock = Lock()
 
@@ -25,9 +29,16 @@ def read_report(path):
     # Windows can deny a read while a grader thread replaces this file.
     with _report_lock:
         report = json.loads(path.read_text(encoding="utf8"))
-    if isinstance(report, dict) and report.get("revision", 1) == REVISIONS.get(path.stem, 1):
-        return report
-    return None
+    if not isinstance(report, dict) or report.get("revision", 1) != REVISIONS.get(path.stem, 1):
+        return None
+    if "answer_digest" in report:
+        try:
+            saved = answer_file(path.stem).read_bytes()
+        except FileNotFoundError:
+            return None
+        if hashlib.sha256(saved).hexdigest() != report["answer_digest"]:
+            return None
+    return report
 
 
 def write_json(path, value):
@@ -66,17 +77,18 @@ def prepare_responses(unit, update=False):
     return path
 
 
-def written(unit):
-    path = prepare_responses(unit)
-    data = json.loads(path.read_text(encoding="utf-8-sig"))
+def written(unit, raw):
+    path = answer_file(unit)
+    data = json.loads(raw.decode("utf-8-sig"))
     if not isinstance(data, dict):
         raise ValueError("Expected a JSON object in " + str(path))
     cases = []
     for name, prompt, expected in questions(unit):
         item = data.get(name)
         response = item.get("response") if isinstance(item, dict) else None
-        status = ("unanswered" if response is None or response == "" else
-                  "passed" if str(response).strip() == str(expected) else "failed")
+        value = "" if response is None else str(response).strip()
+        correct = re.fullmatch(r"-?[0-9]{1,32}", value) and int(value) == expected
+        status = "unanswered" if not value else "passed" if correct else "failed"
         cases.append({"name": name, "status": status, "feedback": prompt if status != "passed" else ""})
     return cases
 
@@ -107,7 +119,7 @@ def output_tests(binary, project, groups):
     return cases
 
 
-def compiled_tests(unit):
+def compiled_tests(unit, milestone=False):
     crate = SUITES[unit]["crate"]
     project = ROOT / "coursework" / ("labs" if crate == "labs" else "assignments/" + crate)
     # One independent harness per suite. A broken project cannot block another one.
@@ -145,6 +157,11 @@ def compiled_tests(unit):
     if listing.returncode:
         raise ValueError("Could not list checks: " + listing.stderr)
     names = [s.removesuffix(": test") for s in listing.stdout.splitlines() if s.endswith(": test")]
+    if milestone:
+        selected = SUITES[unit]["milestone"]["checks"]
+        if not set(selected).issubset(names):
+            raise ValueError("The milestone and its contract tests are out of sync.")
+        names = selected
     if not names:
         raise ValueError("No contract tests discovered.")
     cases = []
@@ -160,19 +177,30 @@ def compiled_tests(unit):
     return cases
 
 
-def grade(unit):
+def grade(unit, *, milestone=False):
     entry = {"unit": unit, "revision": REVISIONS.get(unit, 1), "checked_at": datetime.now(timezone.utc).isoformat(), "cases": [],
              "review": SUITES[unit]["review"] if unit in SUITES else
              "Review the full written task separately: reasoning, proofs, design choices and original code."}
+    if milestone:
+        step = SUITES[unit]["milestone"]
+        entry["milestone"] = step["title"]
+        entry["week"] = step["week"]
+        entry["review"] = "Run all checks after finishing the remaining project requirements."
     try:
-        cases = compiled_tests(unit) if unit in SUITES else written(unit)
+        if unit in SUITES:
+            cases = compiled_tests(unit, milestone)
+        else:
+            raw = prepare_responses(unit).read_bytes()
+            entry["answer_digest"] = hashlib.sha256(raw).hexdigest()
+            cases = written(unit, raw)
         entry.update(cases=cases, passed=sum(c["status"] == "passed" for c in cases), total=len(cases))
         entry["status"] = ("passed" if entry["passed"] == len(cases) else
                            "unanswered" if all(c["status"] == "unanswered" for c in cases) else "needs_work")
     except (OSError, ValueError, subprocess.TimeoutExpired) as err:
         entry.update(status="error", error=str(err), passed=0, total=0)
     with _report_lock:
-        write_json(PRIVATE / "grades" / (unit + ".json"), entry)
+        folder = "milestones" if milestone else "grades"
+        write_json(PRIVATE / folder / (unit + ".json"), entry)
     return entry
 
 

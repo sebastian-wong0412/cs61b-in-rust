@@ -6,6 +6,17 @@ Use these checks as a second reader of your implementation. A passing check desc
 
 Start the dashboard with the [launcher for your platform](../README.md#download-and-start). Open a course unit and select **Open grader**, or use the unit picker under **My progress → Local grades**. For Rust, save your source in your IDE and click **Run checks**. For a written checkpoint, fill in the numbered responses and choose **Save draft** or **Grade answers**. The panel shows each check, compiler or timeout diagnostics, and the remaining manual review prompt. Return to the same unit to see its saved answers and latest report.
 
+### When a project spans two weeks
+
+| Project | First check | Full run also covers |
+| --- | --- | --- |
+| P2 · Week 3 | Fixed capacity, wraparound and moves | Resizing, equality and formatting |
+| P3 · Week 8 | Union-find and opening sites | Connectivity, fullness and backwash |
+| P4C · Week 13 | One-word reachability | Intersections across words |
+| P5C · Week 19 | Movement and save/load | Route previews and committed walks |
+
+Choose the week button in the panel for the first check. Its report is saved separately in `.study/milestones/`. Before the first full run, the dashboard shows a week number and the number of checks passed. Use **Run all checks** to update the assignment's completion mark. The CLI always runs the full suite.
+
 ## Optional CLI for Rust exercises
 
 From the directory containing `grade.py`, run:
@@ -30,7 +41,9 @@ python3 grade.py hw05
 
 The first command creates `.study/responses/hw05.json` and prints its location. Edit each `response` field in your IDE; leave the question IDs in place. Repeating preparation preserves existing responses. Run the second command to check them. You can also prepare all written sheets with `python3 grade.py --prepare all`.
 
-The written checks are **additional numeric exercises** for all 14 discussions, 22 weekly quizzes, both midterms, the final, the three theory homeworks and the P4B/P5A design stages. They use reproducible inputs. The original written prompts still require your own explanation or design review. Blank responses count as unanswered.
+HW05, HW07, HW10, both midterms, the final and the P4B and P5A design stages check numeric results from the numbered problems in their handouts. The 14 discussions and 22 quizzes use short follow-up questions. Blank responses count as unanswered. **Checkpoints passed** covers those numbers only. Review diagrams, code, proofs and design choices separately.
+
+When you save an edited response sheet, the dashboard hides its earlier result until you grade it again. If an update adds new questions, running `--prepare` again adds the missing fields and preserves earlier answers.
 
 ## Running a set and reading results
 

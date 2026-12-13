@@ -7,11 +7,7 @@ export function chapterLink(n, label) {
 }
 
 export function chapterForLecture(lecture, weeks) {
-  // Some Berkeley lectures preview a structure weeks before the Rust implementation.
-  const laterReading = { l5: 5, l6: 5, l7: 6, l9: 4 };
-  return laterReading[lecture.id] ?? weeks.find(
-    (week) => week.lectures.includes(Number(lecture.id.slice(1))),
-  ).week;
+  return weeks.find((week) => week.lectures.includes(Number(lecture.id.slice(1)))).week;
 }
 
 export function contents(weeks) {
