@@ -1,6 +1,6 @@
-# Algorithm studio
+# Seven short algorithm labs
 
-These short Rust labs accompany lectures between the larger assignments. Open the root Cargo.toml and work in the corresponding src module.
+Start with the drawing or example in your weekly plan. If you want to implement the algorithm, open the course `Cargo.toml` in your IDE. Each lab tells you which file to edit and how to test it.
 
 - [Array min-heap](heap.md)
 - [Traversal, predecessors & DAGs](graph.md)

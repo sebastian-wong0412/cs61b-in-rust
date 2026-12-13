@@ -173,19 +173,19 @@ def compiled_tests(unit, milestone=False):
                           "feedback": "" if passed else (check.stdout + check.stderr)[-2500:]})
         except subprocess.TimeoutExpired:
             cases.append({"name": name, "status": "timeout",
-                          "feedback": f"Check exceeded {CASE_SECONDS}s. Inspect termination and operation costs."})
+                          "feedback": f"This check ran for more than {CASE_SECONDS} seconds. Look for a loop that never stops or a step that repeats too much work."})
     return cases
 
 
 def grade(unit, *, milestone=False):
     entry = {"unit": unit, "revision": REVISIONS.get(unit, 1), "checked_at": datetime.now(timezone.utc).isoformat(), "cases": [],
              "review": SUITES[unit]["review"] if unit in SUITES else
-             "Review the full written task separately: reasoning, proofs, design choices and original code."}
+             "These checks cover the numbers. Go back to your written answers and check each explanation, drawing and piece of code."}
     if milestone:
         step = SUITES[unit]["milestone"]
         entry["milestone"] = step["title"]
         entry["week"] = step["week"]
-        entry["review"] = "Run all checks after finishing the remaining project requirements."
+        entry["review"] = "This result covers one week. When you finish the remaining steps, choose Run all checks."
     try:
         if unit in SUITES:
             cases = compiled_tests(unit, milestone)

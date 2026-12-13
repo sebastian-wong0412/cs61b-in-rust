@@ -1,23 +1,25 @@
 # Shortest paths & spanning trees
 
-Open the root Cargo.toml in your Rust-capable IDE. Edit `coursework/labs/src/weighted.rs`. Use `cargo check -p cs61b-labs` while working. Write local examples or unit tests beside the code.
+Do the paper exercise during your weekly study block. You can stop there. The coding exercise is optional, and the grader checks the code only.
 
-## In the weekly study block
+## Start on paper
 
-Trace the three weighted edges below. Mark the shortest-path tree and a minimum spanning tree on separate copies. The full implementation below is an optional programming lab. Its grader checks the entire implementation whenever you choose to attempt it.
+Draw two copies of the triangle below. Mark the shortest routes from A on one. On the other, mark the cheapest way to connect A, B and C.
 
-## Predict before coding
+## Try this example
 
-Draw edges A–B 2, A–C 2, B–C 1 and an isolated D. Predict distances from A and whether a spanning tree on all four vertices exists.
+Draw roads A–B costing 2, A–C costing 2 and B–C costing 1. Add D with no roads. What is the distance from A to each town? Can a tree connect all four?
 
-## Implement
+## Optional Rust exercise
 
-Implement the two functions in weighted.rs. Use Reverse and BinaryHeap for Dijkstra. Compute an MST with Kruskal and a fresh union-find (or Prim). Treat repeated undirected edges as independent candidates. Represent an unreachable distance as None.
+Open `coursework/labs/src/weighted.rs` in your IDE. Add your own tests in that file. To check that the code compiles, use `cargo check -p cs61b-labs` from the course folder.
 
-## Check by hand and in your IDE
+Write both functions. Use `BinaryHeap` with `Reverse` for Dijkstra. For the minimum spanning tree, use Kruskal with a new union-find or use Prim. If two roads share their endpoints, consider both. Use `None` for a town you can't reach.
 
-For A,B,C the costs from A are 0,2,2. MST total is 3. With isolated D the MST result is None. Also check equal weights and a zero-weight edge.
+## Check your answer
 
-## Explain your result
+From A the distances to A, B and C are 0, 2 and 2. Connecting just those towns costs 3. With D included, the spanning tree result is `None`. Also try ties and a road that costs zero.
 
-Explain the invariant when settling a vertex. Compare V−1 accepted edges with the number of edges examined by Kruskal.
+## How much work did you do?
+
+When can Dijkstra be sure a distance won't improve? Kruskal keeps V − 1 edges in a connected graph. Can it examine more than that?

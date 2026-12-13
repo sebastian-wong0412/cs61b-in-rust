@@ -37,7 +37,7 @@ pub struct Percolation {
     side: usize,
     open: Vec<bool>,
     count: usize,
-    // Add the connectivity state your design needs here.
+    // Choose how to track which open squares are connected.
 }
 
 impl Percolation {
@@ -57,13 +57,13 @@ impl Percolation {
         self.open[row * self.side + col]
     }
     pub fn open(&mut self, row: usize, col: usize) {
-        todo!("connect open neighbors")
+        todo!("Connect this square to its open neighbors")
     }
     pub fn is_full(&mut self, row: usize, col: usize) -> bool {
-        todo!("connected to open top")
+        todo!("Can water reach this square from the top row?")
     }
     pub fn percolates(&mut self) -> bool {
-        todo!("open top-to-bottom path")
+        todo!("Can water reach the bottom row from the top?")
     }
 }
 

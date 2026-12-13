@@ -1,23 +1,25 @@
 # A Unicode scalar trie
 
-Open the root Cargo.toml in your Rust-capable IDE. Edit `coursework/labs/src/trie.rs`. Use `cargo check -p cs61b-labs` while working. Write local examples or unit tests beside the code.
+Do the paper exercise during your weekly study block. You can stop there. The coding exercise is optional, and the grader checks the code only.
 
-## In the weekly study block
+## Start on paper
 
-Draw the four words below. Mark terminal nodes and list the completions of one prefix. The full implementation below is an optional programming lab. Its grader checks the entire implementation whenever you choose to attempt it.
+Draw the four words below. Mark terminal nodes and list the completions of one prefix.
 
-## Predict before coding
+## Try this example
 
-Insert car, cart, cat and café on paper. Mark where each complete word ends. Predict the result for the prefix ca.
+Insert `car`, `cart`, `cat` and `café` on paper. Mark the end of each word. Which words begin with `ca`? In what order should they appear?
 
-## Implement
+## Optional Rust exercise
 
-Implement insertion, membership and prefix completion in trie.rs. Accept the empty string as a key, use char edges, preserve words on reinsertion and return lexicographic completions. The input is already normalised; do not silently change case.
+Open `coursework/labs/src/trie.rs` in your IDE. Add your own tests in that file. To check that the code compiles, use `cargo check -p cs61b-labs` from the course folder.
 
-## Check by hand and in your IDE
+Store one Rust `char` per edge. Write the methods for adding a word, testing whether a complete word exists and finding completions in alphabetical order by `char`. Keep the case and spelling exactly as given. Inserting a word twice must leave the same set of words. Accept the empty string too.
 
-After inserting café and cat, contains("ca") is false and completions("caf") contains café. Inserting the empty string changes contains("") without creating a child.
+## Check your answer
 
-## Explain your result
+Store `café` and `cat`. Now `contains("ca")` should be false, while `completions("caf")` should include `café`. Adding `""` should change `contains("")` without adding a child.
 
-State the cost in the number of scalar values and the visited output subtree. What does using sorted child maps cost compared with a fixed alphabet array?
+## How much work did you do?
+
+How many characters do you read to find a prefix? How many more nodes do you visit to collect its completions? Compare keeping children in a sorted map with reserving an array entry for every possible character.

@@ -1,23 +1,25 @@
 # Stable radix passes
 
-Open the root Cargo.toml in your Rust-capable IDE. Edit `coursework/labs/src/radix.rs`. Use `cargo check -p cs61b-labs` while working. Write local examples or unit tests beside the code.
+Do the paper exercise during your weekly study block. You can stop there. The coding exercise is optional, and the grader checks the code only.
 
-## In the weekly study block
+## Start on paper
 
-Give equal keys different labels and trace the two byte passes. Check the label order after each pass. The full implementation below is an optional programming lab. Its grader checks the entire implementation whenever you choose to attempt it.
+Give equal keys different labels and trace the two byte passes. Check the label order after each pass.
 
-## Predict before coding
+## Try this example
 
-Keys 0x0102, 0x0002 and 0x0101 have two bytes each. Attach a unique letter to each record and hand-simulate both passes.
+Give the keys `0x0102`, `0x0002` and `0x0101` different labels. Sort them by the low byte first, then the high byte. Which two keys tie on the first pass? Do they stay in order?
 
-## Implement
+## Optional Rust exercise
 
-Implement pass in radix.rs with 256 counts, starting offsets and temporary storage. A record advances the output cursor for its byte bucket exactly once. The supplied sort runs low byte then high byte.
+Open `coursework/labs/src/radix.rs` in your IDE. Add your own tests in that file. To check that the code compiles, use `cargo check -p cs61b-labs` from the course folder.
 
-## Check by hand and in your IDE
+Write `pass`. Count how many records have each of the 256 possible byte values. Use those counts to find the first output slot for each group. Each time you place a record, advance that group's next slot by one. The supplied sort calls your function twice, low byte first.
 
-Input [(258,'a'),(2,'b'),(257,'c'),(2,'d')] must end as [(2,'b'),(2,'d'),(257,'c'),(258,'a')]. Check stability after the first pass separately.
+## Check your answer
 
-## Explain your result
+Try `[(258,'a'), (2,'b'), (257,'c'), (2,'d')]`. The final order should be `[(2,'b'), (2,'d'), (257,'c'), (258,'a')]`. Check the order of the labels after the first pass too.
 
-Account for R counters and N records on one pass. Explain why this algorithm falls outside a lower bound on comparison-only sorting.
+## How much work did you do?
+
+For R possible digits and N records, how much work and storage does one pass need? Which step would a comparison-only sorting algorithm be unable to use?

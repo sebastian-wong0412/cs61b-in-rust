@@ -15,19 +15,19 @@ impl NGrams {
         Err("4A: implement NGrams::read to query your corpus".into())
     }
     pub fn counts(&self, _word: &str, _first: i32, _last: i32) -> Counts {
-        todo!("Select the inclusive range from the requested word's series")
+        todo!("Find this word's counts from the first year through the last")
     }
     pub fn weights(&self, _word: &str, _first: i32, _last: i32) -> Weights {
-        todo!("Normalize each observed year by its corpus total")
+        todo!("Divide each recorded count by that year's total word count")
     }
     pub fn summed_weights(&self, _words: &[&str], _first: i32, _last: i32) -> Weights {
-        todo!("Add per-word weights for matching years")
+        todo!("For each year, add the weights of the requested words")
     }
 }
 
 #[derive(Default)]
 pub struct WordNet {
-    // 4B: decide which indices to build before changing this type.
+    // In 4B, decide which lookups you need before adding fields here.
 }
 
 impl WordNet {
@@ -35,7 +35,7 @@ impl WordNet {
         Err("4C: implement WordNet::read to query senses".into())
     }
     pub fn common(&self, _words: &[&str]) -> BTreeSet<String> {
-        todo!("Intersect reachable vocabularies across query words")
+        todo!("Keep the words you can reach from every query word")
     }
 }
 
@@ -46,7 +46,7 @@ pub fn popular(
     _last: i32,
     _k: usize,
 ) -> Vec<String> {
-    todo!("Implement the 4D selection and final display order")
+    todo!("Select the words using the rules in 4D, then list them alphabetically")
 }
 
 #[cfg(test)]

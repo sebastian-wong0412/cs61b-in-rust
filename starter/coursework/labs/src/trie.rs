@@ -8,12 +8,12 @@ pub struct Trie {
 
 impl Trie {
     pub fn insert(&mut self, _word: &str) {
-        todo!("Walk Unicode scalar values")
+        todo!("Follow or add one edge per char, then mark the end of the word")
     }
     pub fn contains(&self, _word: &str) -> bool {
-        todo!("Check the final terminal flag")
+        todo!("Check whether the path ends at a complete word")
     }
     pub fn completions(&self, _prefix: &str) -> Vec<String> {
-        todo!("Visit the selected subtree")
+        todo!("Collect the words that begin with this prefix")
     }
 }

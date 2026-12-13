@@ -95,11 +95,11 @@ export async function mountGrader(panel, receiveReport) {
     "<p>" +
     (written
       ? state.handout
-        ? "Use the numbered problems above. These checks cover numeric results. Review code, diagrams and arguments separately."
+        ? "Use your answers to the numbered problems above. Enter whole numbers here. Check your code, diagrams and reasoning separately."
         : "Try these short follow-up questions after the worksheet. Save a draft or check your answers."
       : milestone
-        ? "Save your code in your IDE. The week button checks just this step. Run all checks to update the project grade."
-        : "Save your Rust changes in your IDE, then run the checks against your local files.") +
+        ? "Save your code in your IDE. Use the week button to check how far you’ve got. Choose Run all checks when you finish the project stage."
+        : "Save your code in your IDE, then choose Run checks. You'll see a result for each test here.") +
     '</p><form class="grade-form">' +
     fields +
     '<div class="controls">' +

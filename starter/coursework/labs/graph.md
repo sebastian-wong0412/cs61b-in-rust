@@ -1,23 +1,25 @@
 # Traversal, predecessors & DAGs
 
-Open the root Cargo.toml in your Rust-capable IDE. Edit `coursework/labs/src/graph.rs`. Use `cargo check -p cs61b-labs` while working. Write local examples or unit tests beside the code.
+Do the paper exercise during your weekly study block. You can stop there. The coding exercise is optional, and the grader checks the code only.
 
-## In the weekly study block
+## Start on paper
 
-Trace the BFS queue on the diamond below. Circle the first predecessor of vertex 3. Keep this diagram for WordNet and P5C. The full implementation below is an optional programming lab. Its grader checks the entire implementation whenever you choose to attempt it.
+Draw the arrows in the example. Circle the first vertex that leads you to 3. Keep this drawing for WordNet and P5C.
 
-## Predict before coding
+## Try this example
 
-Use adjacency lists [[1,2],[3],[3],[]]. Write the queue after every discovery in BFS from 0. Count the number of times 3 enters the queue.
+Each list in `[[1,2], [3], [3], []]` gives one vertex's outgoing neighbors. Start BFS at 0 and draw the queue after each discovery. How many times does 3 enter the queue?
 
-## Implement
+## Optional Rust exercise
 
-In graph.rs implement shortest_hops and topological_order. A path includes both endpoints. Return None for absent vertices or unreachable targets. Check an empty DAG, a disconnected DAG and a directed cycle. Break BFS ties in listed neighbour order. Any valid topological order is acceptable.
+Open `coursework/labs/src/graph.rs` in your IDE. Add your own tests in that file. To check that the code compiles, use `cargo check -p cs61b-labs` from the course folder.
 
-## Check by hand and in your IDE
+Write `shortest_hops` and `topological_order`. A path includes both endpoints. Visit neighbors in the order given to break ties. Return `None` if an endpoint is missing or the target can't be reached. For the ordering, try an empty graph, a disconnected graph with no cycles and a graph with a directed cycle. Any valid topological order is fine.
 
-0→3 yields [0,1,3]. 2→2 yields [2]. 3→0 yields None. Every edge u→v in a returned topological order must place u before v.
+## Check your answer
 
-## Explain your result
+From 0 to 3, expect `[0, 1, 3]`. From 2 to itself, expect `[2]`. From 3 to 0, expect `None`. In a topological order, check that u comes before v for every arrow u → v.
 
-Give time and auxiliary-space bounds in V and E. Why can a vertex safely be marked visited on first discovery in BFS?
+## How much work did you do?
+
+With V vertices and E edges, how much time and extra space do you need? Why is it safe for BFS to mark a vertex the first time it finds it?

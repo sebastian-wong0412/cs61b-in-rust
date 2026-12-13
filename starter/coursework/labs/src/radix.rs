@@ -1,7 +1,7 @@
-/// Stable single pass over byte 0 (low) or 1 (high) of unsigned 16-bit keys.
-/// The identifier travels with its key. Precondition: byte < 2.
+/// Sort by one byte of each u16 key. Byte 0 is the low byte and byte 1 is the high byte.
+/// Keep each label with its key. Preserve the original order when the chosen bytes tie.
 pub fn pass(_records: &mut [(u16, char)], _byte: u8) {
-    todo!("Count, prefix-sum, scatter")
+    todo!("Count the bytes, find each group's starting position, then place the records")
 }
 
 pub fn sort(records: &mut [(u16, char)]) {

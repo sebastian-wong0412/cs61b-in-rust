@@ -24,16 +24,16 @@ impl<T> ArrayDeque<T> {
         self.slots.len()
     }
     pub fn push_front(&mut self, value: T) {
-        todo!("front insertion")
+        todo!("Make this value the new first item")
     }
     pub fn push_back(&mut self, value: T) {
-        todo!("back insertion")
+        todo!("Make this value the new last item")
     }
     pub fn pop_front(&mut self) -> Option<T> {
-        todo!("front removal")
+        todo!("Remove and return the first item, or return None")
     }
     pub fn pop_back(&mut self) -> Option<T> {
-        todo!("back removal")
+        todo!("Remove and return the last item, or return None")
     }
     pub fn front(&self) -> Option<&T> {
         self.get(0)
@@ -42,7 +42,7 @@ impl<T> ArrayDeque<T> {
         self.len.checked_sub(1).and_then(|i| self.get(i))
     }
     pub fn get(&self, index: usize) -> Option<&T> {
-        todo!("logical index")
+        todo!("Find the item at index, counting from the front")
     }
     pub fn iter(&self) -> impl Iterator<Item = &T> {
         (0..self.len).map(move |i| self.get(i).expect("occupied logical slot"))
@@ -51,12 +51,12 @@ impl<T> ArrayDeque<T> {
 
 impl<T: PartialEq> PartialEq for ArrayDeque<T> {
     fn eq(&self, other: &Self) -> bool {
-        todo!("logical equality")
+        todo!("Compare the items in order, starting at the front of each deque")
     }
 }
 
 impl<T: fmt::Display> fmt::Display for ArrayDeque<T> {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        todo!("format logical order")
+        todo!("Print the items from front to back")
     }
 }

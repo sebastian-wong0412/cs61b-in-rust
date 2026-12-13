@@ -8,7 +8,7 @@ impl MinHeap {
         &self.items
     }
     pub fn push(&mut self, _value: i32) {
-        todo!("Place at the end; repair the path toward the root")
+        todo!("Add the item at the end, then check it against its parent")
     }
     pub fn pop_min(&mut self) -> Option<i32> {
         todo!("Remove the root and repair the heap")

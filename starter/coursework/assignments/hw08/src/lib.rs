@@ -1,7 +1,7 @@
 use std::collections::hash_map::RandomState;
 use std::hash::{BuildHasher, Hash};
 
-/// Separate chaining. Empty buckets exist even when the map contains no entries.
+/// Each bucket holds a list of entries. An empty map still has buckets.
 pub struct ChainMap<K, V, S = RandomState> {
     buckets: Vec<Vec<(K, V)>>,
     entries: usize,
@@ -44,7 +44,7 @@ impl<K: Eq + Hash, V, S: BuildHasher> ChainMap<K, V, S> {
     }
 
     pub fn insert(&mut self, _key: K, _value: V) -> Option<V> {
-        todo!("Replace an old value or insert a new key; consider the new load")
+        todo!("Update or add the key, then check whether the table needs to grow")
     }
 
     pub fn clear(&mut self) {

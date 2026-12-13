@@ -1,23 +1,25 @@
 # Stability & three-way partitioning
 
-Open the root Cargo.toml in your Rust-capable IDE. Edit `coursework/labs/src/sort.rs`. Use `cargo check -p cs61b-labs` while working. Write local examples or unit tests beside the code.
+Do the paper exercise during your weekly study block. You can stop there. The coding exercise is optional, and the grader checks the code only.
 
-## In the weekly study block
+## Start on paper
 
-In week 17 trace insertion sort on the tagged records. In week 18 draw the three groups for a repeated pivot. The full implementation below is an optional programming lab. Its grader checks the entire implementation whenever you choose to attempt it.
+In week 17 trace insertion sort on the tagged records. In week 18 draw the three groups for a repeated pivot.
 
-## Predict before coding
+## Try this example
 
-Label equal keys in [(2,'a'),(1,'x'),(2,'b')]. Which properties can be seen after sorting the keys alone?
+Sort `[(2,'a'), (1,'x'), (2,'b')]` by number. If you covered the letters, could you tell whether the two 2s switched places?
 
-## Implement
+## Optional Rust exercise
 
-Implement the three APIs in sort.rs. Stable insertion sort compares keys only. Partition returns the half-open equal interval, including when empty. Quicksort chooses an input pivot and skips the equal region in its recursive calls.
+Open `coursework/labs/src/sort.rs` in your IDE. Add your own tests in that file. To check that the code compiles, use `cargo check -p cs61b-labs` from the course folder.
 
-## Check by hand and in your IDE
+Write `insertion_sort`, `partition` and `quicksort`. For insertion sort, compare only the numbers and keep ties in their original order. For partition, return the start and the exclusive end of the group equal to the pivot. If no item matches, the two indices should be equal. In quicksort, pick a pivot from the input and skip the equal group when you recurse.
 
-The insertion result is [(1,'x'),(2,'a'),(2,'b')]. Partition [3,2,3,1,3] by 3 with two elements on the left and three in the equal range. Try empty, all equal and presorted input.
+## Check your answer
 
-## Explain your result
+Insertion sort should give `[(1,'x'), (2,'a'), (2,'b')]`. Partition `[3, 2, 3, 1, 3]` around 3. You should have two smaller items followed by three equal items. Also try empty, all-equal and already sorted inputs.
 
-Count comparisons on increasing and decreasing inputs. Give an example of a poor pivot rule and relate the comparison lower bound to permutations.
+## How much work did you do?
+
+Count comparisons for increasing and decreasing inputs. Which pivot choice can make quicksort especially slow? How many different input orders does a comparison sort have to distinguish?

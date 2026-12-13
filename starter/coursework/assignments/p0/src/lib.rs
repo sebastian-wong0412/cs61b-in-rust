@@ -82,12 +82,12 @@ impl World {
             return false;
         }
         let (from, to) = (self.index(x, y), self.index(nx, ny));
-        // First exercise: permit moves into Air only and preserve the entire Cell.
+        // For now, move the whole Cell only if its destination is Air.
         let _ = (from, to);
         false
     }
     fn update(&mut self, x: usize, y: usize) {
-        // A working baseline for the display. Replace it with move_into in Milestone 1.
+        // This lets you see sand fall. Replace it with move_into in Milestone 1.
         if self.cell(x, y).kind == Material::Sand
             && y + 1 < self.height
             && self.cell(x, y + 1).kind == Material::Air
@@ -99,7 +99,7 @@ impl World {
         }
     }
     pub fn color(&self, x: usize, y: usize) -> &'static str {
-        // Milestone 3: distinguish fresh and fading fire.
+        // In Milestone 3, change the color when the fire starts to fade.
         match self.cell(x, y).kind {
             Material::Air => "#15252e",
             Material::Wall => "#7b8991",

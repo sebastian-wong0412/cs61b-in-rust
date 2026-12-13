@@ -9,19 +9,19 @@ pub struct Node {
 }
 
 pub fn count(head: &Link, target: i32) -> usize {
-    todo!("Task A")
+    todo!("Count how many nodes hold the target")
 }
 
 pub fn clip_ends<T>(items: &mut Vec<T>) {
-    todo!("Task B")
+    todo!("Remove the first and last items, even if there are fewer than two")
 }
 
 pub fn letter_counts(text: &str) -> HashMap<char, usize> {
-    todo!("Task C")
+    todo!("Count each letter, keeping uppercase and lowercase separate")
 }
 
 pub fn double_nodes(head: &mut Link) {
-    todo!("Task D")
+    todo!("Double each value without changing the links")
 }
 
 #[cfg(test)]

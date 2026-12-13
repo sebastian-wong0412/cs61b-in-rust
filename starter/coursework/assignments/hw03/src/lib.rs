@@ -15,14 +15,14 @@ pub fn from_slice(values: &[i32]) -> Link {
 }
 
 pub fn add_in_place(head: &mut Link, delta: i32) {
-    todo!("HW03: recurse through borrowed nodes")
+    todo!("Add delta to each existing node using recursion")
 }
 
 pub fn added_copy(head: &Link, delta: i32) -> Link {
-    todo!("HW03: construct a separate chain")
+    todo!("Build a new list with delta added to each value")
 }
 
-/// Milestone 3. Diagnose the planted defect with a conditional breakpoint.
+/// In Milestone 3, set a conditional breakpoint to find the counting bug.
 pub fn count_matches(head: &Link, target: i32) -> usize {
     match head {
         None => 0,

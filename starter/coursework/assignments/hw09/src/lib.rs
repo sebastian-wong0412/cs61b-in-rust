@@ -49,18 +49,18 @@ impl<T: Ord> RedBlackSet<T> {
     }
 
     pub fn insert(&mut self, _key: T) {
-        todo!("Use root.take(), return a repaired subtree and make the root black")
+        todo!("Try root.take() before inserting, then make the new root black")
     }
 
-    /// Rotate a subtree whose right child is red; return its new root.
+    /// Rotate left when the right child is red. Return the new root.
     pub fn rotate_left(_root: Box<Node<T>>) -> Box<Node<T>> {
-        todo!()
+        todo!("Move the right child up and preserve the middle subtree")
     }
     pub fn rotate_right(_root: Box<Node<T>>) -> Box<Node<T>> {
-        todo!()
+        todo!("Move the left child up and preserve the middle subtree")
     }
     pub fn flip_colors(_root: &mut Node<T>) {
-        todo!()
+        todo!("Flip the colors of the parent and both children")
     }
 }
 

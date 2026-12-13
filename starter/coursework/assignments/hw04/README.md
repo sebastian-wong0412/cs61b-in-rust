@@ -1,22 +1,24 @@
-# HW 04 · Local timed coding rehearsal
+# HW04 · Four short coding problems
 
-Set a 40-minute timer for four short contracts, then use five minutes for your own regression tests. These are original local counterparts to the four named SP26 practice tasks. Hidden campus prompts and scoring are replaced by an inspectable self-check.
+Give yourself 40 minutes for these four functions and five more minutes to run your own tests. These are local practice problems based on the topics in Berkeley's timed exercise.
 
 **Study budget** · 45 minutes in Week 7 plus 10 minutes of review
 
 ## Set up
 
-In IDEA with Rust support, open the course Cargo workspace and find `coursework/assignments/hw04`. Edit `src/lib.rs` there. From the repository root use `cargo test -p cs61b-hw04` for starter smoke checks and `cargo test -p cs61b-hw04 -- --ignored` to run the published exercise examples once you reach their milestones. Incomplete milestones deliberately panic or fail those examples. Add your own tests alongside them.
+Open `coursework/assignments/hw04/src/lib.rs` in your IDE. Use the Run button beside a test to try it. A test marked `#[ignore]` is skipped until you enable it. You can remove that line locally when you are ready to try the test.
 
-## Work through the assignment
+To run the tests from the course folder, use `cargo test -p cs61b-hw04`. Add `-- --ignored` to run the skipped tests. You can also use **Open grader** on this page to check your saved code.
 
-1. **Count.** Return how many list values equal the target. Empty input gives zero. For 2 → 7 → 2 and target 2 the answer is two. Traverse without modifying nodes.
-2. **Clip ends.** Mutate a Vec by dropping its first and last elements. [A, B, C, D] becomes [B, C]. Lengths 0, 1 and 2 all finish empty. Support elements that do not implement Clone.
-3. **Letter count.** Count Unicode alphabetic scalar values in a HashMap. Keep case distinctions and ignore nonletters. “a A! a” yields two lowercase a values and one uppercase A. Missing letters have no entry.
-4. **IntList double.** Multiply each stored integer by two in place, keeping the topology identical. Assume arithmetic fits in i32. A None link is valid.
+## What each function should do
 
-## Evidence of completion
+1. In `count`, return the number of times the target appears. For `2 → 7 → 2` with target 2, return 2. An empty list gives 0. Leave the list unchanged.
+2. In `clip_ends`, remove the first and last items from a vector. For example, `[A, B, C, D]` becomes `[B, C]`. A vector with zero, one or two items should end up empty. Your code must work even if the items can't be cloned.
+3. In `letter_counts`, visit each `char` and count it in a `HashMap` if `is_alphabetic()` is true. In `"a A! a"`, lowercase a occurs twice and uppercase A once. Ignore spaces, punctuation and other nonletters. Only include letters you saw.
+4. In `double_nodes`, double the integer in each existing node. Keep every link in place. An empty list is valid. Assume the results fit in `i32`.
 
-Before running the provided examples, write down four predictions and add one independent edge test per task. Self-score one point each for contract, edge behavior and correct ownership on each task (12 total). Record the missed contract and retry a variant a week later.
+## When time is up
+
+Write down what you expect from each example before running it. Add one boundary case per function. Give yourself one point each for the usual case, the boundary case and correct ownership, up to 12 total. Pick one mistake and try a similar input next week.
 
 [Berkeley source](https://sp26.datastructur.es/homeworks/hw04/)

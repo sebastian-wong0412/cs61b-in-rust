@@ -453,7 +453,7 @@ function schedule() {
     title(
       "Spring 2026",
       "Course schedule",
-      "Each week has four study blocks totalling eight hours. Open a week for its lectures, Rust bridge and local coursework.",
+      "Plan for four study blocks each week, eight hours in all. Open a week to see what to watch, read and try in Rust.",
     ) +
     filterBar(phases) +
     table(weeks.filter((w) => filter === "All" || w.phase === filter))
@@ -480,7 +480,7 @@ function library(isAssignments) {
       "Course materials",
       isAssignments ? "Assignments" : "Resource library",
       isAssignments
-        ? "Open an English brief, then implement and test it in your local IDE. Project letters identify milestones in a shared crate."
+        ? "Open an assignment to see where to start. Write your Rust code in your IDE. Parts of the same project share a folder, so keep your earlier work."
         : "Watch a Berkeley lecture, try its one-question quick check, or open a Rust discussion sheet.",
     ) +
     filterBar(groups) +
@@ -496,7 +496,7 @@ function weekPage(w) {
     dur(minutes(w)) +
     " / 8h</span></div>" +
     taskList(w) +
-    '</section><section class="panel"><div class="overline">Weekly reading</div><h2>The Rust connection</h2><p>' +
+    '</section><section class="panel"><div class="overline">Weekly reading</div><h2>What to try in Rust</h2><p>' +
     esc(w.bridge) +
     '</p><p class="book-entry">' + chapterLink(w.week, "Read textbook chapter " + w.week) +
     '</p></section></div><section class="reader"><h2>Check your understanding</h2><p>' +
@@ -591,7 +591,7 @@ function progress(grades) {
     title(
       "Personal study record",
       "My progress",
-      "Check off study blocks as you finish them. Completed time is the planned duration of those blocks.",
+      "Check off a block when you finish it. The hours below come from the schedule. They don’t measure how long you had the page open.",
     ) +
     '<div class="dashboard-grid">' +
     progressCard() +
@@ -618,7 +618,7 @@ function workspacePage() {
     esc(workspace) +
     '</pre><button class="secondary" data-copy="' +
     esc(workspace) +
-    '">Copy workspace path</button><h2>Study locally</h2><ol><li>Open the week plan, read the Rust textbook chapter and try a quick check after each lecture.</li><li>Follow an assignment link to its brief and examples.</li><li>Edit the assigned Rust module in your IDE. From the root, run <code>cargo check --workspace</code> or the package command in the brief.</li><li>Mark the study block complete once you can explain your result.</li></ol><h2>Your files</h2><p>Write code and answers under <code>coursework/</code>. Git ignores this entire local workspace. The original templates live under <code>starter/</code>. Browser progress and exported backups stay on your device.</p></section>'
+    '">Copy workspace path</button><h2>Study locally</h2><ol><li>Open the week plan, read the Rust textbook chapter and try a quick check after each lecture.</li><li>Follow an assignment link to its brief and examples.</li><li>Edit the file named in the instructions and save it. Back here, choose <strong>Open grader</strong> to test your work. You can also run <code>cargo check --workspace</code> from the course folder.</li><li>Mark the study block complete once you can explain your result.</li></ol><h2>Your files</h2><p>Write code and answers under <code>coursework/</code>. Git ignores this entire local workspace. The original templates live under <code>starter/</code>. Browser progress and exported backups stay on your device.</p></section>'
   );
 }
 async function reader(path, token) {

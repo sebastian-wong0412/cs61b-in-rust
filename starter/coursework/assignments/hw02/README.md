@@ -1,10 +1,10 @@
 # HW02 · Loops and strings
 
-**Week 1 · 60 minutes.** Bring the Run button and prediction habit from HW01. You will print a picture, change its size, label letters and return a new word. Open `src/main.rs` in your IDE and click Run beside `main`. The sample calls are supplied. Edit the four function bodies in `src/lib.rs`.
+**Week 1 · 60 minutes.** We'll print a triangle, make it taller, and then work with words. Start in `coursework/assignments/hw02`. Open `src/main.rs` and click **Run** beside `main` to try the sample calls. Write your four functions in `src/lib.rs`.
 
 ## Warm-up · What stays on one line? (5 minutes)
 
-In `main`, try `print!("sun");` followed by `println!("rise");`. Predict the number of lines and run it. Next try this loop:
+Try `print!("sun");` followed by `println!("rise");` in `main`. Will you see one line or two? Run it to find out. Then try this loop.
 
 ```rust
 for _ in 0..3 {
@@ -17,11 +17,21 @@ The range visits 0, 1 and 2. The underscore means the body does not need the cou
 
 ## 1 · Five rows (10 minutes)
 
-Implement `star_triangle_5()`. Print five right-aligned rows. Each has width five, with spaces on the **left** and stars on the right. The first row has four spaces and one star. The fifth row has five stars. Begin with the first and last lines. You may use five print statements for this first version.
+Write `star_triangle_5()`. Print the picture below, with exactly five characters on each line. Count the spaces **before** the first star. You can use five print statements for now.
+
+```text
+    *
+   **
+  ***
+ ****
+*****
+```
 
 ## 2 · Any height (15 minutes)
 
-Implement `star_triangle(rows)`. Draw the three-column case below. Under it, write the number of spaces and stars in each row. Which count goes up by one? Which goes down? Use those counts in a loop. To give each row a number, try `for row in 1..=3 { println!("{}", row); }` in `main`. The `=` includes 3, so the output is 1, 2, 3 on separate lines. Now use `rows` for the upper bound. Height zero prints no rows.
+Now write `star_triangle(rows)`. This time you won't know the height in advance. For a height of three, how many spaces and stars belong on each row? Which number goes up by one? Which goes down?
+
+Try `for row in 1..=3 { println!("{}", row); }` in `main`. You'll see 1, 2 and 3 on separate lines because `..=` includes the last number. Use `rows` as your upper limit. Each line should be `rows` characters wide. If `rows` is zero, print nothing.
 
 ```text
   *
@@ -31,11 +41,13 @@ Implement `star_triangle(rows)`. Draw the three-column case below. Under it, wri
 
 ## 3 · Count down as you read (15 minutes)
 
-Implement `print_indexed(word)`. For `"owl"`, print `o2w1l0` on one line. Keep the letters in reading order. For example, `print!("{}{}", 'z', 7);` writes `z7` without starting a new line. A letter's number is how many letters follow it. Inputs contain only ASCII letters, so `word.len()` gives the number of letters. Use `for letter in word.chars()` to visit them. A mutable counter can start at the length and decrease inside the loop. Try one letter and the empty word.
+Write `print_indexed(word)`. After each letter, print how many letters are still to come. For `"owl"`, there are two letters after o, one after w, and none after l. The output is `o2w1l0` on one line.
+
+**Hint.** `print!("{}{}", 'z', 7);` prints `z7` without starting a new line. All inputs here are ASCII letters, so `word.len()` counts the letters. Try `for letter in word.chars()` and a mutable counter. Should you decrease it before or after you print? Test one letter and an empty word.
 
 ## 4 · Build a new word (15 minutes)
 
-Implement `double_up(word)`. Return the new text so another caller can use it. For `"go"` the result is `"ggoo"`. Here are the two string operations you need:
+Write `double_up(word)`. This time the caller needs a string back. For `"go"`, return `"ggoo"`. Try these two operations before writing your loop.
 
 ```rust
 let mut label = String::new();

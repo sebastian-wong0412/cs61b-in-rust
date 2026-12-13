@@ -1,22 +1,24 @@
-# HW 01 · First build, first repair
+# HW01 · Why does the trip home have a different length?
 
-A delivery bot measures the distance between two integer positions. A teammate reports that a journey from 2 to 7 has distance zero. Reproduce their observation, repair the function in Rust, and leave another developer enough evidence to trust the change.
+A robot travels from 7 to 2. Our program says it went 5 units. On the way back, the same program says it went 0 units! Let's find out why.
 
 **Study budget** · 45 minutes in Week 1
 
 ## Set up
 
-In IDEA with Rust support, open the course Cargo workspace and find `coursework/assignments/hw01`. Edit `src/lib.rs` there. From the repository root use `cargo test -p cs61b-hw01` for starter smoke checks and `cargo test -p cs61b-hw01 -- --ignored` to run the published exercise examples once you reach their milestones. Incomplete milestones deliberately panic or fail those examples. Add your own tests alongside them.
+Open `coursework/assignments/hw01/src/lib.rs` in your IDE. Use the Run button beside a test to try it. A test marked `#[ignore]` is skipped until you enable it. You can remove that line locally when you are ready to try the test.
 
-## Work through the assignment
+To run the tests from the course folder, use `cargo test -p cs61b-hw01`. Add `-- --ignored` to run the skipped tests. You can also use **Open grader** on this page to check your saved code.
 
-1. In IDEA, find the test named `descending_coordinates`, predict its result and run it. Use the terminal to repeat it with `cargo test -p cs61b-hw01 descending_coordinates`.
-2. Run the ignored ascending test. Write down the two numbers in the assertion failure and the source line where they differ. Set a breakpoint inside `distance`. Step through both input orders and inspect the signed intermediate value.
-3. Implement the mathematical contract for **all** i32 coordinates. The answer is an unsigned distance. Reversing the endpoints must preserve it. Equal endpoints produce zero; the endpoints i32::MIN and i32::MAX have distance u32::MAX.
-4. Add tests for equality, reversed signs, and the extreme endpoints. Keep the repair and regression tests in your editable coursework folder. If you cloned with Git, run `git check-ignore coursework/assignments/hw01/src/lib.rs` from the root to confirm the work stays local.
+## Try both directions
 
-## Evidence of completion
+1. Find `descending_coordinates`. What do you expect `distance(7, 2)` to return? Run just that test. The command for running it on its own is `cargo test -p cs61b-hw01 descending_coordinates`.
+2. Enable `ascending_coordinates` and run it. Read the two numbers in the failure message. Which one did your code return? Set a breakpoint in `distance` and step through both calls. What happens to the signed difference before the conversion to `u32`?
+3. Fix `distance`. It should return the distance between **any** two `i32` positions as a `u32`. Swapping the positions must give the same answer.
+4. Add tests for equal positions, positions on opposite sides of zero and the two ends of the `i32` range. If you cloned the course, `git check-ignore coursework/assignments/hw01/src/lib.rs` should print the path. That means Git will leave your solution out of commits.
 
-Run the original and new tests. Explain why both `(b - a).abs() as u32` and a saturating subtraction break part of this contract. Record the exact command you used to rerun only the regression in your local notes.
+## Did you fix both bugs?
+
+Run both original tests and your new ones. Try the smallest and largest possible inputs together. Why might `(b - a).abs() as u32` fail before the cast? What information can saturating subtraction lose? Save the command for rerunning the test that caught the bug.
 
 [Berkeley source](https://sp26.datastructur.es/homeworks/hw01/)

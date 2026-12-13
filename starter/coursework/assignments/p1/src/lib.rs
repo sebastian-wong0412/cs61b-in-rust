@@ -28,7 +28,7 @@ impl<T> LinkedDeque<T> {
     pub fn is_empty(&self) -> bool {
         self.len == 0
     }
-    // Supplied arena bookkeeping. The endpoint operations decide which links to repair.
+    // These helpers manage slots. Your push and pop methods update the links.
     fn allocate(&mut self, node: Node<T>) -> usize {
         if let Some(index) = self.free.pop() {
             self.slots[index] = Some(node);
@@ -46,28 +46,28 @@ impl<T> LinkedDeque<T> {
     }
 
     pub fn push_front(&mut self, value: T) {
-        todo!("front insertion")
+        todo!("Make this value the new first item")
     }
     pub fn push_back(&mut self, value: T) {
-        todo!("back insertion")
+        todo!("Make this value the new last item")
     }
     pub fn pop_front(&mut self) -> Option<T> {
-        todo!("front removal")
+        todo!("Remove and return the first item, or return None")
     }
     pub fn pop_back(&mut self) -> Option<T> {
-        todo!("back removal")
+        todo!("Remove and return the last item, or return None")
     }
     pub fn front(&self) -> Option<&T> {
-        todo!("read head")
+        todo!("Borrow the first item or return None")
     }
     pub fn back(&self) -> Option<&T> {
-        todo!("read tail")
+        todo!("Borrow the last item or return None")
     }
     pub fn get(&self, index: usize) -> Option<&T> {
-        todo!("iterative traversal")
+        todo!("Follow the links in a loop to find the item at index")
     }
     pub fn get_recursive(&self, index: usize) -> Option<&T> {
-        todo!("recursive traversal")
+        todo!("Find the same item using recursion")
     }
     pub fn iter(&self) -> Iter<'_, T> {
         Iter {
@@ -85,6 +85,6 @@ pub struct Iter<'a, T> {
 impl<'a, T> Iterator for Iter<'a, T> {
     type Item = &'a T;
     fn next(&mut self) -> Option<Self::Item> {
-        todo!("follow one link")
+        todo!("Return the current item and advance to the next node")
     }
 }

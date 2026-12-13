@@ -23,7 +23,7 @@ impl Tile {
     }
 }
 
-/// Coordinates start at the lower left. The backing vector is row-major.
+/// The lower left is (0, 0). The vector stores one row at a time.
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub struct Grid {
     width: usize,
@@ -81,7 +81,7 @@ pub struct Game {
     pub message: String,
 }
 impl Game {
-    /// Starter scene for testing the adapter. Replace this stage in 5B.
+    /// Use this practice room to try the controls. Replace it in 5B.
     pub fn generate(seed: u64) -> Self {
         let mut grid = Grid::new(36, 22);
         for y in 4..16 {
@@ -125,10 +125,10 @@ impl Game {
     }
 
     pub fn tick(&mut self) {
-        // 5C: consume a single legal step from the committed route.
+        // In 5C, take one step along the chosen path if the move is still legal.
     }
 
-    /// Return a versioned description of this session.
+    /// Save enough to resume this game. Include the format version.
     pub fn save(&self) -> Result<String, String> {
         Err("5C: implement the save format".into())
     }

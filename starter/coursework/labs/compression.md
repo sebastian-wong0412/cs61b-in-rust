@@ -1,23 +1,25 @@
 # Prefix coding & decoding
 
-Open the root Cargo.toml in your Rust-capable IDE. Edit `coursework/labs/src/compression.rs`. Use `cargo check -p cs61b-labs` while working. Write local examples or unit tests beside the code.
+Do the paper exercise during your weekly study block. You can stop there. The coding exercise is optional, and the grader checks the code only.
 
-## In the weekly study block
+## Start on paper
 
-Draw a three-leaf tree, encode a word and decode it by hand. Stop once you can explain when to return to the root. The full implementation below is an optional programming lab. Its grader checks the entire implementation whenever you choose to attempt it.
+Draw a three-leaf tree, encode a word and decode it by hand. Stop once you can explain when to return to the root.
 
-## Predict before coding
+## Try this example
 
-Combine weights 2, 3 and 5 using the Huffman rule. Give one valid code and its weighted bit cost. Ties may yield different codes.
+A occurs twice, B three times and C five times. Draw a Huffman tree. Give one code for each symbol. How many bits would you need for all ten symbols? Ties can give you more than one valid tree.
 
-## Implement
+## Optional Rust exercise
 
-Implement decode in compression.rs. Use the provided Tree with leaves as bytes. Deterministically handle empty input, a single-symbol tree and an incomplete final code. On paper build a matching encoder table by walking the tree and write a round-trip example.
+Open `coursework/labs/src/compression.rs` in your IDE. Add your own tests in that file. To check that the code compiles, use `cargo check -p cs61b-labs` from the course folder.
 
-## Check by hand and in your IDE
+Write `decode` using the supplied `Tree`. Each leaf holds a byte. Try an empty input, a tree with just one symbol and a message that stops partway through the last symbol. Draw an encoding table for your tree, then encode a word and decode it again.
 
-For branches A=0, B=10, C=11, 01110 decodes to ACB. The input 01 ends in an unfinished branch and returns Err. For a single leaf, two false bits decode to two copies; a true bit is invalid.
+## Check your answer
 
-## Explain your result
+Try A = 0, B = 10 and C = 11. Then `01110` should give ACB. The string `01` stops inside the tree, so return `Err`. If the tree has just one leaf, two `false` bits mean two copies of its symbol. A `true` bit is invalid in that tree.
 
-How many bit decisions does decoding take? How would a byte-packed file tell padding from payload?
+## How much work did you do?
+
+How many bits did you read? If you pack the bits into whole bytes, how will the decoder know which bits at the end are just padding?

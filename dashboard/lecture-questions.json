@@ -1,6 +1,6 @@
 {
   "l1": {
-    "prompt": "What does this program print?",
+    "prompt": "What will you see in the Run window?",
     "code": "fn main() {\n    println!(\"Hello, world!\");\n}",
     "choices": [
       {
@@ -13,13 +13,13 @@
       },
       {
         "label": "Hello, world!",
-        "feedback": "The text inside the quotes is the message. println! writes it and starts a new line.",
+        "feedback": "println! prints the words between the quotes and starts a new line.",
         "correct": true
       }
     ]
   },
   "l2": {
-    "prompt": "What age is printed after the particle has one birthday?",
+    "prompt": "The particle starts at age 4. What age does the program print after one birthday?",
     "code": "struct Particle { age: i32 }\nfn main() {\n    let mut grain = Particle { age: 4 };\n    grain.age += 1;\n    println!(\"{}\", grain.age);\n}",
     "choices": [
       {
@@ -29,7 +29,7 @@
       {
         "label": "5",
         "correct": true,
-        "feedback": "The field starts at 4. Adding one changes the stored age to 5."
+        "feedback": "The assignment adds one to the old age, so the stored age changes from 4 to 5."
       },
       {
         "label": "1",
@@ -38,12 +38,12 @@
     ]
   },
   "l3": {
-    "prompt": "You move a vector from names into saved. Which line can you add next?",
+    "prompt": "You move a vector from names to saved. Which line can you add next?",
     "code": "let names = vec![\"Ada\", \"Lin\"];\nlet saved = names;",
     "choices": [
       {
         "label": "println!(\"{}\", saved.len());",
-        "feedback": "saved now owns the vector and can read its length. The move did not copy its elements.",
+        "feedback": "The vector now belongs to saved. You can ask saved for its length. Moving it didn't copy the items.",
         "correct": true
       },
       {
@@ -57,11 +57,11 @@
     ]
   },
   "l4": {
-    "prompt": "A function should remove the last item. You suspect it removes the first instead. Which test can tell those behaviors apart?",
+    "prompt": "A function should remove the last item, but it might be removing the first. Which test would catch that bug?",
     "choices": [
       {
         "label": "Start with [4, 9], remove once and check that [4] remains.",
-        "feedback": "Removing the last item leaves [4]. Removing the first leaves [9], so the expected sequence distinguishes the two behaviors.",
+        "feedback": "If you remove the last item from [4, 9], you get [4]. Removing the first leaves [9]. Now the two outcomes are easy to tell apart.",
         "correct": true
       },
       {
@@ -75,7 +75,7 @@
     ]
   },
   "l5": {
-    "prompt": "A recursive sum adds the first number to the sum of the remaining numbers. Which result for the empty slice makes the sum of [4] equal to 4?",
+    "prompt": "To sum a slice, you add the first number to the sum of the rest. What should an empty slice contribute so that [4] sums to 4?",
     "choices": [
       {
         "label": "4",
@@ -87,13 +87,13 @@
       },
       {
         "label": "0",
-        "feedback": "The final call contributes zero, so the single-element case becomes 4 + 0.",
+        "feedback": "After the 4, there's nothing left to add. The final call gives you 0, so you get 4 + 0.",
         "correct": true
       }
     ]
   },
   "l6": {
-    "prompt": "A singly linked list has head A, and A points to B. After removing A, what should the list's head contain?",
+    "prompt": "A is the first node in a list and points to B. You remove A. What should the head point to now?",
     "choices": [
       {
         "label": "None, because A was the head.",
@@ -101,7 +101,7 @@
       },
       {
         "label": "The former next link of A, which points to B.",
-        "feedback": "Transfer A's next link into the head. For a one-node list the same operation naturally installs None.",
+        "feedback": "Follow A's next link. Here it leads to B. If A had been the only node, the link would have been None.",
         "correct": true
       },
       {
@@ -111,7 +111,7 @@
     ]
   },
   "l7": {
-    "prompt": "A four-slot ring holds A and B in slots 1 and 2. It has room to prepend X. Which change preserves the order X, A, B?",
+    "prompt": "A and B are in slots 1 and 2 of a four-slot ring. How can you add X at the front so the order becomes X, A, B?",
     "choices": [
       {
         "label": "Overwrite slot 1 with X and keep 1 as the head.",
@@ -123,18 +123,18 @@
       },
       {
         "label": "Put X in slot 0 and make 0 the head.",
-        "feedback": "Slot 0 is just before the old head. A and B stay in place and the new logical length is three.",
+        "feedback": "Slot 0 comes just before A. Put X there and make it the new head. A and B can stay where they are.",
         "correct": true
       }
     ]
   },
   "l8": {
-    "prompt": "A full four-slot deque has the physical layout shown. After growing it, you choose slot 0 as the new head. What belongs in the first four slots?",
+    "prompt": "The four slots below are full. You grow the deque and put the new head at slot 0. What goes in the first four slots?",
     "code": "slot:    0  1  2  3\nvalue:   B  C  D  A\nhead:             ^",
     "choices": [
       {
         "label": "A, B, C, D",
-        "feedback": "Read from the old head and wrap at the end. Copying in that order preserves the sequence seen by the caller.",
+        "feedback": "Start reading at the old head. Wrap around when you reach the last slot. The items should come out in that same order after the move.",
         "correct": true
       },
       {
@@ -148,7 +148,7 @@
     ]
   },
   "l9": {
-    "prompt": "A Rust trait requires len(&self). Which default method can work for both an array deque and a linked deque using only that requirement?",
+    "prompt": "A trait gives you just len(&self). Which method can you write once for both array and linked deques?",
     "choices": [
       {
         "label": "front(), by reading slot zero",
@@ -156,7 +156,7 @@
       },
       {
         "label": "is_empty(), by checking whether self.len() == 0",
-        "feedback": "Every implementation can report its length. No knowledge of its storage layout is needed.",
+        "feedback": "If the length is zero, the deque is empty. You don't need to know how it stores the items.",
         "correct": true
       },
       {
@@ -166,7 +166,7 @@
     ]
   },
   "l10": {
-    "prompt": "Two deques both yield red, blue in iteration order. Their head indices differ. Under sequence equality, which observation should decide the result?",
+    "prompt": "Two deques both give you red, then blue, but start at different slots. If equality means “same items in the same order,” what should you check?",
     "choices": [
       {
         "label": "Both deques allocated the same capacity.",
@@ -178,13 +178,13 @@
       },
       {
         "label": "Both iterators end together and each pair of values matches.",
-        "feedback": "This compares the logical sequences and works across storage layouts.",
+        "feedback": "Compare one pair at a time. If every pair matches and both iterators finish together, the deques have the same contents.",
         "correct": true
       }
     ]
   },
   "l11": {
-    "prompt": "Jobs normally sort by ID. One report must sort them by ascending duration and break ties by ID. Where should this report's ordering live?",
+    "prompt": "Jobs usually sort by ID. One report needs shorter jobs first, with ties broken by ID. Where should you put that rule?",
     "choices": [
       {
         "label": "In a new global ordering by duration alone.",
@@ -192,7 +192,7 @@
       },
       {
         "label": "In the report's sort key, using (duration, id).",
-        "feedback": "Tuple keys compare duration first and then ID. Other callers can keep their usual ordering.",
+        "feedback": "A pair like (duration, id) compares the duration first. Only a tie brings the ID into play. Other reports can still sort by ID.",
         "correct": true
       },
       {
@@ -202,11 +202,11 @@
     ]
   },
   "l12": {
-    "prompt": "A long test fails when a deque wraps around. You want a shorter regression test. Which sequence should you keep?",
+    "prompt": "A long deque test fails when the array wraps around. You want a shorter test for that same bug. Which calls should you keep?",
     "choices": [
       {
         "label": "A reduced sequence that still fails the same assertion for the same reason.",
-        "feedback": "Keep the failure observable while removing irrelevant steps. Then record the expected logical sequence.",
+        "feedback": "Try removing one step at a time and rerun the test. Keep the shortest version you find that still shows the original failure.",
         "correct": true
       },
       {
@@ -220,11 +220,11 @@
     ]
   },
   "l13": {
-    "prompt": "One loop makes two complete passes over n elements. Another visits each of the n elements five times. How does the work grow?",
+    "prompt": "One loop reads n items twice. Another reads each item five times. How does the amount of work grow as n increases?",
     "choices": [
       {
         "label": "Both are Θ(n).",
-        "feedback": "The visit counts are 2n and 5n. The constants change the count but not its growth rate.",
+        "feedback": "The loops make 2n and 5n visits. Double n and both counts double.",
         "correct": true
       },
       {
@@ -238,7 +238,7 @@
     ]
   },
   "l14": {
-    "prompt": "A union-find starts with six singleton sets. After union(0,1), union(2,3), union(0,2), which pair must share a component regardless of tie-breaking?",
+    "prompt": "Start with six separate sites. Call union(0,1), union(2,3) and union(0,2). Which pair will be connected no matter which root wins a tie?",
     "choices": [
       {
         "label": "3 and 4",
@@ -250,17 +250,17 @@
       },
       {
         "label": "1 and 3",
-        "feedback": "The final union joins the component containing 0 and 1 with the one containing 2 and 3.",
+        "feedback": "The last union joins the group containing 0 and 1 with the group containing 2 and 3. They now share a root.",
         "correct": true
       }
     ]
   },
   "l15": {
-    "prompt": "A vector starts with capacity 1 and doubles each time it is full. How many existing elements move during growth from capacity 1 through capacity 16? Exclude the newly inserted elements.",
+    "prompt": "An array starts with one slot and doubles when it fills up. By the time it grows to 16 slots, how many old items have you moved? Leave out new items.",
     "choices": [
       {
         "label": "15",
-        "feedback": "The four growths move 1 + 2 + 4 + 8 existing elements.",
+        "feedback": "You moved 1, then 2, then 4, then 8 old items. Add those four numbers.",
         "correct": true
       },
       {
@@ -274,7 +274,7 @@
     ]
   },
   "l16": {
-    "prompt": "A recursive function scans its slice and then recurses on both halves, stopping at length one. A length-8 input incurs 8 visits at the root. How many visits do the two length-4 calls make together during their own scans?",
+    "prompt": "A function scans eight items, then calls itself on each half. How many items do the two calls on four items scan in total? Count only those two calls.",
     "choices": [
       {
         "label": "4",
@@ -282,7 +282,7 @@
       },
       {
         "label": "8",
-        "feedback": "The two slices each contain four elements. The scans at that level total 4 + 4, just as the root scanned eight.",
+        "feedback": "Each call reads four items. At that level you read 4 + 4 = 8 items.",
         "correct": true
       },
       {
@@ -292,7 +292,7 @@
     ]
   },
   "l17": {
-    "prompt": "A BST map receives keys 7, 2, 9, 2. The last insertion supplies a new value. If inserting an existing key updates it, what is the final size?",
+    "prompt": "Insert 7, 2, 9 and 2 into a BST map. The last insertion changes the value for 2. How many keys are in the map now?",
     "choices": [
       {
         "label": "4",
@@ -304,13 +304,13 @@
       },
       {
         "label": "3",
-        "feedback": "The keys are 2, 7 and 9. The second insertion at 2 updates the same map entry.",
+        "feedback": "The keys are 2, 7 and 9. The last call updates an existing entry.",
         "correct": true
       }
     ]
   },
   "l18": {
-    "prompt": "In a 2–3 tree, inserting 6 into a root leaf containing 2 and 4 temporarily produces three keys. Which key becomes the new root when the leaf splits?",
+    "prompt": "A 2–3 tree has a single node holding 2 and 4. You insert 6. When the node splits, which key becomes the root?",
     "choices": [
       {
         "label": "2",
@@ -318,7 +318,7 @@
       },
       {
         "label": "4",
-        "feedback": "Promote the median. The left child contains 2 and the right child contains 6.",
+        "feedback": "Move the middle key up. The smaller key, 2, goes on the left and 6 goes on the right.",
         "correct": true
       },
       {
@@ -328,11 +328,11 @@
     ]
   },
   "l19": {
-    "prompt": "A BST node 4 has right child 8, and 8 has left child 6. After a left rotation at 4, where does 6 belong?",
+    "prompt": "A BST has 4 at the root, 8 to its right and 6 to the left of 8. You rotate left at 4. Where does 6 go?",
     "choices": [
       {
         "label": "As the right child of 4.",
-        "feedback": "The new root is 8, with 4 on its left. Putting 6 to the right of 4 keeps the in-order sequence 4, 6, 8.",
+        "feedback": "Now 8 is the root with 4 on its left. Since 6 is between them, it goes to the right of 4.",
         "correct": true
       },
       {
@@ -346,7 +346,7 @@
     ]
   },
   "l20": {
-    "prompt": "A zero-based array stores a binary min-heap. Which of these layouts is a valid heap, even though its keys are not fully sorted?",
+    "prompt": "Which array could hold a min-heap? Start numbering slots at 0.",
     "choices": [
       {
         "label": "[1, 8, 3, 4]",
@@ -358,17 +358,17 @@
       },
       {
         "label": "[1, 5, 3, 8]",
-        "feedback": "Parent 1 is no larger than 5 or 3, and parent 5 is no larger than 8. Siblings need not be sorted.",
+        "feedback": "The root 1 is smaller than both 5 and 3. The only other parent, 5, is smaller than 8. Siblings can be in either order.",
         "correct": true
       }
     ]
   },
   "l21": {
-    "prompt": "DFS uses a Vec as a stack and visits a vertex when it pops it. Vertex 0 has unvisited neighbors 1 and 2. To visit 1 next, in which order should you push them?",
+    "prompt": "You run DFS with a Vec as a stack. You visit a vertex when you pop it. At vertex 0 you find neighbors 1 and 2. In what order should you push them to visit 1 next?",
     "choices": [
       {
         "label": "Push 2, then 1.",
-        "feedback": "The last item pushed is the first popped. This matches a recursive traversal that explores neighbor 1 first.",
+        "feedback": "The last item you push comes out first. Push 1 last to see it next.",
         "correct": true
       },
       {
@@ -382,7 +382,7 @@
     ]
   },
   "l22": {
-    "prompt": "A directed graph has 10,000 vertices and about two outgoing edges per vertex. The main operation scans one vertex's neighbors. Which representation fits this workload?",
+    "prompt": "A graph has 10,000 vertices. Most have about two arrows leaving them. You often need to list the neighbors of one vertex. How would you store the graph?",
     "choices": [
       {
         "label": "A full matrix scanned one row at a time.",
@@ -390,7 +390,7 @@
       },
       {
         "label": "One vector of outgoing neighbors per vertex.",
-        "feedback": "A scan visits only the listed neighbors. The whole graph needs space proportional to vertices plus edges.",
+        "feedback": "Go straight to that vertex's list. With two outgoing edges, you only read two neighbor IDs.",
         "correct": true
       },
       {
@@ -400,7 +400,7 @@
     ]
   },
   "l23": {
-    "prompt": "Dijkstra's frontier contains an entry for A at distance 8. Later a route of cost 5 to A is found. After processing the entry at 5, what should happen when the old entry at 8 is popped?",
+    "prompt": "Dijkstra's queue has a route to A costing 8. You later find and process a route costing 5. What should you do when the entry for 8 comes out?",
     "choices": [
       {
         "label": "Replace the distance to A with 8.",
@@ -412,17 +412,17 @@
       },
       {
         "label": "Skip it because 8 exceeds A's recorded distance of 5.",
-        "feedback": "The old heap entry represents a superseded route. Relax edges from the best live distance.",
+        "feedback": "Compare 8 with the best cost you have for A. You've already tried the cheaper route, so there's no reason to repeat the work at cost 8.",
         "correct": true
       }
     ]
   },
   "l24": {
-    "prompt": "An undirected triangle has edge weights AB = 1, BC = 2 and AC = 3. Which edges does Kruskal keep?",
+    "prompt": "A triangle has undirected edges AB = 1, BC = 2 and AC = 3. Which edges does Kruskal keep?",
     "choices": [
       {
         "label": "AB and BC",
-        "feedback": "They are the two cheapest edges and connect all three vertices without a cycle.",
+        "feedback": "The two cheapest edges already connect all three vertices. Adding the third would make a cycle.",
         "correct": true
       },
       {
@@ -436,7 +436,7 @@
     ]
   },
   "l25": {
-    "prompt": "A build requires A before B and B before C. A new rule requires C before A. What should a topological scheduler report?",
+    "prompt": "A has to finish before B, and B before C. Someone adds a rule that C must finish before A. Can you put all three tasks in a valid order?",
     "choices": [
       {
         "label": "The only valid order is A, B, C.",
@@ -444,7 +444,7 @@
       },
       {
         "label": "No ordering satisfies all the rules.",
-        "feedback": "Every element of the cycle would need to come before itself if you follow the requirements around.",
+        "feedback": "Whichever task you try first, another one has to come before it. The three arrows form a cycle.",
         "correct": true
       },
       {
@@ -454,7 +454,7 @@
     ]
   },
   "l26": {
-    "prompt": "Two ASCII keys, Cat and cat, compare equal in a custom Rust key type. How must its Hash implementation treat them when using the same hasher settings?",
+    "prompt": "Your Rust map treats Cat and cat as equal keys. With the same hasher settings, what must be true of their hashes?",
     "choices": [
       {
         "label": "They must occupy different buckets to retain both spellings.",
@@ -466,13 +466,13 @@
       },
       {
         "label": "They must hash equally, for example by hashing the same lowercase bytes.",
-        "feedback": "Hash-based lookup relies on equal keys producing equal hashes. Distinct keys are still allowed to collide.",
+        "feedback": "Looking up cat should lead you to the same place as inserting Cat. Equal keys must have equal hashes. Different keys can still collide.",
         "correct": true
       }
     ]
   },
   "l27": {
-    "prompt": "Keys with hashes 1 and 5 both occupy bucket 1 when the bucket count is 4. Using hash modulo bucket count, where should they go after growing to 8 buckets?",
+    "prompt": "Hashes 1 and 5 both give bucket 1 with four buckets. Use the remainder after division by the bucket count. Where do they go when you double the count to eight?",
     "choices": [
       {
         "label": "Both stay in bucket 1.",
@@ -480,7 +480,7 @@
       },
       {
         "label": "They go to buckets 1 and 5, respectively.",
-        "feedback": "Recompute each bucket with the new count. Previously colliding keys can separate after growth.",
+        "feedback": "Try 1 % 8 and 5 % 8. The two keys now belong in different buckets.",
         "correct": true
       },
       {
@@ -490,11 +490,11 @@
     ]
   },
   "l28": {
-    "prompt": "A trie contains artist but nobody has inserted art. A search can follow a, r, t successfully. What must the trie check before reporting that art is a stored word?",
+    "prompt": "You stored artist in a trie. You can follow a, r, t. What else do you need to check to know whether art itself is stored?",
     "choices": [
       {
         "label": "Whether the node reached by t is marked as a complete word.",
-        "feedback": "Reaching it proves the prefix exists. The terminal marker distinguishes a word from a prefix alone.",
+        "feedback": "The path tells you that some word starts with art. A mark at the last node tells you that a complete word ends there.",
         "correct": true
       },
       {
@@ -508,7 +508,7 @@
     ]
   },
   "l29": {
-    "prompt": "In the word-history project, a new data export swaps the year and count columns. The in-memory record and query contract stay the same. Which module should change?",
+    "prompt": "A file in P4 swaps the year and count columns. You still want the same records in memory and the same plots. Which part of your code should change?",
     "choices": [
       {
         "label": "The chart renderer.",
@@ -516,25 +516,25 @@
       },
       {
         "label": "Every graph traversal.",
-        "feedback": "The graph algorithms operate on their in-memory representation. No graph operation depends on the CSV positions here."
+        "feedback": "The graph uses records the parser has already read. Does it ever read a column number?"
       },
       {
         "label": "The parser that constructs records from CSV rows.",
-        "feedback": "It translates file positions into named fields. Graph queries and charts can continue using their existing inputs.",
+        "feedback": "The parser reads the columns and gives each field its meaning. The rest of the program can keep asking for the year and count as before.",
         "correct": true
       }
     ]
   },
   "l30": {
-    "prompt": "A sparse index stores counts by year. Queries repeatedly request all stored years in an interval, in increasing order. Which Rust collection directly supports that operation?",
+    "prompt": "A word has counts for some years but none for others. Which Rust collection can list the recorded years in a given range, in order?",
     "choices": [
       {
         "label": "BinaryHeap keyed by count",
-        "feedback": "Heap priority orders by count here. It cannot directly seek to a lower year and iterate through the interval."
+        "feedback": "This heap gives you the largest count. How would you ask it to start at a particular year?"
       },
       {
         "label": "BTreeMap keyed by year",
-        "feedback": "Its ordered keys support range iteration beginning at the lower bound and ending at the upper bound.",
+        "feedback": "A BTreeMap keeps the years in order. Its range method lets you start at the first matching year and stop at the end of the interval.",
         "correct": true
       },
       {
@@ -544,11 +544,11 @@
     ]
   },
   "l31": {
-    "prompt": "A running game is paused halfway through a sequence of random events. Which save is sufficient to reproduce future actions when the player resumes?",
+    "prompt": "You pause a game after several random events. What should you save so that the same commands will still give the same results when you resume?",
     "choices": [
       {
-        "label": "A versioned snapshot of the world, pending actions and all state governing future events, including the generator state.",
-        "feedback": "These are the inputs to future transitions. Restoring them allows the same subsequent commands to produce the same next states.",
+        "label": "Save the world, queued moves, random generator state and anything else that can affect the next turn. Include a format version.",
+        "feedback": "You need both the current world and a way to reproduce future random choices. That lets you pick up at the next move.",
         "correct": true
       },
       {
@@ -562,7 +562,7 @@
     ]
   },
   "l32": {
-    "prompt": "Two already sorted runs contain 2A on the left and 2B on the right. A appeared earlier than B in the original data. When merging by the numeric key, which choice preserves stability?",
+    "prompt": "You're merging two sorted lists. Both start with key 2. A came earlier in the input and is on the left. B is on the right. How can you keep the sort stable?",
     "choices": [
       {
         "label": "Take 2B first.",
@@ -570,7 +570,7 @@
       },
       {
         "label": "Take 2A first.",
-        "feedback": "The keys tie, so preserving input order means retaining the left run's earlier record first.",
+        "feedback": "Take the left item first when the keys tie. That keeps A before B, just as it was in the input.",
         "correct": true
       },
       {
@@ -580,7 +580,7 @@
     ]
   },
   "l33": {
-    "prompt": "Insertion sort has the sorted prefix [1, 3, 5]. Before placing 2, how many existing elements must shift one slot to the right?",
+    "prompt": "Insertion sort has put [1, 3, 5] in order. How many items move one place to the right to make room for 2?",
     "choices": [
       {
         "label": "One",
@@ -592,13 +592,13 @@
       },
       {
         "label": "Two",
-        "feedback": "Shift 5 and 3. The gap between 1 and 3 is the insertion position for 2.",
+        "feedback": "Move 5, then 3. Now there's a space for 2 between 1 and 3.",
         "correct": true
       }
     ]
   },
   "l34": {
-    "prompt": "After a three-way partition of [3, 1, 3, 2, 3] around 3, which part still needs sorting?",
+    "prompt": "Partition [3, 1, 3, 2, 3] into three groups around 3. Which group still needs sorting?",
     "choices": [
       {
         "label": "All five elements together.",
@@ -610,17 +610,17 @@
       },
       {
         "label": "Only the region containing 1 and 2.",
-        "feedback": "All three pivot-equal keys are already in their final range. The greater-than region is empty.",
+        "feedback": "All the 3s are already together and there are no larger keys. Only 1 and 2 are left to sort.",
         "correct": true
       }
     ]
   },
   "l35": {
-    "prompt": "A radix sort processes fixed-width integer keys by inspecting digits. Why can it beat the general comparison-sorting lower bound?",
+    "prompt": "Radix sort reads individual digits of fixed-width integers. Why can it be faster than the lower bound for comparison sorting?",
     "choices": [
       {
         "label": "It obtains information by indexing on digits, beyond pairwise comparisons.",
-        "feedback": "The comparison lower bound applies to algorithms whose ordering information comes only from comparing keys.",
+        "feedback": "The bound assumes you learn the order only by comparing keys. A digit also tells you directly which bucket to use.",
         "correct": true
       },
       {
@@ -634,7 +634,7 @@
     ]
   },
   "l36": {
-    "prompt": "LSD radix sort orders the numbers 21 and 22 by their ones digits, then by their tens digits. What must the tens-digit pass do with this pair?",
+    "prompt": "LSD radix sort puts 21 before 22 on the ones pass. What must happen when the tens pass sees that both start with 2?",
     "choices": [
       {
         "label": "Put 22 first because its ones digit is larger.",
@@ -642,7 +642,7 @@
       },
       {
         "label": "Keep 21 before 22 because their tens digits tie.",
-        "feedback": "A stable pass preserves the previous ordering inside each equal-digit bucket.",
+        "feedback": "Both go in the same group. A stable pass keeps the order they already had, so 21 stays first.",
         "correct": true
       },
       {
@@ -652,11 +652,11 @@
     ]
   },
   "l37": {
-    "prompt": "A corpus contains 100 occurrences of a word out of 10,000 tokens in year A, and 120 out of 20,000 in year B. Which statement follows from those observations?",
+    "prompt": "A word appears 100 times in 10,000 words one year and 120 times in 20,000 the next. What can you conclude about these texts?",
     "choices": [
       {
         "label": "Its raw count rose while its share of this corpus fell.",
-        "feedback": "The shares are 1% and 0.6%. Identifying the corpus and denominator makes the result interpretable.",
+        "feedback": "Divide each count by that year's total. The share fell from 1% to 0.6%, even though the raw count rose.",
         "correct": true
       },
       {
@@ -670,11 +670,11 @@
     ]
   },
   "l38": {
-    "prompt": "An AI suggestion replaces your ring-buffer implementation with VecDeque. Its sample outputs match. P2 asks you to implement and explain wraparound yourself. How should you use the suggestion?",
+    "prompt": "An AI tool suggests using VecDeque for P2. It gives the right sample output. P2 asks you to implement wraparound yourself. How could you use the suggestion?",
     "choices": [
       {
         "label": "Judge the change only by whether the new code compiles.",
-        "feedback": "Compilation checks types, but it does not check the exercise's design requirement or its behavior on wraparound."
+        "feedback": "A successful build tells you the types fit. Did you write and test the wraparound rule?"
       },
       {
         "label": "Submit the wrapper because both outputs match.",
@@ -682,13 +682,13 @@
       },
       {
         "label": "Use VecDeque as a reference when testing your own ring implementation.",
-        "feedback": "It can help check behavior across operation sequences while you still build and explain the required representation.",
+        "feedback": "Try the same operations on VecDeque and your own deque. Compare the results, then use your own code to explain how wrapping works.",
         "correct": true
       }
     ]
   },
   "l39": {
-    "prompt": "A prefix code uses A = 0, B = 10 and C = 11. The decoder knows this codebook. What should it conclude if the complete payload is 101?",
+    "prompt": "A = 0, B = 10 and C = 11. The entire message is 101. What should the decoder report?",
     "choices": [
       {
         "label": "It contains B followed by A.",
@@ -696,7 +696,7 @@
       },
       {
         "label": "It contains B followed by an incomplete codeword.",
-        "feedback": "After consuming 10, the final 1 could begin either 10 or 11. The payload ends before that choice is resolved.",
+        "feedback": "The first two bits, 10, give B. The final 1 could start B or C. You need one more bit to tell which.",
         "correct": true
       },
       {
@@ -706,11 +706,11 @@
     ]
   },
   "l40": {
-    "prompt": "WordNet needs every reachable sense in a directed graph. The tile world needs a route with the fewest unit-cost moves. What traversal decision follows from these two requirements?",
+    "prompt": "WordNet needs every meaning you can reach. Your game needs a path with the fewest steps. Each step costs one. Which searches work for these two jobs?",
     "choices": [
       {
-        "label": "DFS or BFS works for the reachable set. BFS with predecessors can recover a shortest grid route.",
-        "feedback": "The set does not depend on visit order. For unit moves, BFS discovers cells by increasing distance, and predecessors recover the route.",
+        "label": "Use DFS or BFS for WordNet. Use BFS in the game and record how you reached each tile.",
+        "feedback": "DFS and BFS can both find everything reachable. BFS visits tiles in order of distance, so the first route it finds to the target has the fewest steps.",
         "correct": true
       },
       {

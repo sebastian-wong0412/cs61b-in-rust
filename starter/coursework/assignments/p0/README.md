@@ -1,6 +1,6 @@
 # P0 · Particle Simulator
 
-Paint sand over a shelf, run the clock, and observe a local rule changing an entire scene. The provided Rust program already owns the grid, schedules ticks, opens a local viewer, and demonstrates falling sand. Your work is to implement the interactions and make them predictable on tiny boards.
+Paint a grain of sand above a shelf. Click **Step** once. Where should the grain land? In this project, you'll decide how each cell changes and watch those small decisions play out across the board.
 
 **Study budget** · 1 hour in Week 1 and 3 hours in Week 2
 
@@ -10,23 +10,29 @@ In week 1, run the example and viewer, draw one tick and write one prediction. T
 
 ## From a loop to a grid · 10 minutes
 
-Run [two_cells.rs](examples/two_cells.rs) in your IDE. Before each print, draw two boxes and label their contents. Try painting the lower cell as a wall before the tick. Which box changes now? `paint` and `step` use the same permission to change a value that you tried in discussion 2. Next locate the existing sand rule in `update` and trace just one cell. The coordinate checks at the top of `move_into` are provided. Start your edit below them, where both slot numbers are already valid.
+Open [two_cells.rs](examples/two_cells.rs) in your IDE. Draw two boxes and guess what each print statement will show. Run the example. What changes if you paint a wall in the lower box first?
+
+In `update`, find the rule for sand. Follow the call to `move_into`. The starter checks the coordinates for you. Your first edit goes just below those checks, where you already have two valid array indices.
 
 ## Set up
 
-In IDEA with Rust support, open the course Cargo workspace and find `coursework/assignments/p0`. Edit `src/lib.rs` there. From the repository root use `cargo test -p cs61b-p0` for starter smoke checks and `cargo test -p cs61b-p0 -- --ignored` to run the published exercise examples once you reach their milestones. Incomplete milestones deliberately panic or fail those examples. Add your own tests alongside them.
+Open `coursework/assignments/p0/src/lib.rs` in your IDE. Use the Run button beside a test to try it. A test marked `#[ignore]` is skipped until you enable it. You can remove that line locally when you are ready to try the test.
 
-Run `cargo run -p cs61b-p0` and open the loopback address printed by the program. Paint cells with the brush. Step advances one tick; Run repeats and Reset restores the sand-and-shelf scene. The browser only displays the simulation and forwards your actions. All rules live in Rust in IDEA. Stop the program with Ctrl+C.
+To run the tests from the course folder, use `cargo test -p cs61b-p0`. Add `-- --ignored` to run the skipped tests. You can also use **Open grader** on this page to check your saved code.
+
+To see the board, run `cargo run -p cs61b-p0` and open the local address it prints. Use the brush to paint. **Step** advances one tick, **Run** keeps going and **Reset** brings back the original scene. Edit the rules in Rust in your IDE. Press Ctrl+C to stop the program.
 
 ## Work through the assignment
 
-1. **Movement and colors.** Coordinates start at the top left, with y increasing downward. Implement move_into so a filled cell can move only to an in-bounds Air cell, leaving Air behind and marking the destination as updated. Route sand's one-cell fall through this helper. Check every material has a distinguishable color in a manually painted row.
-2. **Gravity and water.** Each tick visits rows bottom-up and columns left-to-right. Sand falls straight down. Water tries down first, then sideways. Try left before right on even ticks (tick zero is even), right before left on odd ticks. Solid walls stay fixed. A particle moves at most once each tick. Construct a three-row bowl to check this by stepping.
-3. **Plants and flowers.** A Plant with orthogonally adjacent Water turns the Air cell directly above it into a fresh Plant. Age every existing Plant by one tick, including a dry plant. Only new growth needs water. A Plant becomes a Flower when its life reaches four. Mark newly grown cells so they cannot update in their birth tick. Saturating increments are helpful.
-4. **Lifespan and fire.** Fire starts with life four. Each tick it ignites orthogonally adjacent plants and flowers, using fresh Fire with life four and marking new cells. Decrease its own life by one. At zero it becomes Air; at life one or two give it a visibly different color. A target already on fire keeps its existing countdown. Verify your update order and document any simultaneous-event priorities.
+1. **Move one grain.** Start at the top left. The y coordinate increases as you go down. Write `move_into` so a filled cell can move only to an `Air` cell on the board. Leave `Air` behind and mark the destination as updated. Use this helper to drop sand by one cell. Paint a row of all the materials. Can you tell them apart by color?
+2. **Add water.** Visit rows from the bottom up and each row from left to right. Sand falls straight down. Water tries down first. If blocked, it tries left then right on even ticks (including tick 0), and right then left on odd ticks. Build a three-row bowl. Click **Step** and check that nothing moves twice in one tick.
+3. **Grow a plant.** Check the four neighbors above, below, left and right. If any contains water and the cell above the plant is air, grow a new plant there. The new plant starts at age zero and waits until the next tick for its first turn. Age each existing plant once per tick, even when dry. At age four it becomes a flower.
+4. **Spread fire.** A fire starts with four ticks of life. On each turn it lights any plants and flowers in the four neighboring cells. Give each new fire four ticks and mark it as updated. Leave existing fires' counters alone. Then subtract one from the current fire's life. Change its color when it has one or two ticks left. At zero, replace it with air. If two rules could affect the same cell, explain which runs first.
 
 ## Evidence of completion
 
-Demonstrate sand falling onto a wall, water flowing around it, and fire spreading through vegetation. Add tests for falling at the bottom edge, attempted moves into occupied cells, one-step motion, a blocked plant and four-tick expiration. Store one small reproducible failing layout in a test with its expected next state. Challenge mode: sketch and build an alternative tick scheduler, then explain any observable differences on precisely the same tiny scene.
+Show sand landing on a wall, water flowing around it and fire spreading through plants. Test the bottom edge, a blocked move, one-step motion, blocked growth and a fire that goes out after four ticks. Keep one tiny board that used to fail and check what it looks like one tick later.
+
+**Optional.** Try a different order for updating the cells. What changes on the very same board?
 
 [Berkeley source](https://sp26.datastructur.es/projects/proj0/)

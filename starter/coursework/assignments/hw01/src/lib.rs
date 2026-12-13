@@ -1,4 +1,4 @@
-/// Distance along a number line. Fix the deliberately asymmetric implementation.
+/// Find the distance between two points. Does swapping a and b change your answer?
 pub fn distance(a: i32, b: i32) -> u32 {
     a.saturating_sub(b).max(0) as u32
 }

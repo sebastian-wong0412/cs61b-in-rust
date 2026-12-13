@@ -1,12 +1,14 @@
-# HW 03 · Updating a singly owned list
+# HW03 · Change a list or make a copy?
 
-An IntList holds the sequence 5 → 7 → 9. After adding three you want 8 → 10 → 12. One caller needs the existing nodes updated; another needs both sequences to remain available. The two callers require different Rust APIs.
+Start with `5 → 7 → 9`. Add 3 to every number. Both functions you write will give you `8 → 10 → 12`. The difference is what happens to the original list. Which function would you use if you needed to keep both lists?
 
 **Study budget** · 90 minutes in Week 5
 
 ## Set up
 
-In IDEA with Rust support, open the course Cargo workspace and find `coursework/assignments/hw03`. Edit `src/lib.rs` there. From the repository root use `cargo test -p cs61b-hw03` for starter smoke checks and `cargo test -p cs61b-hw03 -- --ignored` to run the published exercise examples once you reach their milestones. Incomplete milestones deliberately panic or fail those examples. Add your own tests alongside them.
+Open `coursework/assignments/hw03/src/lib.rs` in your IDE. Use the Run button beside a test to try it. A test marked `#[ignore]` is skipped until you enable it. You can remove that line locally when you are ready to try the test.
+
+To run the tests from the course folder, use `cargo test -p cs61b-hw03`. Add `-- --ignored` to run the skipped tests. You can also use **Open grader** on this page to check your saved code.
 
 ## One node before recursion
 
@@ -14,13 +16,13 @@ Run `from_slice(&[5])` with the debugger. Open the first node, read its integer,
 
 ## Work through the assignment
 
-1. Draw the type `Option<Box<Node>>` for an empty list, one node and two nodes. Label every owning edge. Build the supplied fixture with `from_slice` and inspect it in the debugger.
-2. Implement `add_in_place` recursively with no node allocations. Empty input is a valid base case. Inputs and increments used in this exercise stay in the i32 range.
-3. Implement `added_copy` through a shared borrow. Allocate exactly one node per source node and preserve the source. Change the source after making the copy and check that the copy is independent.
-4. Investigate `count_matches` on [1, 2, 1]. Place a conditional breakpoint at the first matching node and inspect its remaining tail. Identify the branch that prevents a later match from being visited. Fix it and repeat on a list with no matches.
+1. Draw an empty list, a one-node list and a two-node list. Label each `Option<Box<Node>>` with `None` or `Some`. Which box owns each node? Compare your drawing with `from_slice` in the debugger.
+2. Write `add_in_place` recursively. Change the values in the existing nodes without allocating any new ones. What should happen when you reach `None`? You can assume each sum fits in an `i32`.
+3. Write `added_copy`. Borrow the input and build a new list with one new node for each old node. Check that the original values haven't changed. Then edit the original. Does the copy still have the same values?
+4. Try `count_matches` on `[1, 2, 1]` with target 1. Set a conditional breakpoint where a node matches. What remains of the list the first time you stop? Does your program ever reach the other 1? Repair the bug and try a target that doesn't occur.
 
-## Evidence of completion
+## Check your work
 
-Submit both implementations, your debugger observation and tests for empty, singleton and repeated values. In a sentence distinguish heap allocation count, recursive call-stack depth, and running time for the two update strategies.
+Test both functions on an empty list, one node and repeated numbers. Save a note about the bug you found. For each function, how many nodes did you allocate, how many calls were on the stack at once, and how long did it take for n nodes?
 
 [Berkeley source](https://sp26.datastructur.es/homeworks/hw03/)

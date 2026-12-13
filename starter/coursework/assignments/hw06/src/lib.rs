@@ -23,17 +23,17 @@ impl<K: Ord, V> BstMap<K, V> {
         self.len == 0
     }
     pub fn get(&self, key: &K) -> Option<&V> {
-        todo!("lookup")
+        todo!("Borrow the value for this key or return None")
     }
     pub fn insert(&mut self, key: K, value: V) -> Option<V> {
-        todo!("insert or replace")
+        todo!("Insert the key and return its previous value, if any")
     }
-    /// Height measured in nodes: empty = 0, singleton = 1.
+    /// Count nodes on the longest path. An empty tree has height 0, a single node has height 1.
     pub fn height(&self) -> usize {
-        todo!("height")
+        todo!("Find the height of the tree")
     }
     pub fn keys_in_order(&self) -> Vec<&K> {
-        todo!("in-order traversal")
+        todo!("Return references to the keys from smallest to largest")
     }
 }
 

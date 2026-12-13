@@ -1,14 +1,14 @@
-/// Stable ascending order by the integer key. The character is a record identifier.
+/// Sort by increasing key. Each character labels one record.
 pub fn insertion_sort(_records: &mut [(i32, char)]) {
-    todo!("Preserve equal-key input order")
+    todo!("Keep records with the same key in their original order")
 }
 
-/// Partition around a pivot value into <, ==, and > regions. Return the
-/// half-open bounds of the equal region; an absent pivot has an empty region.
+/// Group items below, equal to and above the pivot. Return (start, end) so
+/// items[start..end] holds all the ties. If there are no ties, start equals end.
 pub fn partition(_items: &mut [i32], _pivot: i32) -> (usize, usize) {
-    todo!("Maintain the classified prefix and suffix")
+    todo!("Keep track of which items you still need to compare with the pivot")
 }
 
 pub fn quicksort(_items: &mut [i32]) {
-    todo!("Recurse only on the outer regions")
+    todo!("Sort the two slices on either side of the equal items")
 }

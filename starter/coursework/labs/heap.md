@@ -1,23 +1,25 @@
 # Array min-heap
 
-Open the root Cargo.toml in your Rust-capable IDE. Edit `coursework/labs/src/heap.rs`. Use `cargo check -p cs61b-labs` while working. Write local examples or unit tests beside the code.
+Do the paper exercise during your weekly study block. You can stop there. The coding exercise is optional, and the grader checks the code only.
 
-## In the weekly study block
+## Start on paper
 
-Draw the insertion path and predict two removals. Check the parent of the last slot. The full implementation below is an optional programming lab. Its grader checks the entire implementation whenever you choose to attempt it.
+Draw the insertion path and predict two removals. Check the parent of the last slot.
 
-## Predict before coding
+## Try this example
 
-The live queue contains priorities [2, 5, 3, 9]. Insert 1 on paper, showing each swap; then predict two consecutive removals.
+Start with the min-heap `[2, 5, 3, 9]`. Add 1 and show each swap. Which two values will you remove first?
 
-## Implement
+## Optional Rust exercise
 
-Represent a zero-based complete binary tree inside the provided Vec. Expose the heap layout for inspection. Implement push and pop_min for an empty heap, one item and duplicates. Derive parent and children from a slot number. You may use Vec storage and swapping.
+Open `coursework/labs/src/heap.rs` in your IDE. Add your own tests in that file. To check that the code compiles, use `cargo check -p cs61b-labs` from the course folder.
 
-## Check by hand and in your IDE
+Use the supplied `Vec` to store the tree one level at a time, starting at slot 0. Make the array order available for inspection. Write `push` and `pop_min`. How do you find a slot's parent and children? Try an empty heap, a single item and two equal items. You can use vector storage and swaps.
 
-Insert 4, 1, 3, 1; five pops yield Some(1), Some(1), Some(3), Some(4), None. Check parent ≤ child after every update. The exact ordering of siblings is free.
+## Check your answer
 
-## Explain your result
+Add 4, 1, 3 and 1 to an empty heap. Five removals should give `Some(1)`, `Some(1)`, `Some(3)`, `Some(4)` and `None`. After every change, check that each parent is at most as large as its children. The order of siblings is up to you.
 
-Show a path of at most floor(log₂ n) swaps. Separate the occasionally linear Vec growth from the logarithmic heap repair.
+## How much work did you do?
+
+Why can one repair take at most ⌊log₂ n⌋ swaps? What extra work might the vector do if it runs out of room?

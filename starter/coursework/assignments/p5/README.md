@@ -1,13 +1,15 @@
 # Project 5 · Build Your Own World
 
-Build a seeded tile world, then make it playable and resumable. The same game state drives keyboard steps, clicks, animation ticks and a save/load boundary.
+Pick a number, called a **seed**, and use it to build a world. Can you get the same map again from the same number? Next, let the player walk around, save the game and pick up where they left off.
 
-Open the root Cargo.toml in IDEA. From the repository root run `cargo run -p cs61b-p5`, then open [the game viewer](http://127.0.0.1:6155/). Select a seed, choose New world, move with WASD, hover to inspect a tile and click a destination. The practice room demonstrates the adapter. Path preview and persistence display prompts until implemented. Stop the Rust process with Ctrl+C. Run `cargo test -p cs61b-p5` to check the grid and initial reproducibility.
+Open the course's `Cargo.toml` in IDEA. Run `cargo run -p cs61b-p5` from the course folder and open [the game viewer](http://127.0.0.1:6155/). Choose a seed and select **New world**. Use WASD to walk around the practice room. Hover over a tile to see what it is, then click a destination.
 
-Edit `coursework/assignments/p5/src/lib.rs` in IDEA. Add Rust modules for generation, pathfinding and persistence as needed. The supplied game viewer translates keyboard and mouse gestures into Rust calls. A new glyph automatically gets a fallback color. The save adapter writes world-save.txt beside this README when Game::save succeeds. This personal file is ignored by Git.
+You'll see prompts for path previews and saving until you add those features. Press Ctrl+C to stop the game. Run `cargo test -p cs61b-p5` to check the grid and see whether using the same seed gives you the same starting world.
 
-- [5A · Design a deterministic simulation](5a.md) — week 17.
+Work in `coursework/assignments/p5/src/lib.rs`. You can split the code into modules for generating the map, finding a path and saving the game. The viewer handles keys, clicks and drawing for you. It gives new symbols a default color. When `Game::save` succeeds, the viewer writes `world-save.txt` beside this file. That save stays on your computer.
+
+- [5A · Plan a game you can replay](5a.md) — week 17.
 - [5B · Generate connected worlds](5b.md) — week 18.
-- [5C · Interaction, paths and persistence](5c.md) — weeks 19–21.
+- [5C · Move, find a path and save the game](5c.md) — weeks 19–21.
 
 Finish with a three-minute demonstration and a comparison with your first design sketch. Keep a seed and input sequence for every bug you fix. · [Original specification](https://sp26.datastructur.es/proj5/proj5a/)

@@ -3,7 +3,7 @@
     "week": 1,
     "title": "Ownership & testing",
     "phase": "Foundations",
-    "goal": "Predict the output of a short Rust program, build a word with a loop, and check it with a test.",
+    "goal": "Print a greeting, change a number and write a test that checks your prediction.",
     "lectures": [
       1,
       2,
@@ -19,8 +19,8 @@
       "hw2",
       "p0"
     ],
-    "bridge": "Start with Chapter 1 through section 1.4, HW01 and HW02. Then follow the collection diagrams in L2 and L3 and try one shared read and one update in discussion 2. Finish by tracing the supplied sand rule on two cells.",
-    "question": "A loop prints the numbers in 1..4. What changes if the end is inclusive?",
+    "bridge": "Read sections 1.1–1.4 first. Try HW01 and HW02 while the examples are fresh. Come back for vectors and slices before D02. In P0, all you need to do this week is predict where one grain lands.",
+    "question": "A loop prints every number in 1..4. What appears? What changes if you use 1..=4?",
     "lectureFocus": "Use L1 for program structure and L4 for one failing test. Return to L2–3 for fields and references after the loops in HW02. Skip Java installation.",
     "tasks": [
       {
@@ -64,7 +64,7 @@
     "week": 2,
     "title": "Particle simulation",
     "phase": "Foundations",
-    "goal": "Describe a world update precisely enough to test it on a three-cell board.",
+    "goal": "Make one grain of sand fall one cell each time you press Step.",
     "lectures": [
       2,
       4
@@ -73,8 +73,8 @@
     "assignments": [
       "p0"
     ],
-    "bridge": "A grid owns its cells. Compute coordinates first, inspect the source and target briefly, then update them. Define scan order and whether a moved particle may act again during this tick; those choices are part of the simulation.",
-    "question": "Why can a grain fall two squares in a single tick even if the movement function only moves one?",
+    "bridge": "Put one grain at the top of a three-cell column. If you scan down the column, you'll meet the same grain again. Try going up instead. Then check what happens when water moves sideways.",
+    "question": "How could a grain fall two cells in one tick if each move takes it down only one cell?",
     "lectureFocus": "Revisit just the object diagrams in L2 and the test examples in L4. Predict what a second visit to a moved particle would do.",
     "tasks": [
       {
@@ -114,7 +114,7 @@
     "week": 3,
     "title": "Circular arrays",
     "phase": "Foundations",
-    "goal": "Implement the two ends of a queue using a fixed set of slots.",
+    "goal": "Add and remove items at either end of a deque without moving the other items.",
     "lectures": [
       7,
       8
@@ -125,8 +125,8 @@
     "assignments": [
       "p2"
     ],
-    "bridge": "Start with five numbered boxes and three pieces of fruit. Move the start of the row and trace each lookup by hand. Then run the P2 one-slot example. This week ends with a working fixed-capacity ring. Resizing and formatting come in week 4.",
-    "question": "With capacity 5, front 4 and length 3, which slots hold the logical sequence? Where does a new back element go?",
+    "bridge": "Draw five slots and put the first fruit in slot 4. Where will the next fruit go? Follow the example in Chapter 3, then run the one-slot example in P2. You can stop when the fixed-size deque works. We'll resize it next week.",
+    "question": "A deque holds three items in five slots. The first item is in slot 4. Where are the next two? Where would you add a fourth item at the back?",
     "lectureFocus": "Use the array portion of L7 and the wraparound diagrams in L8. Save linked nodes for week 6 and resizing code for next week.",
     "tasks": [
       {
@@ -166,7 +166,7 @@
     "week": 4,
     "title": "Iteration & resizing",
     "phase": "Foundations",
-    "goal": "Grow and shrink a wrapped queue while preserving logical order and ownership.",
+    "goal": "Resize a deque and check that its items still come out in the same order.",
     "lectures": [
       9,
       10,
@@ -179,8 +179,8 @@
     "assignments": [
       "p2"
     ],
-    "bridge": "One iteration cursor can hold a shared borrow and a logical offset. Its next operation advances the offset; it never moves stored items. Reallocation is different: move the items in logical order, then reset front to zero.",
-    "question": "Why should pop_front return Option<T> while front can return Option<&T>?",
+    "bridge": "Fill a ring so the front is near the end of the array. Read it out loud, starting at the front. That's the order your iterator, resize code and printed output should agree on. Try it with strings so you can see when an item moves.",
+    "question": "Why does pop_front give you an item while front can give you a reference to it?",
     "lectureFocus": "Follow the common interface in L9 and the examples of iteration and equality in L10. Use the ordering example from L11 for D05.",
     "tasks": [
       {
@@ -222,7 +222,7 @@
     "week": 5,
     "title": "Recursive lists",
     "phase": "Foundations",
-    "goal": "Trace one owned chain, then modify its values in place.",
+    "goal": "Follow a linked list one node at a time. Then change its values in place.",
     "lectures": [
       5,
       6
@@ -233,8 +233,8 @@
     "assignments": [
       "hw3"
     ],
-    "bridge": "An Option<Box<Node>> encodes either an empty link or ownership of one heap node. Read through as_deref(), edit through as_deref_mut(), and use take() when transferring ownership. Follow a single link per recursive call.",
-    "question": "When incrementing every integer in place, why is allocating a replacement node at each step unnecessary?",
+    "bridge": "Draw 4 → 7 → 2. Cover the first node. The rest is another list, so the same function can work on it. At the last node, what tells your code to stop? Try length before you try the changes in HW03.",
+    "question": "If each number in a list goes up by one, do any of the nodes need to be replaced? Why?",
     "lectureFocus": "Pause L5 at a recursive call and draw the smaller input. In L6, compare the first real node with a sentinel.",
     "tasks": [
       {
@@ -274,7 +274,7 @@
     "week": 6,
     "title": "Linked deques",
     "phase": "Foundations",
-    "goal": "Preserve two-way links through deletion and slot reuse.",
+    "goal": "Remove a node, reuse its slot and check the links in both directions.",
     "lectures": [
       6,
       7
@@ -286,8 +286,8 @@
       "p1",
       "p2"
     ],
-    "bridge": "Let the deque own a pool of nodes. A private slot number identifies a node independently of the address of the pool allocation. The live chain needs a head, a tail, and matching next/previous links; freed slots may be reused only after detachment.",
-    "question": "After removing the only item, which pieces of state must be checked before reusing its slot?",
+    "bridge": "P1 stores all the nodes in one vector. An arrow in your drawing becomes a slot number in the code. Each time you change a forward arrow, check the arrow that should lead back. Test a one-item deque first.",
+    "question": "After removing the only item in your deque, what must be true before you reuse its slot?",
     "lectureFocus": "Return to the two-way links in L7. Use L6 only to review what happens at an empty endpoint. Trace both cases before opening P1.",
     "tasks": [
       {
@@ -327,7 +327,7 @@
     "week": 7,
     "title": "Midterm I",
     "phase": "Foundations",
-    "goal": "Diagnose failures in small Rust programs and justify a container operation.",
+    "goal": "Find a bug with a small test and explain how much work a method does.",
     "lectures": [
       12,
       13
@@ -337,8 +337,8 @@
       "hw4",
       "mid1"
     ],
-    "bridge": "Read a public contract before the implementation. Predict which case fails, shrink the input until removing another operation makes the failure disappear, then repair the representation.",
-    "question": "A deque passes all single-end sequences. What short mixed case deserves a test?",
+    "bridge": "Try the same operation on a one-item deque and a wrapped deque. Can you remove steps from a failing test and still see the bug? For HW04, practice counting letters in a map before starting the timer.",
+    "question": "Your deque passes tests that use just one end at a time. What short test would exercise both ends together?",
     "lectureFocus": "Use one failing example from L12. In L13, distinguish the number of loop iterations from the cost of one iteration. Keep the exam block uninterrupted.",
     "tasks": [
       {
@@ -378,7 +378,7 @@
     "week": 8,
     "title": "Connectivity & cost",
     "phase": "Trees & maps",
-    "goal": "Connect changing components and account for the cost of repeated operations.",
+    "goal": "Connect two groups and explain why some searches get shorter over time.",
     "lectures": [
       14,
       15,
@@ -392,8 +392,8 @@
       "hw5",
       "p3"
     ],
-    "bridge": "A component is identified by its root. Weighted union attaches the smaller tree below the larger. Path compression rewrites links on a find, so a Rust find that compresses paths needs mutable access.",
-    "question": "Does a compressed find change the set partition? Which aspect of the structure does it change?",
+    "bridge": "Draw the parent links for six sites. Follow one site to its root twice, once before and once after path compression. Then use the supplied union-find in P3 to join neighboring open sites.",
+    "question": "After path compression, can two sites that used to be connected become disconnected? What does change?",
     "lectureFocus": "Draw the forest from L14, count the moves in one resize with L15 and compare recursion trees with L16. Then close the slides and try D06.",
     "tasks": [
       {
@@ -435,7 +435,7 @@
     "week": 9,
     "title": "Percolation & maps",
     "phase": "Trees & maps",
-    "goal": "Prevent backwash in P3, then use the ordering of BST keys to search, insert and replace one value.",
+    "goal": "Keep an isolated square dry in P3. Then build a map that can update an existing key.",
     "lectures": [
       17
     ],
@@ -444,8 +444,8 @@
       "p3",
       "hw6"
     ],
-    "bridge": "An open cell is full only if an open path reaches the top. A virtual bottom useful for detecting percolation can connect an isolated bottom site to a virtual top after the first spanning path. Design two different queries deliberately.",
-    "question": "Give a 3×3 backwash witness using zero-based coordinates.",
+    "bridge": "Open the left column of a grid and one isolated corner. Does your program say water reaches the corner? When you're ready for HW06, start with one key and change its value. Check the size before adding more nodes.",
+    "question": "Draw a 3 by 3 grid where joining all the bottom sites to one extra site makes a dry square look wet. Number rows and columns from zero.",
     "lectureFocus": "Follow one lookup and one overwrite in L17. Draw both before reading about Rust ownership in a tree.",
     "tasks": [
       {
@@ -483,7 +483,7 @@
     "week": 10,
     "title": "Balanced search trees",
     "phase": "Trees & maps",
-    "goal": "Relate a 2–3 tree split to colour flips and rotations.",
+    "goal": "Draw a split in a 2–3 tree and show how a red-black tree represents it.",
     "lectures": [
       18,
       19
@@ -495,8 +495,8 @@
       "hw6",
       "hw9"
     ],
-    "bridge": "A BST comparison chooses exactly one branch. Its height determines cost; inserting sorted keys exposes this dependency. In a left-leaning red-black tree a red link models part of a multi-key node. Moving the owner of a subtree permits a rotation without parent pointers.",
-    "question": "How can you detect a broken rotation that still returns the expected answers for three searches?",
+    "bridge": "Put 4 and 9 in one node. Insert 6. Which key moves up? Draw the same keys with red and black links. Before writing a rotation, circle the branch that must change parents.",
+    "question": "A rotation leaves three lookups working. What else should you check to know whether the tree is still balanced?",
     "lectureFocus": "Compare a split in L18 with a rotation and color change in L19. Follow the middle subtree during each rotation.",
     "tasks": [
       {
@@ -536,7 +536,7 @@
     "week": 11,
     "title": "Hashing & buckets",
     "phase": "Trees & maps",
-    "goal": "Design an equality contract, handle collisions, and rehash without losing entries.",
+    "goal": "Build a hash map that can tell two keys apart even when they land in the same bucket.",
     "lectures": [
       26,
       27
@@ -549,8 +549,8 @@
       "hw8",
       "p4a"
     ],
-    "bridge": "Equal keys must hash equally; distinct keys may collide. Compare equality within the chosen bucket. After growing the bucket array, recompute each bucket from the new modulus. An old bucket number is insufficient.",
-    "question": "If all keys hash to zero, what still works and what becomes expensive?",
+    "bridge": "Put keys 1 and 5 into four buckets using the remainder as the index. Look for 5. Which comparisons do you need? Now double the number of buckets and find each key again.",
+    "question": "If every key hashes to zero, can the map still return the right value? Which operation might get slower?",
     "lectureFocus": "Use L26 to trace a collision and L27 to recompute a bucket after growth. Leave the trie questions in D11 and D12 for week 15.",
     "tasks": [
       {
@@ -590,7 +590,7 @@
     "week": 12,
     "title": "Heaps & time series",
     "phase": "Trees & maps",
-    "goal": "Choose suitable storage for a priority queue and a sparse year index.",
+    "goal": "Use a heap to pick the next event and a map to plot a word's history.",
     "lectures": [
       20
     ],
@@ -599,8 +599,8 @@
       "heap",
       "p4a"
     ],
-    "bridge": "An array heap keeps parent/child priority without sorting siblings. A year range, by contrast, needs ordered keys. For a word's relative frequency, divide its count by the corpus total for the same year, then sum weights only where appropriate.",
-    "question": "A word occurs 20 times in each of two years whose totals are 100 and 400. What should its two plotted points be?",
+    "bridge": "A heap can tell you which event happens first. A plot needs the values for a whole range of years. Try both on paper. In P4A, read one word and two years before loading a larger file.",
+    "question": "A word appears 20 times in each of two years. We counted 100 words the first year and 400 the second. Which two values should the plot show?",
     "lectureFocus": "Use L20 to trace which child rises on removal. In the heap lab, do the paper trace first. Reserve the longer coding block for P4A.",
     "tasks": [
       {
@@ -639,7 +639,7 @@
     "week": 13,
     "title": "Graph traversal & WordNet",
     "phase": "Graphs & retrieval",
-    "goal": "Separate a word from a sense and a node from its reachable labels.",
+    "goal": "Find every meaning of a word and follow the arrows from each one.",
     "lectures": [
       21,
       22,
@@ -653,8 +653,8 @@
       "p4b",
       "p4c"
     ],
-    "bridge": "Use integer IDs for vertices and let one graph own adjacency lists. Store visited marks outside the graph so two queries do not interfere. In WordNet a word may occur in several synsets; begin from every matching ID.",
-    "question": "Suppose two paths reach different synsets both containing the word span. At which level should a multiword query intersect results?",
+    "bridge": "A crane might be a bird or a machine. Draw one dot for each meaning and put the word inside each dot. Start with one word in P4C. Visit each dot at most once, even if two paths lead there.",
+    "question": "Two searches reach different groups that both contain the word span. What should you compare to find the words the searches share?",
     "lectureFocus": "Follow the frontier in L21–22 and the cycle example in L25. Use a hand-drawn graph for the lab and save implementation time for WordNet.",
     "tasks": [
       {
@@ -696,7 +696,7 @@
     "week": 14,
     "title": "Paths & spanning trees",
     "phase": "Graphs & retrieval",
-    "goal": "Distinguish graph reachability, shortest path, and minimum spanning tree.",
+    "goal": "Choose an algorithm for the fewest steps, the cheapest route or the cheapest network.",
     "lectures": [
       23,
       24
@@ -708,8 +708,8 @@
       "weighted",
       "p4c"
     ],
-    "bridge": "BFS minimises hops on an unweighted graph. Dijkstra finalises eligible distances using nonnegative edge costs and a priority queue. Kruskal accepts a cheap undirected edge only if it joins two components; its objective is total tree weight.",
-    "question": "In a triangle with AB=2, AC=2 and BC=1, must a shortest-path tree from A be a minimum spanning tree?",
+    "bridge": "Draw one triangle and label each edge with a cost. Try counting steps, adding route costs, then paying to connect all three towns. Which answers change? In P4C, finish the search for each word before you compare answers.",
+    "question": "A triangle has costs AB = 2, AC = 2 and BC = 1. Do the cheapest routes from A also give the cheapest network connecting all three towns?",
     "lectureFocus": "Trace L23 and L24 on the same weighted graph. Compare the cost of one route with the total cost of connecting every vertex.",
     "tasks": [
       {
@@ -749,7 +749,7 @@
     "week": 15,
     "title": "Tries & ranked retrieval",
     "phase": "Graphs & retrieval",
-    "goal": "Return exactly the intended words when search, filtering, and ranking interact.",
+    "goal": "Find words with a shared prefix and choose which search results to display.",
     "lectures": [
       28
     ],
@@ -761,8 +761,8 @@
       "trie",
       "p4d"
     ],
-    "bridge": "A trie follows symbols along edges; a terminal mark differentiates a word from a mere prefix. For ranked hyponyms, first find eligible words, then sum raw counts in the interval, select k eligible words, and only then alphabetise the output.",
-    "question": "Why can choosing the first k alphabetic candidates and sorting by frequency afterwards give a wrong answer?",
+    "bridge": "Does finding the letters in art mean you stored the word art? Try storing only artist. Then return to P4D. Pick the winners by count first and put the winners in alphabetical order last.",
+    "question": "What could go wrong if you take the first k words alphabetically before comparing their counts?",
     "lectureFocus": "Use L28 to distinguish a complete key from a prefix. Revisit the heap from L20 only after a full-sort version of P4D works.",
     "tasks": [
       {
@@ -802,7 +802,7 @@
     "week": 16,
     "title": "Midterm II",
     "phase": "Graphs & retrieval",
-    "goal": "Defend a structure choice and its complexity under a change of input.",
+    "goal": "Choose a data structure and explain when you would change it.",
     "lectures": [
       29,
       30
@@ -812,8 +812,8 @@
       "hw7",
       "mid2"
     ],
-    "bridge": "Separate a data structure's internal representation from the guarantee made to its callers. In a design answer, state the workload before stating the bound: key lookup, ordered range queries and minimum extraction reward different choices.",
-    "question": "An unordered lookup implementation is fast. What additional operation could justify a second ordered index?",
+    "bridge": "Look back at P4. What changes if the input file swaps two columns? Should your search code need to know? Practice explaining one design decision before you sit Midterm II.",
+    "question": "A hash map already finds one key quickly. What new question might make an ordered index worth keeping too?",
     "lectureFocus": "Use L29 to check one design choice in P4. Try a review problem from L30 before looking at the explanation.",
     "tasks": [
       {
@@ -852,7 +852,7 @@
     "week": 17,
     "title": "Sorting & world design",
     "phase": "Sorting & design",
-    "goal": "Track stability through sorting and define the game engine's state boundaries.",
+    "goal": "Keep ties in order when sorting. Plan how a game responds to one command.",
     "lectures": [
       31,
       32,
@@ -865,8 +865,8 @@
       "sort",
       "p5a"
     ],
-    "bridge": "A stable sort preserves the input order among keys that compare equal. Test with tagged equal records rather than bare integers. For BYOW, separate an input command, the state update, and the rendering of the result.",
-    "question": "What should be compared to verify that two deterministic runs match when their window layouts differ?",
+    "bridge": "Give two items the same key and different labels. Can you still tell which arrived first? In P5A, follow one key press from the player to the game state and finally to the screen.",
+    "question": "Two people play the same game with the same seed and commands. Their windows have different sizes. What would you compare to check whether the game played out the same way?",
     "lectureFocus": "Follow one input event in L31. In L32–33, attach labels to equal keys and see which sorts keep them in order.",
     "tasks": [
       {
@@ -907,7 +907,7 @@
     "week": 18,
     "title": "Quicksort & world generation",
     "phase": "Sorting & design",
-    "goal": "Use an invariant for partitioning and a property for generated worlds.",
+    "goal": "Partition an array and check that every room in your game is reachable.",
     "lectures": [
       34,
       35
@@ -919,8 +919,8 @@
       "sort",
       "p5b"
     ],
-    "bridge": "A partition promises an ordering relation across boundaries, not sorted partitions. Generated maps likewise have testable properties even when exact layouts vary. Keep the seed in the failing example so the same world can be inspected twice.",
-    "question": "Why is a screenshot from one seed weak evidence that every room is reachable?",
+    "bridge": "Draw a boundary around the values you haven't checked yet. Which operation makes that region smaller? For the game, record a seed that gives a broken map so you can try the exact same rooms after a fix.",
+    "question": "Why can't a screenshot of one map tell you whether the generator always connects every room?",
     "lectureFocus": "Pause L34 after a partition. Identify the unsorted regions, then use the decision tree from L35 to count comparisons.",
     "tasks": [
       {
@@ -960,7 +960,7 @@
     "week": 19,
     "title": "Radix sorting & interaction",
     "phase": "Sorting & design",
-    "goal": "Explain stable digit passes and make input replayable across a save boundary.",
+    "goal": "Sort by one byte at a time. Save a game and check the next move after loading.",
     "lectures": [
       36
     ],
@@ -971,8 +971,8 @@
       "radix",
       "p5c"
     ],
-    "bridge": "An LSD radix pass must preserve the ordering established by earlier passes. A game save must preserve everything needed by later commands, including relevant randomness state or enough history to reproduce it.",
-    "question": "How can two runs reveal incomplete game saving?",
+    "bridge": "The second pass of radix sort has to keep the order you just established for ties. Your game also has to remember earlier work. Play three moves, then try again with a save and reload after move two.",
+    "question": "How could two runs of the same game reveal something you forgot to save?",
     "lectureFocus": "Use L36 to trace a single stable pass before combining bytes. Keep the rest of the coding block for saving and restoring a game.",
     "tasks": [
       {
@@ -1011,7 +1011,7 @@
     "week": 20,
     "title": "Pathfinding & software impact",
     "phase": "Sorting & design",
-    "goal": "Turn a shortest-path search into a visible, testable game interaction.",
+    "goal": "Preview a shortest route and make the player follow it one step at a time.",
     "lectures": [
       37,
       38
@@ -1021,8 +1021,8 @@
       "graph",
       "p5c"
     ],
-    "bridge": "For an unweighted floor grid, record a predecessor when first discovering a cell during BFS. Reconstruct the path backwards, then replay it forwards. Keep path hints separate from terrain so erasing a hint cannot destroy a wall.",
-    "question": "Two shortest routes tie. How can a test accept either route without weakening the requirement?",
+    "bridge": "Start with the queue from week 13. Record where you came from the first time you visit each tile. Walk backward from the goal, reverse the route and try it on a small map before using a generated world.",
+    "question": "Two different routes tie for shortest. How can a test accept either one and still reject a longer route?",
     "lectureFocus": "Use L37 to identify one person affected by a design choice. Take one suggestion from L38 and design a test that could disprove it.",
     "tasks": [
       {
@@ -1063,7 +1063,7 @@
     "week": 21,
     "title": "Compression & project checkoff",
     "phase": "Sorting & design",
-    "goal": "Use a priority queue and a binary tree to explain prefix coding.",
+    "goal": "Build a code tree and use it to read a message one bit at a time.",
     "lectures": [
       39
     ],
@@ -1072,8 +1072,8 @@
       "compression",
       "p5c"
     ],
-    "bridge": "A prefix-free code represents symbols at leaves. A decoder can emit a symbol immediately when reaching a leaf, then restart at the root. A Huffman construction repeatedly joins two least frequent subtrees.",
-    "question": "Given codes A=0, B=10, C=11, decode 01110. Why is the split unambiguous?",
+    "bridge": "Merge the two smallest counts first. Draw each merge, label the branches 0 and 1, and try decoding a short message. Save time at the end of the week for your P5 demo.",
+    "question": "With A = 0, B = 10 and C = 11, what does 01110 say? How do you know where each symbol ends?",
     "lectureFocus": "Use L39 to trace one merge and one decode. A drawing is enough for the lab before the game demonstration.",
     "tasks": [
       {
@@ -1112,7 +1112,7 @@
     "week": 22,
     "title": "Final examination",
     "phase": "Sorting & design",
-    "goal": "Choose, implement and defend a structure for an unfamiliar workload.",
+    "goal": "Choose a structure for a new problem and defend your choice with an example.",
     "lectures": [
       40
     ],
@@ -1121,8 +1121,8 @@
       "hw10",
       "final"
     ],
-    "bridge": "A useful final response connects a workload to an invariant, an algorithm, and an observable test. Check the cost of the whole operation, including sorting the answer or copying returned values.",
-    "question": "An index returns m results out of n records. What lower bound applies if the API must emit every result?",
+    "bridge": "Pick a question you missed before. Draw the smallest input that would have caught your mistake. Then try HW10 and keep three uninterrupted hours for the final.",
+    "question": "A search matches m records out of n. If it must print every match, how much time does printing alone take at a minimum?",
     "lectureFocus": "Use L40 to choose two topics for review. Solve those parts of HW10 without notes and save a continuous three-hour block for the final.",
     "tasks": [
       {

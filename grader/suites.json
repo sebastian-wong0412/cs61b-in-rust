@@ -2,7 +2,7 @@
   "hw01": {
     "crate": "hw01",
     "title": "Distance & debugging",
-    "review": "Show the original failing test and explain the arithmetic at both i32 limits."
+    "review": "Show the test that caught the bug. What happens when the two positions are at opposite ends of the i32 range?"
   },
   "hw02": {
     "crate": "hw02",
@@ -13,42 +13,42 @@
       "task_3_label_letters": [[["letters", ""], ""], [["letters", "R"], "R0"], [["letters", "oak"], "o2a1k0"], [["letters", "abracadabra"], "a10b9r8a7c6a5d4a3b2r1a0"]],
       "task_4_double_letters": [[["double", ""], "\"\""], [["double", "B"], "\"BB\""], [["double", "mOm"], "\"mmOOmm\""]]
     },
-    "review": "Predict the spaces and stars in one row. Explain which task returns a new word."
+    "review": "How many spaces and stars belong in one row? Which function gives the caller a string back?"
   },
   "hw03": {
     "crate": "hw03",
     "title": "Recursive lists",
-    "review": "Demonstrate a conditional breakpoint and justify the ownership of the new chain."
+    "review": "Where did your breakpoint stop? After you make a copy, which list owns the new nodes?"
   },
   "hw04": {
     "crate": "hw04",
     "title": "Timed coding rehearsal",
-    "review": "Review your own boundary cases after the timed attempt."
+    "review": "Which boundary case was easiest to miss under time pressure? Try a second example."
   },
   "hw06": {
     "crate": "hw06",
     "title": "BST map",
-    "review": "Record insertion-order experiments and explain the height bound."
+    "review": "How did the insertion order change the height of your tree? What did that mean for lookup?"
   },
   "hw08": {
     "crate": "hw08",
     "title": "Chained hash map",
-    "review": "Compare bucket designs and discuss collision and resize costs."
+    "review": "Draw one bucket before and after a resize. What happens if every key lands in it?"
   },
   "hw09": {
     "crate": "hw09",
     "title": "Left-leaning red-black trees",
-    "review": "Relate a rotation and a colour flip to the corresponding 2–3 tree."
+    "review": "Point to the two keys that share a 2–3 tree node. What happens to them after a rotation or color flip?"
   },
   "p0": {
     "crate": "p0",
     "title": "Particle simulator",
-    "review": "Inspect the colours, water and vegetation in the interactive viewer."
+    "review": "In the viewer, try water above a wall and a plant beside water. Step once. Did both behave as you expected?"
   },
   "p1": {
     "crate": "p1",
     "title": "Linked deque",
-    "review": "Inspect bidirectional links and slot reuse; explain operation costs."
+    "review": "Remove the only node and add a new one. Which slot did you reuse? Check the links in both directions."
   },
   "p2": {
     "crate": "p2",
@@ -58,7 +58,7 @@
       "title": "Fixed-capacity ring",
       "checks": ["one_back_insertion", "wrap_without_resize", "owns_nonclone_payload"]
     },
-    "review": "Inspect the backing representation and justify amortised end operations."
+    "review": "Draw the slots before and after a resize. Why is adding at either end cheap over many operations?"
   },
   "p3": {
     "crate": "p3",
@@ -68,12 +68,12 @@
       "title": "Opening sites",
       "checks": ["open_count_and_neighbors", "weighted_membership"]
     },
-    "review": "Explain the connection between grid coordinates, fullness and backwash."
+    "review": "Draw an open corner that stays dry. Can your program tell the difference between a full site and a grid that percolates?"
   },
   "p4a": {
     "crate": "p4",
     "title": "Frequency histories",
-    "review": "Inspect both the chart and text interfaces on a second dataset."
+    "review": "Try another pair of words. Do the values on the chart match the text for the same years?"
   },
   "p4c": {
     "crate": "p4",
@@ -83,17 +83,17 @@
       "title": "One query word",
       "checks": ["all_senses_and_self", "follow_edges_beyond_one_hop"]
     },
-    "review": "Explain where the query joins senses, vertices and word sets."
+    "review": "Start from two meanings of one word. When do you follow IDs and when do you compare spellings?"
   },
   "p4d": {
     "crate": "p4",
     "title": "Ranked WordNet",
-    "review": "Compare full sorting with a bounded heap and analyse output ordering."
+    "review": "Compare sorting all the words with keeping only k in a heap. How do you put the winners in display order?"
   },
   "p5b": {
     "crate": "p5",
     "title": "World generation",
-    "review": "Review room variation, corridor shape and screenshots from multiple seeds."
+    "review": "Try several seeds. Can you walk from each room to every other room? Keep two screenshots."
   },
   "p5c": {
     "crate": "p5",
@@ -103,41 +103,41 @@
       "title": "Save and restore",
       "checks": ["resume_replays_state", "reject_corrupted_save"]
     },
-    "review": "Demonstrate the HUD, animation and both creative features across a save boundary."
+    "review": "Show the tile descriptions and both features. Save during a walk. Does the next step match after you load?"
   },
   "heap": {
     "crate": "labs",
     "title": "Heap lab",
-    "review": "Explain the invariant and cost bounds in the lab brief."
+    "review": "After each swap, which parent and child might still be out of order?"
   },
   "graph": {
     "crate": "labs",
     "title": "Graph lab",
-    "review": "Explain the invariant and cost bounds in the lab brief."
+    "review": "When do you mark a vertex as seen? How many times can it enter your queue?"
   },
   "weighted": {
     "crate": "labs",
     "title": "Weighted lab",
-    "review": "Explain the invariant and cost bounds in the lab brief."
+    "review": "Why can you stop improving a distance? How does that differ from choosing a road for a spanning tree?"
   },
   "trie": {
     "crate": "labs",
     "title": "Trie lab",
-    "review": "Explain the invariant and cost bounds in the lab brief."
+    "review": "What tells you that a prefix is also a complete word? Try the empty string."
   },
   "sort": {
     "crate": "labs",
     "title": "Sort lab",
-    "review": "Explain the invariant and cost bounds in the lab brief."
+    "review": "What happens to two records with the same key? Which part of a partition can quicksort skip?"
   },
   "radix": {
     "crate": "labs",
     "title": "Radix lab",
-    "review": "Explain the invariant and cost bounds in the lab brief."
+    "review": "Trace two keys with the same high byte. Which pass keeps them in the right order?"
   },
   "compression": {
     "crate": "labs",
     "title": "Compression lab",
-    "review": "Explain the invariant and cost bounds in the lab brief."
+    "review": "Try a message that stops halfway through a symbol. How does your decoder report it?"
   }
 }
